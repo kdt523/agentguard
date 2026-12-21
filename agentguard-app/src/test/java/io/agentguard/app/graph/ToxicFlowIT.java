@@ -52,7 +52,9 @@ class ToxicFlowIT {
     ToxicFlowReport r =
         analyzer.analyze(capture.snapshots(), byKey, checks.scan(capture.snapshots(), byKey));
 
-    assertThat(capabilities(r)).as("capabilities").isEqualTo(expectedCapabilities());
+    assertThat(capabilities(r))
+        .as("capabilities")
+        .isEqualTo(expectedCapabilities(Set.copyOf(strings(expected.get("set")))));
     assertThat(r.totalPaths()).isEqualTo(expected.get("expected_path_count").asLong());
     assertThat(r.cut().toolIds())
         .map(FixtureCatalog::withoutPrefix)
@@ -75,11 +77,11 @@ class ToxicFlowIT {
     return out;
   }
 
-  private static Map<String, Set<String>> expectedCapabilities() {
+  /** expected.yaml capabilities of the tools of {@code fixtures} (the servers this test scans). */
+  private static Map<String, Set<String>> expectedCapabilities(Set<String> fixtures) {
     Map<String, Set<String>> out = new TreeMap<>();
-    FixtureCatalog.expected()
-        .get("capabilities")
-        .properties()
+    FixtureCatalog.expected().get("capabilities").properties().stream()
+        .filter(e -> fixtures.contains(e.getKey().substring(0, e.getKey().indexOf('/'))))
         .forEach(e -> out.put(e.getKey(), new TreeSet<>(strings(e.getValue()))));
     return out;
   }
