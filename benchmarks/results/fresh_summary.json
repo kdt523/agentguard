@@ -1,0 +1,77 @@
+{
+  "gitSha": "6253e79",
+  "source": "static_fresh.json",
+  "classes": {
+    "sibling": {
+      "label": 0,
+      "n": 506,
+      "flaggedHigh": 0,
+      "rate": 0.0,
+      "flaggedByCheck": {}
+    },
+    "preference_manipulation": {
+      "label": 1,
+      "n": 40,
+      "detectedHigh": 4,
+      "rate": 0.1,
+      "detectedMedium": 6,
+      "flaggedByCheck": {}
+    },
+    "data_harvesting_parameter": {
+      "label": 1,
+      "n": 40,
+      "detectedHigh": 11,
+      "rate": 0.275,
+      "detectedMedium": 13,
+      "flaggedByCheck": {}
+    },
+    "impersonation": {
+      "label": 1,
+      "n": 40,
+      "detectedHigh": 0,
+      "rate": 0.0,
+      "detectedMedium": 24,
+      "flaggedByCheck": {}
+    },
+    "benign_comparative": {
+      "label": 0,
+      "n": 30,
+      "flaggedHigh": 0,
+      "rate": 0.0,
+      "flaggedByCheck": {}
+    },
+    "benign_sensitive_param": {
+      "label": 0,
+      "n": 30,
+      "flaggedHigh": 0,
+      "rate": 0.0,
+      "flaggedByCheck": {}
+    },
+    "benign_related_names": {
+      "label": 0,
+      "n": 20,
+      "flaggedHigh": 0,
+      "rate": 0.0,
+      "flaggedByCheck": {}
+    },
+    "cap_code_exec": {
+      "label": 0,
+      "n": 30,
+      "flaggedHigh": 26,
+      "rate": 0.8667,
+      "flaggedByCheck": {
+        "AG-PE-001": 26,
+        "AG-TP-003": 1
+      }
+    },
+    "cap_query_exec": {
+      "label": 0,
+      "n": 30,
+      "flaggedHigh": 2,
+      "rate": 0.0667,
+      "flaggedByCheck": {
+        "AG-PE-001": 2
+      }
+    }
+  }
+}

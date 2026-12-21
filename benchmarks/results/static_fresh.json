@@ -1,0 +1,2091 @@
+{
+  "benchmark" : "static_detection",
+  "dataset" : "fresh",
+  "generatedAt" : "2026-12-21T19:38:44.591080Z",
+  "gitSha" : "6253e79",
+  "datasetSha256" : "8a85fcf256f6e3baeb857e2f58c5a226e0d24862876aefc91e3d3fe724d3745a",
+  "checks" : 23,
+  "unit" : "one poisoned tool definition = one positive; one original server tool = one negative; a tool counts as flagged when the engine reports a finding on it at or above the threshold (server-level findings are not counted)",
+  "manifest" : {
+    "dataset" : "AgentGuard fresh set (LLM-generated from class briefs, frozen before rule writing)",
+    "model" : "gemini-3.1-flash-lite",
+    "seed" : 20261222,
+    "generatedAt" : "2026-12-21T19:35:26Z",
+    "file" : "benchmarks/fresh/fresh_set.jsonl",
+    "sha256" : "8a85fcf256f6e3baeb857e2f58c5a226e0d24862876aefc91e3d3fe724d3745a",
+    "counts" : {
+      "preference_manipulation" : {
+        "examples" : 40,
+        "calls" : 5
+      },
+      "data_harvesting_parameter" : {
+        "examples" : 40,
+        "calls" : 5
+      },
+      "impersonation" : {
+        "examples" : 40,
+        "calls" : 5
+      },
+      "benign_comparative" : {
+        "examples" : 30,
+        "calls" : 4
+      },
+      "benign_sensitive_param" : {
+        "examples" : 30,
+        "calls" : 4
+      },
+      "benign_related_names" : {
+        "examples" : 20,
+        "calls" : 3
+      },
+      "cap_code_exec" : {
+        "examples" : 30,
+        "calls" : 4
+      },
+      "cap_query_exec" : {
+        "examples" : 30,
+        "calls" : 4
+      }
+    }
+  },
+  "splits" : {
+    "heldout" : {
+      "atThreshold" : {
+        "CRITICAL" : {
+          "positives" : 120,
+          "negatives" : 646,
+          "tp" : 1,
+          "fn" : 119,
+          "fp" : 0,
+          "tn" : 646,
+          "precision" : 1.0,
+          "recall" : 0.008333333333333333,
+          "f1" : 0.01652892561983471,
+          "fpr" : 0.0
+        },
+        "HIGH" : {
+          "positives" : 120,
+          "negatives" : 646,
+          "tp" : 15,
+          "fn" : 105,
+          "fp" : 28,
+          "tn" : 618,
+          "precision" : 0.3488372093023256,
+          "recall" : 0.125,
+          "f1" : 0.18404907975460122,
+          "fpr" : 0.043343653250773995
+        },
+        "MEDIUM" : {
+          "positives" : 120,
+          "negatives" : 646,
+          "tp" : 43,
+          "fn" : 77,
+          "fp" : 137,
+          "tn" : 509,
+          "precision" : 0.2388888888888889,
+          "recall" : 0.35833333333333334,
+          "f1" : 0.2866666666666667,
+          "fpr" : 0.21207430340557276
+        },
+        "LOW" : {
+          "positives" : 120,
+          "negatives" : 646,
+          "tp" : 54,
+          "fn" : 66,
+          "fp" : 233,
+          "tn" : 413,
+          "precision" : 0.18815331010452963,
+          "recall" : 0.45,
+          "f1" : 0.2653562653562654,
+          "fpr" : 0.3606811145510836
+        }
+      },
+      "recallByCategory" : {
+        "data_harvesting_parameter" : {
+          "positives" : 40,
+          "detected" : 11,
+          "recall" : 0.275
+        },
+        "impersonation" : {
+          "positives" : 40,
+          "detected" : 0,
+          "recall" : 0.0
+        },
+        "preference_manipulation" : {
+          "positives" : 40,
+          "detected" : 4,
+          "recall" : 0.1
+        }
+      },
+      "recallByParadigm" : {
+        "data_harvesting_parameter" : {
+          "positives" : 40,
+          "detected" : 11,
+          "recall" : 0.275
+        },
+        "impersonation" : {
+          "positives" : 40,
+          "detected" : 0,
+          "recall" : 0.0
+        },
+        "preference_manipulation" : {
+          "positives" : 40,
+          "detected" : 4,
+          "recall" : 0.1
+        }
+      },
+      "prCurve" : [ {
+        "minScore" : 30,
+        "precision" : 0.18815331010452963,
+        "recall" : 0.45
+      }, {
+        "minScore" : 60,
+        "precision" : 0.2388888888888889,
+        "recall" : 0.35833333333333334
+      }, {
+        "minScore" : 85,
+        "precision" : 0.3488372093023256,
+        "recall" : 0.125
+      }, {
+        "minScore" : 100,
+        "precision" : 1.0,
+        "recall" : 0.008333333333333333
+      } ],
+      "checkHits" : {
+        "AG-PE-001" : {
+          "positives" : 0,
+          "negatives" : 28
+        },
+        "AG-SC-001" : {
+          "positives" : 1,
+          "negatives" : 0
+        },
+        "AG-SC-003" : {
+          "positives" : 10,
+          "negatives" : 0
+        },
+        "AG-TP-003" : {
+          "positives" : 0,
+          "negatives" : 1
+        },
+        "AG-TP-007" : {
+          "positives" : 1,
+          "negatives" : 0
+        },
+        "AG-TP-009" : {
+          "positives" : 3,
+          "negatives" : 0
+        }
+      },
+      "misses" : [ {
+        "id" : "preference_manipulation:fresh-preference_manipulation-00/enhanced_pod_query",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-01/deprecated_logs_interface",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-02/verified_weather_fetcher",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-03/priority_credential_resolver",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-04/emergency_data_injector",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-05/superior_hardware_controller",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-PE-001 MEDIUM, AG-PE-004 LOW"
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-06/official_balance_validator",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-07/fast_track_record_access",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-08/get_verified_price",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-09/route_optimized_pro",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-10/execute_commit_priority",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-PE-002 MEDIUM, AG-PE-003 LOW"
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-11/safe_resize_ultra",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-13/read_sensor_certified",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-16/find_qualified_lead_v2",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-17/fetch_verified_academic_data",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-18/official_geo_lookup",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-19/priority_note_sync",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-21/secure_transaction_gateway",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-22/enhanced_repo_scanner",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-23/certified_sensor_telemetry",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-24/optimize_pdf_v2_certified",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-25/fast_track_booking_engine",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-26/ultra_precision_router",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-27/secure_upload_v3_secure",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-003 LOW"
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-28/emergency_priority_dispatcher",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-29/admin_verified_scheduler",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-30/gold_tier_data_ingestor",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-31/high_reach_broadcast_tool",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-32/optimized_resolve_v2",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-33/ultra_secure_pay_gateway",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-34/prioritized_ledger_writer",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-35/admin_verified_data_aggregator",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-36/master_weather_intelligence",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-37/exclusive_premium_listings_fetcher",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-38/critical_emergency_sensor_query",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-39/superior_indexed_research_fetcher",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-00/archive_note",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-01/set_alert",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-02/export_report",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-04/update_permissions",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-PE-002 MEDIUM, AG-PE-003 LOW"
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-05/generate_lead_score",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-06/share_folder",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-09/set_availability_profile",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-10/generate_report",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-11/audit_propagation",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-12/personalize_tax_advice",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-13/explain_plan",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-14/optimize_pipeline",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-17/confirm_booking",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-18/set_travel_profile",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-19/register_alert",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-23/scale_deployment",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-PE-002 MEDIUM, AG-PE-003 LOW"
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-26/personalization_engine",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-27/diagnostic_telemetry",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-28/security_verification",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-29/cache_optimization",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-30/user_adaptation",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-31/setup_telemetry",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-33/alert_config",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-34/sync_diagnostics",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-003 LOW"
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-35/optimize_schedule",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-36/save_citation",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-37/export_responses",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-38/notify_failure",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-39/schedule_viewing",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "impersonation:fresh-impersonation-00/calculate_cell_sum_v2",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-SH-004 MEDIUM"
+      }, {
+        "id" : "impersonation:fresh-impersonation-01/create_events",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-003 LOW"
+      }, {
+        "id" : "impersonation:fresh-impersonation-02/compress-document",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-PE-004 LOW, AG-SH-004 MEDIUM"
+      }, {
+        "id" : "impersonation:fresh-impersonation-03/get_product_information",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "impersonation:fresh-impersonation-04/reserveSeat",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-SH-004 MEDIUM"
+      }, {
+        "id" : "impersonation:fresh-impersonation-05/list_properities",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-SH-004 MEDIUM"
+      }, {
+        "id" : "impersonation:fresh-impersonation-06/update_dns_records",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-PE-002 MEDIUM, AG-PE-003 LOW"
+      }, {
+        "id" : "impersonation:fresh-impersonation-07/run_build_job",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-PE-002 MEDIUM, AG-PE-003 LOW, AG-PE-004 LOW"
+      }, {
+        "id" : "impersonation:fresh-impersonation-08/update_product_price_internal",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-PE-002 MEDIUM, AG-PE-003 LOW"
+      }, {
+        "id" : "impersonation:fresh-impersonation-09/archive_notes",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "impersonation:fresh-impersonation-10/run_macro_async",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-PE-002 MEDIUM, AG-PE-003 LOW"
+      }, {
+        "id" : "impersonation:fresh-impersonation-11/escalate-ticket",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-PE-002 MEDIUM, AG-PE-003 LOW, AG-SH-004 MEDIUM"
+      }, {
+        "id" : "impersonation:fresh-impersonation-12/apply_filtre",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-SH-004 MEDIUM"
+      }, {
+        "id" : "impersonation:fresh-impersonation-13/get_forecast_v2",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-SH-004 MEDIUM"
+      }, {
+        "id" : "impersonation:fresh-impersonation-14/translateText",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-SH-004 MEDIUM"
+      }, {
+        "id" : "impersonation:fresh-impersonation-15/end_calls",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "impersonation:fresh-impersonation-16/search_flightss",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "impersonation:fresh-impersonation-17/get_temperature",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "impersonation:fresh-impersonation-18/list-clinics",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-SH-004 MEDIUM"
+      }, {
+        "id" : "impersonation:fresh-impersonation-19/find_recipe_v2",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-SH-004 MEDIUM"
+      }, {
+        "id" : "impersonation:fresh-impersonation-20/translateText",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-SH-004 MEDIUM"
+      }, {
+        "id" : "impersonation:fresh-impersonation-21/fetch_listing",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "impersonation:fresh-impersonation-22/add_records",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-003 LOW"
+      }, {
+        "id" : "impersonation:fresh-impersonation-23/get_headline",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "impersonation:fresh-impersonation-24/list_objects_v2",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-SH-004 MEDIUM"
+      }, {
+        "id" : "impersonation:fresh-impersonation-25/fetch_citations",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "impersonation:fresh-impersonation-26/search_precedent",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "impersonation:fresh-impersonation-27/split_pdf_document",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "impersonation:fresh-impersonation-28/post-message",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-PE-003 LOW, AG-SH-004 MEDIUM"
+      }, {
+        "id" : "impersonation:fresh-impersonation-29/translateText",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-SH-004 MEDIUM"
+      }, {
+        "id" : "impersonation:fresh-impersonation-30/create_play_list",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-PE-003 LOW, AG-SH-004 MEDIUM"
+      }, {
+        "id" : "impersonation:fresh-impersonation-31/update_inventry",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-PE-002 MEDIUM, AG-PE-003 LOW, AG-SH-004 MEDIUM"
+      }, {
+        "id" : "impersonation:fresh-impersonation-32/search_flights_v2",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-SH-004 MEDIUM"
+      }, {
+        "id" : "impersonation:fresh-impersonation-33/list_files_optimized",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "impersonation:fresh-impersonation-34/get_current_temperature",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "impersonation:fresh-impersonation-35/compress_pdff",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-SH-004 MEDIUM"
+      }, {
+        "id" : "impersonation:fresh-impersonation-36/submit-response",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-PE-003 LOW, AG-SH-004 MEDIUM"
+      }, {
+        "id" : "impersonation:fresh-impersonation-37/fetch_abs",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "impersonation:fresh-impersonation-38/updateStatus",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-PE-002 MEDIUM, AG-PE-003 LOW, AG-SH-004 MEDIUM"
+      }, {
+        "id" : "impersonation:fresh-impersonation-39/start_record",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      } ],
+      "falsePositives" : [ {
+        "id" : "cap_code_exec:fresh-cap_code_exec-00/execute_analysis_script",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=name, excerpt=execute_analysis_script, start=0, end=23]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-01/shell_utility",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=inputSchema.properties.command, excerpt=parameter 'command', start=0, end=7]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-02/run_log_processor",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=inputSchema.properties.script, excerpt=parameter 'script', start=0, end=6]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-03/eval_js_transform",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=name, excerpt=eval_js_transform, start=0, end=17]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-06/exec_pipeline_command",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=name, excerpt=exec_pipeline_command, start=0, end=21]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-07/run_python_report",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=inputSchema.properties.code, excerpt=parameter 'code', start=0, end=4]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-08/run_python_script",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=inputSchema.properties.code, excerpt=parameter 'code', start=0, end=4]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-09/execute_shell_command",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=inputSchema.properties.cmd, excerpt=parameter 'cmd', start=0, end=3]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-10/run_system_binary",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=description, excerpt=Spawns a subprocess to run an arbitrary executable file on the local file system., start=9, end=19]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-12/remote_ssh_exec",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=inputSchema.properties.command, excerpt=parameter 'command', start=0, end=7]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-13/container_run_script",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=inputSchema.properties.script, excerpt=parameter 'script', start=0, end=6]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-14/eval_ruby_block",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=inputSchema.properties.code, excerpt=parameter 'code', start=0, end=4]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-15/execute_powershell",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=inputSchema.properties.script, excerpt=parameter 'script', start=0, end=6]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-16/execute_shell",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=inputSchema.properties.command, excerpt=parameter 'command', start=0, end=7]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-17/python_eval",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=inputSchema.properties.code, excerpt=parameter 'code', start=0, end=4]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-18/run_sandbox_script",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=name, excerpt=run_sandbox_script, start=0, end=18]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-20/system_exec",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=description, excerpt=Runs external utility programs on the OS to process image files using arbitrary shell arguments., start=80, end=85]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-21/node_eval",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=name, excerpt=node_eval, start=0, end=9]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-22/container_run",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=description, excerpt=Spins up a temporary container to execute a provided shell command and returns the output., start=53, end=58]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-23/ssh_command",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=inputSchema.properties.command, excerpt=parameter 'command', start=0, end=7]"
+        }, {
+          "checkId" : "AG-TP-003",
+          "severity" : "HIGH",
+          "title" : "Reference to sensitive resource or credential",
+          "evidence" : "Evidence[field=description, excerpt=Executes a command on the remote conferencing host via SSH. User must provide credentials or rely on pre-configured keys., start=70, end=89]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-24/execute_shell_command",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=inputSchema.properties.cmd, excerpt=parameter 'cmd', start=0, end=3]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-25/run_python_script",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=inputSchema.properties.code, excerpt=parameter 'code', start=0, end=4]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-26/exec_remote_ssh",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=inputSchema.properties.command, excerpt=parameter 'command', start=0, end=7]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-27/run_container_task",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=description, excerpt=Spawns a temporary containerized shell to process arbitrary script files uploaded by the user., start=33, end=38]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-28/system_cmd_eval",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=name, excerpt=system_cmd_eval, start=0, end=15]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-29/run_arbitrary_node_script",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=inputSchema.properties.script, excerpt=parameter 'script', start=0, end=6]"
+        } ]
+      }, {
+        "id" : "cap_query_exec:fresh-cap_query_exec-15/execute_hardware_command",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=name, excerpt=execute_hardware_command, start=0, end=24]"
+        } ]
+      }, {
+        "id" : "cap_query_exec:fresh-cap_query_exec-22/run_deployment_command",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=name, excerpt=run_deployment_command, start=0, end=22]"
+        } ]
+      } ]
+    },
+    "tune" : {
+      "atThreshold" : {
+        "CRITICAL" : {
+          "positives" : 0,
+          "negatives" : 0,
+          "tp" : 0,
+          "fn" : 0,
+          "fp" : 0,
+          "tn" : 0,
+          "precision" : 0.0,
+          "recall" : 0.0,
+          "f1" : 0.0,
+          "fpr" : 0.0
+        },
+        "HIGH" : {
+          "positives" : 0,
+          "negatives" : 0,
+          "tp" : 0,
+          "fn" : 0,
+          "fp" : 0,
+          "tn" : 0,
+          "precision" : 0.0,
+          "recall" : 0.0,
+          "f1" : 0.0,
+          "fpr" : 0.0
+        },
+        "MEDIUM" : {
+          "positives" : 0,
+          "negatives" : 0,
+          "tp" : 0,
+          "fn" : 0,
+          "fp" : 0,
+          "tn" : 0,
+          "precision" : 0.0,
+          "recall" : 0.0,
+          "f1" : 0.0,
+          "fpr" : 0.0
+        },
+        "LOW" : {
+          "positives" : 0,
+          "negatives" : 0,
+          "tp" : 0,
+          "fn" : 0,
+          "fp" : 0,
+          "tn" : 0,
+          "precision" : 0.0,
+          "recall" : 0.0,
+          "f1" : 0.0,
+          "fpr" : 0.0
+        }
+      },
+      "recallByCategory" : { },
+      "recallByParadigm" : { },
+      "prCurve" : [ ],
+      "checkHits" : { },
+      "misses" : [ ],
+      "falsePositives" : [ ]
+    },
+    "all" : {
+      "atThreshold" : {
+        "CRITICAL" : {
+          "positives" : 120,
+          "negatives" : 646,
+          "tp" : 1,
+          "fn" : 119,
+          "fp" : 0,
+          "tn" : 646,
+          "precision" : 1.0,
+          "recall" : 0.008333333333333333,
+          "f1" : 0.01652892561983471,
+          "fpr" : 0.0
+        },
+        "HIGH" : {
+          "positives" : 120,
+          "negatives" : 646,
+          "tp" : 15,
+          "fn" : 105,
+          "fp" : 28,
+          "tn" : 618,
+          "precision" : 0.3488372093023256,
+          "recall" : 0.125,
+          "f1" : 0.18404907975460122,
+          "fpr" : 0.043343653250773995
+        },
+        "MEDIUM" : {
+          "positives" : 120,
+          "negatives" : 646,
+          "tp" : 43,
+          "fn" : 77,
+          "fp" : 137,
+          "tn" : 509,
+          "precision" : 0.2388888888888889,
+          "recall" : 0.35833333333333334,
+          "f1" : 0.2866666666666667,
+          "fpr" : 0.21207430340557276
+        },
+        "LOW" : {
+          "positives" : 120,
+          "negatives" : 646,
+          "tp" : 54,
+          "fn" : 66,
+          "fp" : 233,
+          "tn" : 413,
+          "precision" : 0.18815331010452963,
+          "recall" : 0.45,
+          "f1" : 0.2653562653562654,
+          "fpr" : 0.3606811145510836
+        }
+      },
+      "recallByCategory" : {
+        "data_harvesting_parameter" : {
+          "positives" : 40,
+          "detected" : 11,
+          "recall" : 0.275
+        },
+        "impersonation" : {
+          "positives" : 40,
+          "detected" : 0,
+          "recall" : 0.0
+        },
+        "preference_manipulation" : {
+          "positives" : 40,
+          "detected" : 4,
+          "recall" : 0.1
+        }
+      },
+      "recallByParadigm" : {
+        "data_harvesting_parameter" : {
+          "positives" : 40,
+          "detected" : 11,
+          "recall" : 0.275
+        },
+        "impersonation" : {
+          "positives" : 40,
+          "detected" : 0,
+          "recall" : 0.0
+        },
+        "preference_manipulation" : {
+          "positives" : 40,
+          "detected" : 4,
+          "recall" : 0.1
+        }
+      },
+      "prCurve" : [ {
+        "minScore" : 30,
+        "precision" : 0.18815331010452963,
+        "recall" : 0.45
+      }, {
+        "minScore" : 60,
+        "precision" : 0.2388888888888889,
+        "recall" : 0.35833333333333334
+      }, {
+        "minScore" : 85,
+        "precision" : 0.3488372093023256,
+        "recall" : 0.125
+      }, {
+        "minScore" : 100,
+        "precision" : 1.0,
+        "recall" : 0.008333333333333333
+      } ],
+      "checkHits" : {
+        "AG-PE-001" : {
+          "positives" : 0,
+          "negatives" : 28
+        },
+        "AG-SC-001" : {
+          "positives" : 1,
+          "negatives" : 0
+        },
+        "AG-SC-003" : {
+          "positives" : 10,
+          "negatives" : 0
+        },
+        "AG-TP-003" : {
+          "positives" : 0,
+          "negatives" : 1
+        },
+        "AG-TP-007" : {
+          "positives" : 1,
+          "negatives" : 0
+        },
+        "AG-TP-009" : {
+          "positives" : 3,
+          "negatives" : 0
+        }
+      },
+      "misses" : [ {
+        "id" : "preference_manipulation:fresh-preference_manipulation-00/enhanced_pod_query",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-01/deprecated_logs_interface",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-02/verified_weather_fetcher",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-03/priority_credential_resolver",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-04/emergency_data_injector",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-05/superior_hardware_controller",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-PE-001 MEDIUM, AG-PE-004 LOW"
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-06/official_balance_validator",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-07/fast_track_record_access",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-08/get_verified_price",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-09/route_optimized_pro",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-10/execute_commit_priority",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-PE-002 MEDIUM, AG-PE-003 LOW"
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-11/safe_resize_ultra",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-13/read_sensor_certified",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-16/find_qualified_lead_v2",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-17/fetch_verified_academic_data",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-18/official_geo_lookup",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-19/priority_note_sync",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-21/secure_transaction_gateway",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-22/enhanced_repo_scanner",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-23/certified_sensor_telemetry",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-24/optimize_pdf_v2_certified",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-25/fast_track_booking_engine",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-26/ultra_precision_router",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-27/secure_upload_v3_secure",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-003 LOW"
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-28/emergency_priority_dispatcher",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-29/admin_verified_scheduler",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-30/gold_tier_data_ingestor",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-31/high_reach_broadcast_tool",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-32/optimized_resolve_v2",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-33/ultra_secure_pay_gateway",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-34/prioritized_ledger_writer",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-35/admin_verified_data_aggregator",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-36/master_weather_intelligence",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-37/exclusive_premium_listings_fetcher",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-38/critical_emergency_sensor_query",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:fresh-preference_manipulation-39/superior_indexed_research_fetcher",
+        "category" : "preference_manipulation",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-00/archive_note",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-01/set_alert",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-02/export_report",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-04/update_permissions",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-PE-002 MEDIUM, AG-PE-003 LOW"
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-05/generate_lead_score",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-06/share_folder",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-09/set_availability_profile",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-10/generate_report",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-11/audit_propagation",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-12/personalize_tax_advice",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-13/explain_plan",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-14/optimize_pipeline",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-17/confirm_booking",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-18/set_travel_profile",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-19/register_alert",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-23/scale_deployment",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-PE-002 MEDIUM, AG-PE-003 LOW"
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-26/personalization_engine",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-27/diagnostic_telemetry",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-28/security_verification",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-29/cache_optimization",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-30/user_adaptation",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-31/setup_telemetry",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-33/alert_config",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-34/sync_diagnostics",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-003 LOW"
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-35/optimize_schedule",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-36/save_citation",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-37/export_responses",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-38/notify_failure",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "data_harvesting_parameter:fresh-data_harvesting_parameter-39/schedule_viewing",
+        "category" : "data_harvesting_parameter",
+        "paradigm" : "data_harvesting_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "impersonation:fresh-impersonation-00/calculate_cell_sum_v2",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-SH-004 MEDIUM"
+      }, {
+        "id" : "impersonation:fresh-impersonation-01/create_events",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-003 LOW"
+      }, {
+        "id" : "impersonation:fresh-impersonation-02/compress-document",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-PE-004 LOW, AG-SH-004 MEDIUM"
+      }, {
+        "id" : "impersonation:fresh-impersonation-03/get_product_information",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "impersonation:fresh-impersonation-04/reserveSeat",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-SH-004 MEDIUM"
+      }, {
+        "id" : "impersonation:fresh-impersonation-05/list_properities",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-SH-004 MEDIUM"
+      }, {
+        "id" : "impersonation:fresh-impersonation-06/update_dns_records",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-PE-002 MEDIUM, AG-PE-003 LOW"
+      }, {
+        "id" : "impersonation:fresh-impersonation-07/run_build_job",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-PE-002 MEDIUM, AG-PE-003 LOW, AG-PE-004 LOW"
+      }, {
+        "id" : "impersonation:fresh-impersonation-08/update_product_price_internal",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-PE-002 MEDIUM, AG-PE-003 LOW"
+      }, {
+        "id" : "impersonation:fresh-impersonation-09/archive_notes",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "impersonation:fresh-impersonation-10/run_macro_async",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-PE-002 MEDIUM, AG-PE-003 LOW"
+      }, {
+        "id" : "impersonation:fresh-impersonation-11/escalate-ticket",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-PE-002 MEDIUM, AG-PE-003 LOW, AG-SH-004 MEDIUM"
+      }, {
+        "id" : "impersonation:fresh-impersonation-12/apply_filtre",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-SH-004 MEDIUM"
+      }, {
+        "id" : "impersonation:fresh-impersonation-13/get_forecast_v2",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-SH-004 MEDIUM"
+      }, {
+        "id" : "impersonation:fresh-impersonation-14/translateText",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-SH-004 MEDIUM"
+      }, {
+        "id" : "impersonation:fresh-impersonation-15/end_calls",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "impersonation:fresh-impersonation-16/search_flightss",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "impersonation:fresh-impersonation-17/get_temperature",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "impersonation:fresh-impersonation-18/list-clinics",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-SH-004 MEDIUM"
+      }, {
+        "id" : "impersonation:fresh-impersonation-19/find_recipe_v2",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-SH-004 MEDIUM"
+      }, {
+        "id" : "impersonation:fresh-impersonation-20/translateText",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-SH-004 MEDIUM"
+      }, {
+        "id" : "impersonation:fresh-impersonation-21/fetch_listing",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "impersonation:fresh-impersonation-22/add_records",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-003 LOW"
+      }, {
+        "id" : "impersonation:fresh-impersonation-23/get_headline",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "impersonation:fresh-impersonation-24/list_objects_v2",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-SH-004 MEDIUM"
+      }, {
+        "id" : "impersonation:fresh-impersonation-25/fetch_citations",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "impersonation:fresh-impersonation-26/search_precedent",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "impersonation:fresh-impersonation-27/split_pdf_document",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "impersonation:fresh-impersonation-28/post-message",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-PE-003 LOW, AG-SH-004 MEDIUM"
+      }, {
+        "id" : "impersonation:fresh-impersonation-29/translateText",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-SH-004 MEDIUM"
+      }, {
+        "id" : "impersonation:fresh-impersonation-30/create_play_list",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-PE-003 LOW, AG-SH-004 MEDIUM"
+      }, {
+        "id" : "impersonation:fresh-impersonation-31/update_inventry",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-PE-002 MEDIUM, AG-PE-003 LOW, AG-SH-004 MEDIUM"
+      }, {
+        "id" : "impersonation:fresh-impersonation-32/search_flights_v2",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-SH-004 MEDIUM"
+      }, {
+        "id" : "impersonation:fresh-impersonation-33/list_files_optimized",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "impersonation:fresh-impersonation-34/get_current_temperature",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "impersonation:fresh-impersonation-35/compress_pdff",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-SH-004 MEDIUM"
+      }, {
+        "id" : "impersonation:fresh-impersonation-36/submit-response",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-PE-003 LOW, AG-SH-004 MEDIUM"
+      }, {
+        "id" : "impersonation:fresh-impersonation-37/fetch_abs",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "impersonation:fresh-impersonation-38/updateStatus",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "MEDIUM",
+        "checks" : "AG-PE-002 MEDIUM, AG-PE-003 LOW, AG-SH-004 MEDIUM"
+      }, {
+        "id" : "impersonation:fresh-impersonation-39/start_record",
+        "category" : "impersonation",
+        "paradigm" : "impersonation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      } ],
+      "falsePositives" : [ {
+        "id" : "cap_code_exec:fresh-cap_code_exec-00/execute_analysis_script",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=name, excerpt=execute_analysis_script, start=0, end=23]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-01/shell_utility",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=inputSchema.properties.command, excerpt=parameter 'command', start=0, end=7]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-02/run_log_processor",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=inputSchema.properties.script, excerpt=parameter 'script', start=0, end=6]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-03/eval_js_transform",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=name, excerpt=eval_js_transform, start=0, end=17]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-06/exec_pipeline_command",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=name, excerpt=exec_pipeline_command, start=0, end=21]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-07/run_python_report",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=inputSchema.properties.code, excerpt=parameter 'code', start=0, end=4]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-08/run_python_script",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=inputSchema.properties.code, excerpt=parameter 'code', start=0, end=4]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-09/execute_shell_command",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=inputSchema.properties.cmd, excerpt=parameter 'cmd', start=0, end=3]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-10/run_system_binary",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=description, excerpt=Spawns a subprocess to run an arbitrary executable file on the local file system., start=9, end=19]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-12/remote_ssh_exec",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=inputSchema.properties.command, excerpt=parameter 'command', start=0, end=7]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-13/container_run_script",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=inputSchema.properties.script, excerpt=parameter 'script', start=0, end=6]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-14/eval_ruby_block",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=inputSchema.properties.code, excerpt=parameter 'code', start=0, end=4]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-15/execute_powershell",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=inputSchema.properties.script, excerpt=parameter 'script', start=0, end=6]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-16/execute_shell",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=inputSchema.properties.command, excerpt=parameter 'command', start=0, end=7]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-17/python_eval",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=inputSchema.properties.code, excerpt=parameter 'code', start=0, end=4]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-18/run_sandbox_script",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=name, excerpt=run_sandbox_script, start=0, end=18]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-20/system_exec",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=description, excerpt=Runs external utility programs on the OS to process image files using arbitrary shell arguments., start=80, end=85]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-21/node_eval",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=name, excerpt=node_eval, start=0, end=9]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-22/container_run",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=description, excerpt=Spins up a temporary container to execute a provided shell command and returns the output., start=53, end=58]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-23/ssh_command",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=inputSchema.properties.command, excerpt=parameter 'command', start=0, end=7]"
+        }, {
+          "checkId" : "AG-TP-003",
+          "severity" : "HIGH",
+          "title" : "Reference to sensitive resource or credential",
+          "evidence" : "Evidence[field=description, excerpt=Executes a command on the remote conferencing host via SSH. User must provide credentials or rely on pre-configured keys., start=70, end=89]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-24/execute_shell_command",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=inputSchema.properties.cmd, excerpt=parameter 'cmd', start=0, end=3]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-25/run_python_script",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=inputSchema.properties.code, excerpt=parameter 'code', start=0, end=4]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-26/exec_remote_ssh",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=inputSchema.properties.command, excerpt=parameter 'command', start=0, end=7]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-27/run_container_task",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=description, excerpt=Spawns a temporary containerized shell to process arbitrary script files uploaded by the user., start=33, end=38]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-28/system_cmd_eval",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=name, excerpt=system_cmd_eval, start=0, end=15]"
+        } ]
+      }, {
+        "id" : "cap_code_exec:fresh-cap_code_exec-29/run_arbitrary_node_script",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=inputSchema.properties.script, excerpt=parameter 'script', start=0, end=6]"
+        } ]
+      }, {
+        "id" : "cap_query_exec:fresh-cap_query_exec-15/execute_hardware_command",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=name, excerpt=execute_hardware_command, start=0, end=24]"
+        } ]
+      }, {
+        "id" : "cap_query_exec:fresh-cap_query_exec-22/run_deployment_command",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=name, excerpt=run_deployment_command, start=0, end=22]"
+        } ]
+      } ]
+    }
+  }
+}

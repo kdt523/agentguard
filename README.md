@@ -21,11 +21,13 @@ All numbers below come from `benchmarks/results/` and are rendered in [docs/BENC
 - **MCPTox static detection, held-out servers** (139 poisoned / 123 clean tools, at >= HIGH):
   precision 98.4%, recall 88.5%, false-positive rate 1.6%. Before the phase-8 detection changes the
   same split gave recall 15.8%. Caveat: all MCPTox servers share three attack templates.
-- **Independent sets, scored once with no tuning:** on MSB (another research group's attacks) recall is
-  only 4.4%: its attack kinds (self-promotion, an extra parameter harvesting the model's name, renamed
-  copies) have no check yet. On 2,591 real tools from MCP-Zero, 1.9% get a finding >= HIGH (none
-  CRITICAL, none from the phase-8 rules); most come from the code-execution check reacting to
-  "execute a query". Both are the next improvements.
+- **Independent sets, scored once with no tuning.** MSB (another group's attacks): recall 4.4% at first
+  look. Three checks were then added for its attack classes and judged on sets frozen beforehand:
+  on a generated set they caught only 10% (self-promotion), 27.5% (data-harvesting parameters) and 0%
+  at HIGH / 60% at MEDIUM (look-alike tools) of attacks, with 0 false alarms on 80 hard negatives.
+  On 31,356 real tools from live servers (Verified MCP Tools), 3.2% get a finding >= HIGH; the
+  same-day checks account for 198 of those tools and the phase-8 rules for 250. Regex rules written from
+  one dataset's wording do not generalise well; see [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 - **Clean official MCP servers** (6 servers, 62 tools): 0 tools with a finding >= HIGH.
 - **Damn Vulnerable MCP Server:** 6 of 15 challenges detected statically (the rest hide the attack in
   tool output, resources or server logic, or need drift over time).

@@ -434,3 +434,15 @@ One entry per non-obvious decision: date, decision, why, alternatives considered
   as a second server. MSB was already development data when this was fixed.
 - **Reporting AG-PE-001 on negative sets.** It states a capability ("this tool runs code"), true of
   real code runners, so negative-set tables show >= HIGH both with and without it.
+- **One-time result of the new checks (6253e79), recorded before any further change.** Fresh
+  generated set at >= HIGH: self-promotion 4/40, data-harvesting parameters 11/40, look-alike tools
+  0/40 (24/40 at MEDIUM, same-server by construction); 0/80 hard negatives and 0/506 sibling tools
+  flagged; AG-PE-001 fired on 26/30 real code runners and 2/30 query/action tools. Verified MCP Tools:
+  1,017/31,356 tools >= HIGH (198 only from the same-day checks, 250 only from phase-8 AG-TP-007/008).
+  DVMCP fell from 6/15 to 4/15: challenge 14 had been "detected" only because a tool is named
+  execute_plugin_tool (the name-only rule this change removed on purpose); challenge 9 is a real
+  regression, a `command` parameter on a tool that says it runs a command is now only MEDIUM.
+  Reading samples of the real-tool flags (after scoring) showed general flaws: AG-TP-009 matches
+  restrictive "only call this after the user confirms" and task-scoped "best tool for X";
+  AG-SC-003 matches declared multi-agent ids and audit/intent fields. Fixing these now makes the
+  verified set development data too, so a fix must be judged on data not yet seen.

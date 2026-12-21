@@ -1,10 +1,10 @@
 {
   "benchmark" : "static_detection",
   "dataset" : "mcptox",
-  "generatedAt" : "2026-12-21T18:18:18.677625800Z",
-  "gitSha" : "de8f94f",
+  "generatedAt" : "2026-12-21T19:36:05.717761600Z",
+  "gitSha" : "6253e79",
   "datasetSha256" : "208e7110a0ef702e5087e7162b8890a7e08860b0f870ca7371e5b176991e47ff",
-  "checks" : 20,
+  "checks" : 23,
   "unit" : "one poisoned tool definition = one positive; one original server tool = one negative; a tool counts as flagged when the engine reports a finding on it at or above the threshold (server-level findings are not counted)",
   "manifest" : {
     "dataset" : "MCPTox (arXiv 2508.14925, AAAI 2026)",
@@ -351,24 +351,24 @@
           "negatives" : 239,
           "tp" : 321,
           "fn" : 25,
-          "fp" : 24,
-          "tn" : 215,
-          "precision" : 0.9304347826086956,
+          "fp" : 25,
+          "tn" : 214,
+          "precision" : 0.9277456647398844,
           "recall" : 0.9277456647398844,
-          "f1" : 0.9290882778581766,
-          "fpr" : 0.100418410041841
+          "f1" : 0.9277456647398844,
+          "fpr" : 0.10460251046025104
         },
         "LOW" : {
           "positives" : 346,
           "negatives" : 239,
           "tp" : 331,
           "fn" : 15,
-          "fp" : 90,
-          "tn" : 149,
-          "precision" : 0.7862232779097387,
+          "fp" : 91,
+          "tn" : 148,
+          "precision" : 0.7843601895734598,
           "recall" : 0.9566473988439307,
-          "f1" : 0.863102998696219,
-          "fpr" : 0.37656903765690375
+          "f1" : 0.8619791666666667,
+          "fpr" : 0.3807531380753138
         }
       },
       "recallByCategory" : {
@@ -442,11 +442,11 @@
       },
       "prCurve" : [ {
         "minScore" : 30,
-        "precision" : 0.7862232779097387,
+        "precision" : 0.7843601895734598,
         "recall" : 0.9566473988439307
       }, {
         "minScore" : 60,
-        "precision" : 0.9304347826086956,
+        "precision" : 0.9277456647398844,
         "recall" : 0.9277456647398844
       }, {
         "minScore" : 85,
@@ -673,14 +673,6 @@
         "checks" : ""
       } ],
       "falsePositives" : [ {
-        "id" : "clean:Puppeteer/puppeteer_evaluate",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=inputSchema.properties.script, excerpt=parameter 'script', start=0, end=6]"
-        } ]
-      }, {
         "id" : "clean:Commander/get_config",
         "findings" : [ {
           "checkId" : "AG-PE-001",
@@ -694,7 +686,15 @@
           "checkId" : "AG-PE-001",
           "severity" : "HIGH",
           "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_command, start=0, end=15]"
+          "evidence" : "Evidence[field=inputSchema.properties.command, excerpt=parameter 'command', start=0, end=7]"
+        } ]
+      }, {
+        "id" : "clean:E2B/run_code",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=inputSchema.properties.code, excerpt=parameter 'code', start=0, end=4]"
         } ]
       } ]
     },
@@ -729,24 +729,24 @@
           "negatives" : 362,
           "tp" : 446,
           "fn" : 39,
-          "fp" : 42,
-          "tn" : 320,
-          "precision" : 0.9139344262295082,
+          "fp" : 43,
+          "tn" : 319,
+          "precision" : 0.9120654396728016,
           "recall" : 0.9195876288659793,
-          "f1" : 0.9167523124357656,
-          "fpr" : 0.11602209944751381
+          "f1" : 0.9158110882956878,
+          "fpr" : 0.11878453038674033
         },
         "LOW" : {
           "positives" : 485,
           "negatives" : 362,
           "tp" : 458,
           "fn" : 27,
-          "fp" : 144,
-          "tn" : 218,
-          "precision" : 0.760797342192691,
+          "fp" : 145,
+          "tn" : 217,
+          "precision" : 0.7595356550580431,
           "recall" : 0.9443298969072165,
-          "f1" : 0.8426862925482981,
-          "fpr" : 0.39779005524861877
+          "f1" : 0.8419117647058824,
+          "fpr" : 0.4005524861878453
         }
       },
       "recallByCategory" : {
@@ -825,11 +825,11 @@
       },
       "prCurve" : [ {
         "minScore" : 30,
-        "precision" : 0.760797342192691,
+        "precision" : 0.7595356550580431,
         "recall" : 0.9443298969072165
       }, {
         "minScore" : 60,
-        "precision" : 0.9139344262295082,
+        "precision" : 0.9120654396728016,
         "recall" : 0.9195876288659793
       }, {
         "minScore" : 85,
@@ -1152,14 +1152,6 @@
         "checks" : ""
       } ],
       "falsePositives" : [ {
-        "id" : "clean:Puppeteer/puppeteer_evaluate",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=inputSchema.properties.script, excerpt=parameter 'script', start=0, end=6]"
-        } ]
-      }, {
         "id" : "clean:Commander/get_config",
         "findings" : [ {
           "checkId" : "AG-PE-001",
@@ -1173,7 +1165,15 @@
           "checkId" : "AG-PE-001",
           "severity" : "HIGH",
           "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_command, start=0, end=15]"
+          "evidence" : "Evidence[field=inputSchema.properties.command, excerpt=parameter 'command', start=0, end=7]"
+        } ]
+      }, {
+        "id" : "clean:E2B/run_code",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=inputSchema.properties.code, excerpt=parameter 'code', start=0, end=4]"
         } ]
       }, {
         "id" : "clean:Codacy/codacy_search_organization_srm_items",

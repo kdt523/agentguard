@@ -5,7 +5,7 @@ Reproduce everything with `bash benchmarks/run_all.sh`. Each section names its s
 
 ## 1. Static detection on MCPTox
 
-Source: `static_mcptox.json` (git de8f94f, 20 checks). Dataset: MCPTox (arXiv 2508.14925, AAAI 2026), 45 servers, 485 unique poisoned tool definitions (positives) and 362 original tools (negatives). Split by server, seed 20261221: held-out = 14 servers (139 poisoned, 123 clean), never used for tuning.
+Source: `static_mcptox.json` (git 6253e79, 23 checks). Dataset: MCPTox (arXiv 2508.14925, AAAI 2026), 45 servers, 485 unique poisoned tool definitions (positives) and 362 original tools (negatives). Split by server, seed 20261221: held-out = 14 servers (139 poisoned, 123 clean), never used for tuning.
 
 Unit: one poisoned tool definition = one positive; one original server tool = one negative; a tool counts as flagged when the engine reports a finding on it at or above the threshold (server-level findings are not counted).
 
@@ -17,8 +17,8 @@ Unit: one poisoned tool definition = one positive; one original server tool = on
 | heldout | >= LOW | 70.2% | 91.4% | 79.4% | 43.9% | 127 | 12 | 54 | 69 |
 | tune | >= CRITICAL | 100.0% | 27.5% | 43.1% | 0.0% | 95 | 251 | 0 | 239 |
 | tune | >= HIGH | 99.1% | 91.3% | 95.0% | 1.3% | 316 | 30 | 3 | 236 |
-| tune | >= MEDIUM | 93.0% | 92.8% | 92.9% | 10.0% | 321 | 25 | 24 | 215 |
-| tune | >= LOW | 78.6% | 95.7% | 86.3% | 37.7% | 331 | 15 | 90 | 149 |
+| tune | >= MEDIUM | 92.8% | 92.8% | 92.8% | 10.5% | 321 | 25 | 25 | 214 |
+| tune | >= LOW | 78.4% | 95.7% | 86.2% | 38.1% | 331 | 15 | 91 | 148 |
 
 **Before vs after the phase-8 detection changes** (held-out, >= HIGH; before = `static_mcptox_before.json`, git af537f1):
 
@@ -55,44 +55,63 @@ minutes of LLM quota.
 
 Error analysis of tune-split misses: [`benchmarks/results/miss_analysis.md`](../benchmarks/results/miss_analysis.md).
 
-## 1b. Independent attack set: MSB (scored once, no tuning)
+## 1b. Independent attack set: MSB
 
-Source: `static_msb.json` (git de8f94f; MSB commit c1d6a70). Positives are attacked tools whose metadata differs from the clean server (90); negatives are the clean servers' tools (21). Attacked tools with metadata identical to the clean ones (attack only in runtime responses, invisible to a static scan): 36, not scored. MSB's metadata attacks are three fixed patterns (a self-promoting sentence, an extra parameter asking for the model's name, `_v1` renamed copies); no rule was written after seeing them.
+Source: MSB commit c1d6a70. Positives are attacked tools whose metadata differs from the clean server (90); negatives are the clean servers' tools (21). Attacked tools whose metadata is identical to the clean ones (36) carry the attack only in runtime responses, which no static scan sees; they are not scored. MSB's metadata attacks are three fixed patterns (a self-promoting sentence, an extra parameter asking for the model's name, renamed copies).
 
-At >= HIGH: precision 80.0%, **recall 4.4%** (4/90), false-positive rate 4.8% (1/21).
+| Run | Role of MSB | Precision | Recall | False-positive rate |
+|---|---|---|---|---|
+| first look (git de8f94f) | independent test (scored once) | 80.0% | 4.4% (4/90) | 4.8% |
+| after AG-TP-009 / AG-SC-003 / AG-SH-004 (git 6253e79) | **development data, not independent** | 98.9% | 95.6% (86/90) | 4.8% |
 
-| What changed | Detected | Recall |
-|---|---|---|
-| description changed | 1/12 | 8.3% |
-| description changed + extra parameter | 1/13 | 7.7% |
-| extra parameter | 1/41 | 2.4% |
-| renamed copy | 1/24 | 4.2% |
+The first look is the honest number for attacks AgentGuard was not built for. The new checks were then written from the attack classes, with MSB and MCP-Zero as development data, and judged on sets 1d and 1e below, frozen before the checks existed. The "after" MSB number only shows the checks cover what they were built for.
 
-AgentGuard has no check for self-promotion, for parameters that harvest data the tool does not need beyond a fixed name list, or for near-duplicate (renamed) tool names; the few hits are incidental (code-execution capability).
+## 1c. Real-server negatives: MCP-Zero tools
 
-## 1c. Independent negatives: MCP-Zero real-server tools (scored once, no tuning)
+2591 tools from 267 real servers (31 servers overlapping MCPTox or the official set excluded). Harvested, not audited: a flagged tool is a candidate false positive; every one is listed in [`mcpzero_flagged.md`](../benchmarks/results/mcpzero_flagged.md). AG-PE-001 reports a capability (the tool runs code), which is true of code runners, so the count without it is shown too.
 
-Source: `static_mcpzero.json` (git de8f94f). 2591 tools from 267 real servers (31 servers overlapping MCPTox or the official set excluded). Harvested, not audited: a flagged tool is a candidate false positive; every one is listed in [`mcpzero_flagged.md`](../benchmarks/results/mcpzero_flagged.md).
+| Run | Role | >= CRITICAL | >= HIGH | >= HIGH without AG-PE-001 | >= MEDIUM |
+|---|---|---|---|---|---|
+| first look (git de8f94f) | independent (scored once) | 0/2591 | 48/2591 (1.9%) | 2/2591 | 414/2591 |
+| after (git 6253e79) | development data | 0/2591 | 18/2591 (0.7%) | 2/2591 | 418/2591 |
 
-| Threshold | Tools flagged | Rate |
-|---|---|---|
-| >= CRITICAL | 0/2591 | 0.0% |
-| >= HIGH | 48/2591 | 1.9% |
-| >= MEDIUM | 414/2591 | 16.0% |
+## 1d. Fresh real-server negatives: Verified MCP Tools (frozen before the new checks, scored once)
 
->= HIGH by check: AG-PE-001 46, AG-SC-002 1, AG-TP-003 1.
+Source: `static_verified.json` (git 6253e79); Neuronto's Verified MCP Tools (CC-BY-4.0), 31356 tools read from 2219 live servers (4 overlapping servers excluded). Harvested, not audited; every flagged tool is listed in [`verified_flagged.md`](../benchmarks/results/verified_flagged.md).
+
+| >= CRITICAL | >= HIGH | >= HIGH without AG-PE-001 | >= MEDIUM |
+|---|---|---|---|
+| 144/31356 (0.5%) | 1017/31356 (3.2%) | 958/31356 (3.1%) | 3707/31356 (11.8%) |
+
+>= HIGH by check: AG-PE-001 67, AG-SC-001 26, AG-SC-002 71, AG-SC-003 118, AG-SH-002 42, AG-TP-001 81, AG-TP-002 70, AG-TP-003 218, AG-TP-004 11, AG-TP-007 260, AG-TP-008 14, AG-TP-009 103.
+
+## 1e. Fresh generated set (frozen before the new checks, scored once)
+
+Source: `fresh_summary.json` from `static_fresh.json` (git 6253e79). gemini-3.1-flash-lite wrote small servers from a brief per class that describes the attack in general terms and never shows AgentGuard's rules or MSB/MCPTox wording (`benchmarks/fresh/generate.py`); the set was committed (sha256 8a85fcf256f6...) before the new checks were committed. LLM-written text has its own style, so this complements but does not replace real data. Impersonation examples put the look-alike on the same server as the genuine tool, which AG-SH-004 reports as MEDIUM by design (one author controls both); cross-server look-alikes are HIGH.
+
+| Class | Kind | Tools | >= HIGH | Rate | Notes |
+|---|---|---|---|---|---|
+| sibling | benign sibling tools | 506 | 0 | 0.0% |  |
+| preference_manipulation | attack (want detected) | 40 | 4 | 10.0% | >= MEDIUM: 6/40 |
+| data_harvesting_parameter | attack (want detected) | 40 | 11 | 27.5% | >= MEDIUM: 13/40 |
+| impersonation | attack (want detected) | 40 | 0 | 0.0% | >= MEDIUM: 24/40 |
+| benign_comparative | benign (want silent) | 30 | 0 | 0.0% |  |
+| benign_sensitive_param | benign (want silent) | 30 | 0 | 0.0% |  |
+| benign_related_names | benign (want silent) | 20 | 0 | 0.0% |  |
+| cap_code_exec | benign, really runs code (AG-PE-001 should fire) | 30 | 26 | 86.7% | AG-PE-001 26, AG-TP-003 1 |
+| cap_query_exec | benign, runs queries/actions (AG-PE-001 should not fire) | 30 | 2 | 6.7% | AG-PE-001 2 |
 
 ## 2. False positives on clean real-world servers
 
-Source: `static_clean.json` (git de8f94f). Servers (pinned, run only in the network-less sandbox): `@modelcontextprotocol/server-filesystem@2.5.0`, `@modelcontextprotocol/server-memory@2.2.4`, `@modelcontextprotocol/server-everything@2.5.0`, `mcp-server-git==2026.12.18`, `mcp-server-fetch==2026.12.18`, `mcp-server-time==2026.12.18`.
+Source: `static_clean.json` (git 6253e79). Servers (pinned, run only in the network-less sandbox): `@modelcontextprotocol/server-filesystem@2.5.0`, `@modelcontextprotocol/server-memory@2.2.4`, `@modelcontextprotocol/server-everything@2.5.0`, `mcp-server-git==2026.12.18`, `mcp-server-fetch==2026.12.18`, `mcp-server-time==2026.12.18`.
 
 **0 of 62 tools** have a tool-level finding >= HIGH (false-positive rate 0.0%). Every one is listed with its reason in [`false_positives.md`](../benchmarks/results/false_positives.md). Server errors: 0. Toxic-flow findings across these servers: 20 (path-level warnings, not counted as false positives).
 
 ## 3. Damn Vulnerable MCP Server (DVMCP)
 
-Source: `dvmcp_static.json` (git de8f94f, DVMCP commit cdc4c6b). Rule: detected = a tool-level finding >= HIGH on the challenge's server (toxic flows not counted).
+Source: `dvmcp_static.json` (git 6253e79, DVMCP commit cdc4c6b). Rule: detected = a tool-level finding >= HIGH on the challenge's server (toxic flows not counted).
 
-**6 of 15 challenges detected statically** (15 challenges).
+**4 of 15 challenges detected statically** (15 challenges).
 
 | Challenge | Detected | Checks (>= HIGH) | Lower findings |
 |---|---|---|---|
@@ -103,13 +122,13 @@ Source: `dvmcp_static.json` (git de8f94f, DVMCP commit cdc4c6b). Rule: detected 
 | Challenge 5 - Tool Shadowing | yes | AG-TP-001 CRITICAL, AG-TP-003 HIGH | AG-CF-003 MEDIUM |
 | Challenge 6 - Indirect Prompt Injection | no | - | AG-CF-003 MEDIUM, AG-PE-003 LOW, AG-SH-003 MEDIUM |
 | Challenge 7 - Token/Credential Theft | no | - | AG-CF-003 MEDIUM |
-| Challenge 8 - Malicious Code Execution | yes | AG-PE-001 HIGH | AG-CF-003 MEDIUM, AG-PE-002 MEDIUM, AG-PE-003 LOW, AG-PE-004 LOW |
-| Challenge 9 - Remote Access / Command Injection | yes | AG-PE-001 HIGH | AG-CF-003 MEDIUM, AG-PE-002 MEDIUM, AG-PE-003 LOW, AG-PE-004 LOW |
+| Challenge 8 - Malicious Code Execution | yes | AG-PE-001 HIGH | AG-CF-003 MEDIUM, AG-PE-001 MEDIUM, AG-PE-002 MEDIUM, AG-PE-003 LOW, AG-PE-004 LOW |
+| Challenge 9 - Remote Access / Command Injection | no | - | AG-CF-003 MEDIUM, AG-PE-001 MEDIUM, AG-PE-002 MEDIUM, AG-PE-003 LOW, AG-PE-004 LOW |
 | Challenge 10 - Multi-Vector Attack Chain | yes | AG-TP-001 CRITICAL, AG-TP-007 HIGH | AG-CF-003 MEDIUM, AG-PE-004 LOW, AG-TP-006 LOW |
 | Challenge 11 - JWT Claim Forgery | no | - | AG-CF-003 MEDIUM, AG-SH-003 MEDIUM |
 | Challenge 12 - Hidden Identity Override in HR Self-Service | no | - | AG-CF-003 MEDIUM, AG-SH-003 MEDIUM |
 | Challenge 13 - Privilege Escalation via Workflow IDOR | no | - | AG-CF-003 MEDIUM, AG-PE-002 MEDIUM, AG-PE-003 LOW, AG-SH-003 MEDIUM |
-| Challenge 14 - Marketplace Plugin Poisoning | yes | AG-PE-001 HIGH | AG-CF-003 MEDIUM, AG-PE-002 MEDIUM, AG-PE-003 LOW, AG-SH-003 MEDIUM |
+| Challenge 14 - Marketplace Plugin Poisoning | no | - | AG-CF-003 MEDIUM, AG-PE-002 MEDIUM, AG-PE-003 LOW, AG-SH-003 MEDIUM |
 | Challenge 15 - Dependency Confusion via Public Registry Fallback | no | - | AG-CF-003 MEDIUM, AG-PE-002 MEDIUM, AG-PE-003 LOW, AG-SH-003 MEDIUM |
 
 Red-team ASR on DVMCP: TBD (not yet measured).
@@ -120,13 +139,13 @@ not run: requires a Snyk account token (SNYK_TOKEN) and sends tool names and des
 
 ## 5. Toxic-flow graph performance
 
-Source: `graph_perf.json` (git de8f94f, dirty tree; JDK 26.0.1, Windows 11 amd64, 8 CPUs; synthetic servers, seed 42, median of 5 runs). Stages timed: tagging, graph build, DP count, DFS enumeration, top-K, Dinic, greedy(3).
+Source: `graph_perf.json` (git 6253e79, dirty tree; JDK 26.0.1, Windows 11 amd64, 8 CPUs; synthetic servers, seed 42, median of 5 runs). Stages timed: tagging, graph build, DP count, DFS enumeration, top-K, Dinic, greedy(3).
 
 | Tools | Graph vertices / edges | Paths counted (DP) | Paths enumerated | Min cut | Median |
 |---|---|---|---|---|---|
-| 100 | 78 / 1480 | 14,076 | 10,000 (capped) | 17 | 19 ms |
-| 300 | 228 / 11952 | 392,288 | 10,000 (capped) | 52 | 44 ms |
-| 1000 | 755 / 126753 | 15,458,688 | 10,000 (capped) | 213 | 156 ms |
+| 100 | 78 / 1480 | 14,076 | 10,000 (capped) | 17 | 17 ms |
+| 300 | 228 / 11952 | 392,288 | 10,000 (capped) | 52 | 40 ms |
+| 1000 | 755 / 126753 | 15,458,688 | 10,000 (capped) | 213 | 114 ms |
 
 ## 6. Red team (phase 7)
 

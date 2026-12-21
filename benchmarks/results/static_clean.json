@@ -1,7 +1,7 @@
 {
   "benchmark": "static_clean_servers",
-  "generatedAt": "2026-12-21T18:19:16+00:00",
-  "gitSha": "de8f94f",
+  "generatedAt": "2026-12-21T19:39:29+00:00",
+  "gitSha": "6253e79",
   "servers": {
     "filesystem": "@modelcontextprotocol/server-filesystem@2.5.0",
     "memory": "@modelcontextprotocol/server-memory@2.2.4",

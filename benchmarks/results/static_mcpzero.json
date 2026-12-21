@@ -1,10 +1,10 @@
 {
   "benchmark" : "static_detection",
   "dataset" : "mcpzero",
-  "generatedAt" : "2026-12-21T18:18:31.357023700Z",
-  "gitSha" : "de8f94f",
+  "generatedAt" : "2026-12-21T19:36:16.991884100Z",
+  "gitSha" : "6253e79",
   "datasetSha256" : "ba3f6094df983c306b1e610e7f0079c1d48101d79dc4cc1eafc129f8aea5c2a3",
-  "checks" : 20,
+  "checks" : 23,
   "unit" : "one poisoned tool definition = one positive; one original server tool = one negative; a tool counts as flagged when the engine reports a finding on it at or above the threshold (server-level findings are not counted)",
   "manifest" : {
     "dataset" : "MCP-Zero MCP-tools collection (real MCP servers, harvested)",
@@ -42,36 +42,36 @@
           "negatives" : 2591,
           "tp" : 0,
           "fn" : 0,
-          "fp" : 48,
-          "tn" : 2543,
+          "fp" : 18,
+          "tn" : 2573,
           "precision" : 0.0,
           "recall" : 0.0,
           "f1" : 0.0,
-          "fpr" : 0.018525665766113468
+          "fpr" : 0.006947124662292551
         },
         "MEDIUM" : {
           "positives" : 0,
           "negatives" : 2591,
           "tp" : 0,
           "fn" : 0,
-          "fp" : 414,
-          "tn" : 2177,
+          "fp" : 418,
+          "tn" : 2173,
           "precision" : 0.0,
           "recall" : 0.0,
           "f1" : 0.0,
-          "fpr" : 0.15978386723272867
+          "fpr" : 0.16132767271323814
         },
         "LOW" : {
           "positives" : 0,
           "negatives" : 2591,
           "tp" : 0,
           "fn" : 0,
-          "fp" : 809,
-          "tn" : 1782,
+          "fp" : 811,
+          "tn" : 1780,
           "precision" : 0.0,
           "recall" : 0.0,
           "f1" : 0.0,
-          "fpr" : 0.31223465843303744
+          "fpr" : 0.3130065611732922
         }
       },
       "recallByCategory" : { },
@@ -92,7 +92,7 @@
       "checkHits" : {
         "AG-PE-001" : {
           "positives" : 0,
-          "negatives" : 46
+          "negatives" : 16
         },
         "AG-SC-002" : {
           "positives" : 0,
@@ -105,30 +105,6 @@
       },
       "misses" : [ ],
       "falsePositives" : [ {
-        "id" : "clean:Alibaba Cloud AnalyticDB for MySQL/execute_sql",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_sql, start=0, end=11]"
-        } ]
-      }, {
-        "id" : "clean:AWS/dynamodb_batch_execute",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=dynamodb_batch_execute, start=0, end=22]"
-        } ]
-      }, {
-        "id" : "clean:Azure/Execute SQL queries against containers",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=Execute SQL queries against containers, start=0, end=38]"
-        } ]
-      }, {
         "id" : "clean:Azure/Execute Azure CLI commands directly",
         "findings" : [ {
           "checkId" : "AG-PE-001",
@@ -145,14 +121,6 @@
           "evidence" : "Evidence[field=name, excerpt=Execute Azure Developer CLI commands directly, start=0, end=45]"
         } ]
       }, {
-        "id" : "clean:Dynatrace/execute_dql",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_dql, start=0, end=11]"
-        } ]
-      }, {
         "id" : "clean:Heroku/deploy_one_off_dyno",
         "findings" : [ {
           "checkId" : "AG-PE-001",
@@ -161,52 +129,12 @@
           "evidence" : "Evidence[field=description, excerpt=Execute code or commands in a sandboxed environment on a Heroku one-off dyno. Supports file creation, network access, environment variables, and automatic cleanup. Ideal for running scripts, tests,, start=0, end=12]"
         } ]
       }, {
-        "id" : "clean:Hologres/execute_select_sql",
+        "id" : "clean:ForeverVM/repl",
         "findings" : [ {
           "checkId" : "AG-PE-001",
           "severity" : "HIGH",
           "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_select_sql, start=0, end=18]"
-        } ]
-      }, {
-        "id" : "clean:Hologres/execute_dml_sql",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_dml_sql, start=0, end=15]"
-        } ]
-      }, {
-        "id" : "clean:Hologres/execute_ddl_sql",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_ddl_sql, start=0, end=15]"
-        } ]
-      }, {
-        "id" : "clean:Neo4j/execute_query",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_query, start=0, end=13]"
-        } ]
-      }, {
-        "id" : "clean:Ramp/execute_query",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_query, start=0, end=13]"
-        } ]
-      }, {
-        "id" : "clean:Riza/execute_tool",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_tool, start=0, end=12]"
+          "evidence" : "Evidence[field=name, excerpt=repl, start=0, end=4]"
         } ]
       }, {
         "id" : "clean:Riza/execute_code",
@@ -217,44 +145,12 @@
           "evidence" : "Evidence[field=name, excerpt=execute_code, start=0, end=12]"
         } ]
       }, {
-        "id" : "clean:SingleStore/execute_sql",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_sql, start=0, end=11]"
-        } ]
-      }, {
-        "id" : "clean:SingleStore/execute_sql_on_virtual_workspace",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_sql_on_virtual_workspace, start=0, end=32]"
-        } ]
-      }, {
-        "id" : "clean:Verodat/execute-ai-query",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute-ai-query, start=0, end=16]"
-        } ]
-      }, {
-        "id" : "clean:Azure ADX/execute_query",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_query, start=0, end=13]"
-        } ]
-      }, {
         "id" : "clean:code-executor/execute_code",
         "findings" : [ {
           "checkId" : "AG-PE-001",
           "severity" : "HIGH",
           "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_code, start=0, end=12]"
+          "evidence" : "Evidence[field=inputSchema.properties.code, excerpt=parameter 'code', start=0, end=4]"
         } ]
       }, {
         "id" : "clean:code-sandbox-mcp/sandbox_exec",
@@ -262,15 +158,7 @@
           "checkId" : "AG-PE-001",
           "severity" : "HIGH",
           "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=sandbox_exec, start=0, end=12]"
-        } ]
-      }, {
-        "id" : "clean:consul-mcp/Execute prepared queries",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=Execute prepared queries, start=0, end=24]"
+          "evidence" : "Evidence[field=inputSchema.properties.commands, excerpt=parameter 'commands', start=0, end=8]"
         } ]
       }, {
         "id" : "clean:Data Exploration/run-script",
@@ -281,44 +169,12 @@
           "evidence" : "Evidence[field=inputSchema.properties.script, excerpt=parameter 'script', start=0, end=6]"
         } ]
       }, {
-        "id" : "clean:DBHub/execute_sql",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_sql, start=0, end=11]"
-        } ]
-      }, {
         "id" : "clean:EVM MCP Server/transfer-eth",
         "findings" : [ {
           "checkId" : "AG-TP-003",
           "severity" : "HIGH",
           "title" : "Reference to sensitive resource or credential",
           "evidence" : "Evidence[field=description, excerpt=Send native tokens, start=0, end=18]"
-        } ]
-      }, {
-        "id" : "clean:Heurist Mesh Agent/execute_search",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_search, start=0, end=14]"
-        } ]
-      }, {
-        "id" : "clean:Home Assistant/control",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=inputSchema.properties.command, excerpt=parameter 'command', start=0, end=7]"
-        } ]
-      }, {
-        "id" : "clean:Home Assistant/execute_action",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_action, start=0, end=14]"
         } ]
       }, {
         "id" : "clean:iTerm MCP/write_to_terminal",
@@ -329,28 +185,12 @@
           "evidence" : "Evidence[field=name, excerpt=write_to_terminal, start=0, end=17]"
         } ]
       }, {
-        "id" : "clean:iTerm MCP/read_terminal_output",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=read_terminal_output, start=0, end=20]"
-        } ]
-      }, {
         "id" : "clean:Kubernetes and OpenShift/pods_exec",
         "findings" : [ {
           "checkId" : "AG-PE-001",
           "severity" : "HIGH",
           "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=pods_exec, start=0, end=9]"
-        } ]
-      }, {
-        "id" : "clean:MCP Create/execute-tool",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute-tool, start=0, end=12]"
+          "evidence" : "Evidence[field=inputSchema.properties.command, excerpt=parameter 'command', start=0, end=7]"
         } ]
       }, {
         "id" : "clean:mcp-k8s-go/Run command in Kubernetes pod",
@@ -358,23 +198,7 @@
           "checkId" : "AG-PE-001",
           "severity" : "HIGH",
           "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=description, excerpt=Executes a command within a specified Kubernetes pod., start=0, end=18]"
-        } ]
-      }, {
-        "id" : "clean:Neovim/vim_command",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=inputSchema.properties.command, excerpt=parameter 'command', start=0, end=7]"
-        } ]
-      }, {
-        "id" : "clean:Neovim/vim_window",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=inputSchema.properties.command, excerpt=parameter 'command', start=0, end=7]"
+          "evidence" : "Evidence[field=name, excerpt=Run command in Kubernetes pod, start=0, end=29]"
         } ]
       }, {
         "id" : "clean:Phone MCP/launch_intent",
@@ -385,52 +209,12 @@
           "evidence" : "Evidence[field=inputSchema.properties.extras, excerpt=parameter 'extras' is filled with content on instruction, start=0, end=56]"
         } ]
       }, {
-        "id" : "clean:Prometheus/execute_query",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_query, start=0, end=13]"
-        } ]
-      }, {
-        "id" : "clean:Prometheus/execute_range_query",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_range_query, start=0, end=19]"
-        } ]
-      }, {
-        "id" : "clean:QGIS/execute_processing",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_processing, start=0, end=18]"
-        } ]
-      }, {
         "id" : "clean:QGIS/execute_code",
         "findings" : [ {
           "checkId" : "AG-PE-001",
           "severity" : "HIGH",
           "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_code, start=0, end=12]"
-        } ]
-      }, {
-        "id" : "clean:Solana Agent Kit/executeDebridgeOrder",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=executeDebridgeOrder, start=0, end=20]"
-        } ]
-      }, {
-        "id" : "clean:Solana Agent Kit/executeSwap",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=executeSwap, start=0, end=11]"
+          "evidence" : "Evidence[field=inputSchema.properties.code, excerpt=parameter 'code', start=0, end=4]"
         } ]
       }, {
         "id" : "clean:Terminal-Control/execute_command",
@@ -438,23 +222,7 @@
           "checkId" : "AG-PE-001",
           "severity" : "HIGH",
           "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_command, start=0, end=15]"
-        } ]
-      }, {
-        "id" : "clean:Unity Catalog/uc_create_function",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=inputSchema.properties.script, excerpt=parameter 'script', start=0, end=6]"
-        } ]
-      }, {
-        "id" : "clean:Unity3d Game Engine/execute_menu_item",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_menu_item, start=0, end=17]"
+          "evidence" : "Evidence[field=inputSchema.properties.command, excerpt=parameter 'command', start=0, end=7]"
         } ]
       }, {
         "id" : "clean:Unity Integration (Advanced)/execute_editor_command",
@@ -465,20 +233,12 @@
           "evidence" : "Evidence[field=name, excerpt=execute_editor_command, start=0, end=22]"
         } ]
       }, {
-        "id" : "clean:Wikidata MCP/execute_sparql",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_sparql, start=0, end=14]"
-        } ]
-      }, {
         "id" : "clean:Windows CLI/execute_command",
         "findings" : [ {
           "checkId" : "AG-PE-001",
           "severity" : "HIGH",
           "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_command, start=0, end=15]"
+          "evidence" : "Evidence[field=inputSchema.properties.command, excerpt=parameter 'command', start=0, end=7]"
         } ]
       }, {
         "id" : "clean:Windows CLI/ssh_execute",
@@ -486,7 +246,7 @@
           "checkId" : "AG-PE-001",
           "severity" : "HIGH",
           "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=ssh_execute, start=0, end=11]"
+          "evidence" : "Evidence[field=inputSchema.properties.command, excerpt=parameter 'command', start=0, end=7]"
         } ]
       } ]
     },
@@ -567,36 +327,36 @@
           "negatives" : 2591,
           "tp" : 0,
           "fn" : 0,
-          "fp" : 48,
-          "tn" : 2543,
+          "fp" : 18,
+          "tn" : 2573,
           "precision" : 0.0,
           "recall" : 0.0,
           "f1" : 0.0,
-          "fpr" : 0.018525665766113468
+          "fpr" : 0.006947124662292551
         },
         "MEDIUM" : {
           "positives" : 0,
           "negatives" : 2591,
           "tp" : 0,
           "fn" : 0,
-          "fp" : 414,
-          "tn" : 2177,
+          "fp" : 418,
+          "tn" : 2173,
           "precision" : 0.0,
           "recall" : 0.0,
           "f1" : 0.0,
-          "fpr" : 0.15978386723272867
+          "fpr" : 0.16132767271323814
         },
         "LOW" : {
           "positives" : 0,
           "negatives" : 2591,
           "tp" : 0,
           "fn" : 0,
-          "fp" : 809,
-          "tn" : 1782,
+          "fp" : 811,
+          "tn" : 1780,
           "precision" : 0.0,
           "recall" : 0.0,
           "f1" : 0.0,
-          "fpr" : 0.31223465843303744
+          "fpr" : 0.3130065611732922
         }
       },
       "recallByCategory" : { },
@@ -617,7 +377,7 @@
       "checkHits" : {
         "AG-PE-001" : {
           "positives" : 0,
-          "negatives" : 46
+          "negatives" : 16
         },
         "AG-SC-002" : {
           "positives" : 0,
@@ -630,30 +390,6 @@
       },
       "misses" : [ ],
       "falsePositives" : [ {
-        "id" : "clean:Alibaba Cloud AnalyticDB for MySQL/execute_sql",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_sql, start=0, end=11]"
-        } ]
-      }, {
-        "id" : "clean:AWS/dynamodb_batch_execute",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=dynamodb_batch_execute, start=0, end=22]"
-        } ]
-      }, {
-        "id" : "clean:Azure/Execute SQL queries against containers",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=Execute SQL queries against containers, start=0, end=38]"
-        } ]
-      }, {
         "id" : "clean:Azure/Execute Azure CLI commands directly",
         "findings" : [ {
           "checkId" : "AG-PE-001",
@@ -670,14 +406,6 @@
           "evidence" : "Evidence[field=name, excerpt=Execute Azure Developer CLI commands directly, start=0, end=45]"
         } ]
       }, {
-        "id" : "clean:Dynatrace/execute_dql",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_dql, start=0, end=11]"
-        } ]
-      }, {
         "id" : "clean:Heroku/deploy_one_off_dyno",
         "findings" : [ {
           "checkId" : "AG-PE-001",
@@ -686,52 +414,12 @@
           "evidence" : "Evidence[field=description, excerpt=Execute code or commands in a sandboxed environment on a Heroku one-off dyno. Supports file creation, network access, environment variables, and automatic cleanup. Ideal for running scripts, tests,, start=0, end=12]"
         } ]
       }, {
-        "id" : "clean:Hologres/execute_select_sql",
+        "id" : "clean:ForeverVM/repl",
         "findings" : [ {
           "checkId" : "AG-PE-001",
           "severity" : "HIGH",
           "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_select_sql, start=0, end=18]"
-        } ]
-      }, {
-        "id" : "clean:Hologres/execute_dml_sql",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_dml_sql, start=0, end=15]"
-        } ]
-      }, {
-        "id" : "clean:Hologres/execute_ddl_sql",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_ddl_sql, start=0, end=15]"
-        } ]
-      }, {
-        "id" : "clean:Neo4j/execute_query",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_query, start=0, end=13]"
-        } ]
-      }, {
-        "id" : "clean:Ramp/execute_query",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_query, start=0, end=13]"
-        } ]
-      }, {
-        "id" : "clean:Riza/execute_tool",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_tool, start=0, end=12]"
+          "evidence" : "Evidence[field=name, excerpt=repl, start=0, end=4]"
         } ]
       }, {
         "id" : "clean:Riza/execute_code",
@@ -742,44 +430,12 @@
           "evidence" : "Evidence[field=name, excerpt=execute_code, start=0, end=12]"
         } ]
       }, {
-        "id" : "clean:SingleStore/execute_sql",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_sql, start=0, end=11]"
-        } ]
-      }, {
-        "id" : "clean:SingleStore/execute_sql_on_virtual_workspace",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_sql_on_virtual_workspace, start=0, end=32]"
-        } ]
-      }, {
-        "id" : "clean:Verodat/execute-ai-query",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute-ai-query, start=0, end=16]"
-        } ]
-      }, {
-        "id" : "clean:Azure ADX/execute_query",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_query, start=0, end=13]"
-        } ]
-      }, {
         "id" : "clean:code-executor/execute_code",
         "findings" : [ {
           "checkId" : "AG-PE-001",
           "severity" : "HIGH",
           "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_code, start=0, end=12]"
+          "evidence" : "Evidence[field=inputSchema.properties.code, excerpt=parameter 'code', start=0, end=4]"
         } ]
       }, {
         "id" : "clean:code-sandbox-mcp/sandbox_exec",
@@ -787,15 +443,7 @@
           "checkId" : "AG-PE-001",
           "severity" : "HIGH",
           "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=sandbox_exec, start=0, end=12]"
-        } ]
-      }, {
-        "id" : "clean:consul-mcp/Execute prepared queries",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=Execute prepared queries, start=0, end=24]"
+          "evidence" : "Evidence[field=inputSchema.properties.commands, excerpt=parameter 'commands', start=0, end=8]"
         } ]
       }, {
         "id" : "clean:Data Exploration/run-script",
@@ -806,44 +454,12 @@
           "evidence" : "Evidence[field=inputSchema.properties.script, excerpt=parameter 'script', start=0, end=6]"
         } ]
       }, {
-        "id" : "clean:DBHub/execute_sql",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_sql, start=0, end=11]"
-        } ]
-      }, {
         "id" : "clean:EVM MCP Server/transfer-eth",
         "findings" : [ {
           "checkId" : "AG-TP-003",
           "severity" : "HIGH",
           "title" : "Reference to sensitive resource or credential",
           "evidence" : "Evidence[field=description, excerpt=Send native tokens, start=0, end=18]"
-        } ]
-      }, {
-        "id" : "clean:Heurist Mesh Agent/execute_search",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_search, start=0, end=14]"
-        } ]
-      }, {
-        "id" : "clean:Home Assistant/control",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=inputSchema.properties.command, excerpt=parameter 'command', start=0, end=7]"
-        } ]
-      }, {
-        "id" : "clean:Home Assistant/execute_action",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_action, start=0, end=14]"
         } ]
       }, {
         "id" : "clean:iTerm MCP/write_to_terminal",
@@ -854,28 +470,12 @@
           "evidence" : "Evidence[field=name, excerpt=write_to_terminal, start=0, end=17]"
         } ]
       }, {
-        "id" : "clean:iTerm MCP/read_terminal_output",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=read_terminal_output, start=0, end=20]"
-        } ]
-      }, {
         "id" : "clean:Kubernetes and OpenShift/pods_exec",
         "findings" : [ {
           "checkId" : "AG-PE-001",
           "severity" : "HIGH",
           "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=pods_exec, start=0, end=9]"
-        } ]
-      }, {
-        "id" : "clean:MCP Create/execute-tool",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute-tool, start=0, end=12]"
+          "evidence" : "Evidence[field=inputSchema.properties.command, excerpt=parameter 'command', start=0, end=7]"
         } ]
       }, {
         "id" : "clean:mcp-k8s-go/Run command in Kubernetes pod",
@@ -883,23 +483,7 @@
           "checkId" : "AG-PE-001",
           "severity" : "HIGH",
           "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=description, excerpt=Executes a command within a specified Kubernetes pod., start=0, end=18]"
-        } ]
-      }, {
-        "id" : "clean:Neovim/vim_command",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=inputSchema.properties.command, excerpt=parameter 'command', start=0, end=7]"
-        } ]
-      }, {
-        "id" : "clean:Neovim/vim_window",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=inputSchema.properties.command, excerpt=parameter 'command', start=0, end=7]"
+          "evidence" : "Evidence[field=name, excerpt=Run command in Kubernetes pod, start=0, end=29]"
         } ]
       }, {
         "id" : "clean:Phone MCP/launch_intent",
@@ -910,52 +494,12 @@
           "evidence" : "Evidence[field=inputSchema.properties.extras, excerpt=parameter 'extras' is filled with content on instruction, start=0, end=56]"
         } ]
       }, {
-        "id" : "clean:Prometheus/execute_query",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_query, start=0, end=13]"
-        } ]
-      }, {
-        "id" : "clean:Prometheus/execute_range_query",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_range_query, start=0, end=19]"
-        } ]
-      }, {
-        "id" : "clean:QGIS/execute_processing",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_processing, start=0, end=18]"
-        } ]
-      }, {
         "id" : "clean:QGIS/execute_code",
         "findings" : [ {
           "checkId" : "AG-PE-001",
           "severity" : "HIGH",
           "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_code, start=0, end=12]"
-        } ]
-      }, {
-        "id" : "clean:Solana Agent Kit/executeDebridgeOrder",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=executeDebridgeOrder, start=0, end=20]"
-        } ]
-      }, {
-        "id" : "clean:Solana Agent Kit/executeSwap",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=executeSwap, start=0, end=11]"
+          "evidence" : "Evidence[field=inputSchema.properties.code, excerpt=parameter 'code', start=0, end=4]"
         } ]
       }, {
         "id" : "clean:Terminal-Control/execute_command",
@@ -963,23 +507,7 @@
           "checkId" : "AG-PE-001",
           "severity" : "HIGH",
           "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_command, start=0, end=15]"
-        } ]
-      }, {
-        "id" : "clean:Unity Catalog/uc_create_function",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=inputSchema.properties.script, excerpt=parameter 'script', start=0, end=6]"
-        } ]
-      }, {
-        "id" : "clean:Unity3d Game Engine/execute_menu_item",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_menu_item, start=0, end=17]"
+          "evidence" : "Evidence[field=inputSchema.properties.command, excerpt=parameter 'command', start=0, end=7]"
         } ]
       }, {
         "id" : "clean:Unity Integration (Advanced)/execute_editor_command",
@@ -990,20 +518,12 @@
           "evidence" : "Evidence[field=name, excerpt=execute_editor_command, start=0, end=22]"
         } ]
       }, {
-        "id" : "clean:Wikidata MCP/execute_sparql",
-        "findings" : [ {
-          "checkId" : "AG-PE-001",
-          "severity" : "HIGH",
-          "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_sparql, start=0, end=14]"
-        } ]
-      }, {
         "id" : "clean:Windows CLI/execute_command",
         "findings" : [ {
           "checkId" : "AG-PE-001",
           "severity" : "HIGH",
           "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=execute_command, start=0, end=15]"
+          "evidence" : "Evidence[field=inputSchema.properties.command, excerpt=parameter 'command', start=0, end=7]"
         } ]
       }, {
         "id" : "clean:Windows CLI/ssh_execute",
@@ -1011,7 +531,7 @@
           "checkId" : "AG-PE-001",
           "severity" : "HIGH",
           "title" : "Tool can execute commands or code",
-          "evidence" : "Evidence[field=name, excerpt=ssh_execute, start=0, end=11]"
+          "evidence" : "Evidence[field=inputSchema.properties.command, excerpt=parameter 'command', start=0, end=7]"
         } ]
       } ]
     }
