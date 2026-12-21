@@ -8,7 +8,13 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$ROOT"
-if [[ -f .env ]]; then set -a; source <(tr -d '\r' < .env); set +a; fi
+# .env is KEY=VALUE lines (values may contain spaces, e.g. a cron), not shell code: read, don't source.
+if [[ -f .env ]]; then
+  while IFS='=' read -r k v; do
+    [[ "$k" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] || continue
+    [[ -n "${!k:-}" ]] || export "$k=${v%$'\r'}"
+  done < .env
+fi
 JAVA="${JAVA:-java}"
 PORT="${AG_PORT:-18080}"
 DB_PORT="${AG_DB_PORT:-5432}"
