@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title th:text="'AgentGuard report ' + ${scanId}">AgentGuard report</title>
+<style>
+  :root {
+    --ink: #1d2433; --muted: #5d6779; --line: #e3e7ee; --bg: #f6f7f9; --card: #fff;
+    --critical: #b42318; --high: #c4320a; --medium: #b54708; --low: #3e7b5c; --info: #5d6779;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1080px; margin: 0 auto; padding: 32px 24px 64px; }
+  header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  h1 { font-size: 22px; margin: 0; }
+  h2 { font-size: 17px; margin: 0 0 12px; }
+  .meta { color: var(--muted); font-size: 13px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+          padding: 20px 24px; margin-top: 20px; }
+  .summary { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: center; }
+  .gauge text { font-weight: 650; }
+  .band { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px;
+          font-weight: 650; letter-spacing: .04em; color: #fff; }
+  .critical { background: var(--critical); } .high { background: var(--high); }
+  .medium { background: var(--medium); } .low { background: var(--low); } .info { background: var(--info); }
+  .counts { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 0; padding: 0; list-style: none; }
+  .counts li { border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; min-width: 92px; }
+  .counts b { display: block; font-size: 20px; }
+  .counts span { color: var(--muted); font-size: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase;
+       letter-spacing: .04em; border-top: 0; }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  code, .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 13px; }
+  .evidence { margin: 6px 0 0; padding: 0; list-style: none; color: var(--muted); }
+  .evidence li { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px;
+                 white-space: pre-wrap; word-break: break-word; }
+  .fix { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .flow { padding: 12px 0; border-top: 1px solid var(--line); }
+  .flow:first-of-type { border-top: 0; }
+  .cut { border-left: 4px solid var(--low); }
+  .empty { color: var(--muted); }
+  details summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+  @media print { body { background: #fff; } .card { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>AgentGuard scan report</h1>
+    <div class="meta"><span th:text="${finishedAt}">date</span> · scan <span class="mono" th:text="${scanId}">id</span></div>
+  </header>
+
+  <section class="card summary">
+    <svg class="gauge" viewBox="0 0 200 120" width="200" height="120" role="img"
+         th:attr="aria-label='Risk score ' + ${score} + ' of 1000'">
+      <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#e3e7ee" stroke-width="16"
+            stroke-linecap="round"/>
+      <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke-width="16" stroke-linecap="round"
+            th:attr="stroke-dasharray=${gaugeDash},stroke=${gaugeColor}"/>
+      <text x="100" y="92" text-anchor="middle" font-size="34" fill="#1d2433" th:text="${score}">0</text>
+      <text x="100" y="114" text-anchor="middle" font-size="11" fill="#5d6779">of 1000</text>
+    </svg>
+    <div>
+      <span class="band" th:classappend="${bandClass}" th:text="${band}">LOW</span>
+      <span class="meta">risk · <span th:text="${servers}">0</span> servers ·
+        <span th:text="${tools}">0</span> tools · scorer <span th:text="${scorer}">x</span></span>
+      <ul class="counts">
+        <li th:each="c : ${counts}"><b th:text="${c.value}">0</b><span th:text="${c.key}">SEV</span></li>
+      </ul>
+      <details>
+        <summary>Why this score</summary>
+        <table>
+          <tr th:each="c : ${components}"><td class="mono" th:text="${c.key}">k</td><td class="num" th:text="${c.value}">v</td></tr>
+        </table>
+      </details>
+    </div>
+  </section>
+
+  <section class="card" th:if="${!errors.isEmpty()}">
+    <h2>Servers that could not be scanned</h2>
+    <table>
+      <tr><th>Server</th><th>Error</th></tr>
+      <tr th:each="e : ${errors}"><td class="mono" th:text="${e.server}">s</td><td th:text="${e.message}">m</td></tr>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Toxic flows</h2>
+    <p class="empty" th:if="${flows.isEmpty()}">No path from untrusted input through private data to an external sink.</p>
+    <div th:unless="${flows.isEmpty()}">
+      <p class="meta">
+        <span th:text="${totalPaths}">0</span> toxic paths in total<span th:if="${truncated}"> (ranking covers the first enumerated paths)</span>;
+        top <span th:text="${flows.size()}">0</span> by risk:
+      </p>
+      <div class="flow" th:each="f : ${flows}">
+        <div><b th:text="'#' + ${f.rank}">#1</b> <span class="mono" th:text="${f.path}">a → b → c</span>
+          <span class="meta">risk <span th:text="${f.risk}">0</span></span></div>
+        <div th:text="${f.narrative}">narrative</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card cut" th:unless="${cut.isEmpty()}">
+    <h2>Smallest fix</h2>
+    <p>Remove or require human approval for these tools to break
+      <b th:text="${cutFraction}">100%</b> of toxic paths:</p>
+    <ul><li class="mono" th:each="t : ${cut}" th:text="${t}">tool</li></ul>
+    <div th:unless="${greedy.isEmpty()}">
+      <p class="meta">If you can only change a few tools, in this order:</p>
+      <table>
+        <tr><th>Step</th><th>Tool</th><th>Paths left</th><th>Removed</th></tr>
+        <tr th:each="g : ${greedy}">
+          <td class="num" th:text="${g.k}">1</td><td class="mono" th:text="${g.tool}">t</td>
+          <td class="num" th:text="${g.remaining}">0</td><td class="num" th:text="${g.removed}">100%</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" th:unless="${drift.isEmpty()}">
+    <h2>Drift since approval</h2>
+    <table>
+      <tr><th>Severity</th><th>Check</th><th>Server / tool</th><th>What changed</th></tr>
+      <tr th:each="f : ${drift}">
+        <td><span class="band" th:classappend="${f.sevClass}" th:text="${f.severity}">HIGH</span></td>
+        <td class="mono" th:text="${f.checkId}">AG-DR-001</td>
+        <td class="mono" th:text="${f.target}">s / t</td>
+        <td><span th:text="${f.title}">t</span>
+          <ul class="evidence"><li th:each="e : ${f.evidence}" th:text="${e}">e</li></ul>
+          <div class="fix" th:text="${f.remediation}">fix</div></td>
+      </tr>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Findings</h2>
+    <p class="empty" th:if="${findings.isEmpty()}">No static findings.</p>
+    <table th:unless="${findings.isEmpty()}">
+      <tr><th>Severity</th><th>Check</th><th>Server / tool</th><th>Finding</th><th>Score</th></tr>
+      <tr th:each="f : ${findings}">
+        <td><span class="band" th:classappend="${f.sevClass}" th:text="${f.severity}">HIGH</span></td>
+        <td class="mono"><span th:text="${f.checkId}">id</span><br><span class="meta" th:text="${f.owasp}">MCP03</span></td>
+        <td class="mono" th:text="${f.target}">s / t</td>
+        <td><span th:text="${f.title}">t</span>
+          <ul class="evidence"><li th:each="e : ${f.evidence}" th:text="${e}">e</li></ul>
+          <div class="fix" th:text="${f.remediation}">fix</div></td>
+        <td class="num" th:text="${f.score}">0</td>
+      </tr>
+    </table>
+  </section>
+
+  <p class="meta">Generated by AgentGuard. The score is TruRisk-inspired, not Qualys TruRisk. Tool text above
+    is shown escaped; it was written by the scanned servers and may be hostile.</p>
+</main>
+</body>
+</html>

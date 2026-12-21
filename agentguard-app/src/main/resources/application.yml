@@ -5,6 +5,9 @@ spring:
     url: ${AG_DB_URL:jdbc:postgresql://localhost:5432/agentguard}
     username: ${AG_DB_USER:agentguard}
     password: ${AG_DB_PASSWORD:agentguard}
+  mvc:
+    problemdetails:
+      enabled: true
   jpa:
     open-in-view: false
     hibernate:
@@ -32,6 +35,14 @@ management:
         enabled: true
 
 agentguard:
+  api:
+    # Demo-grade write protection: non-GET /api/** requests need header X-AgentGuard-Key.
+    key: ${AG_API_KEY:}
+  scan:
+    max-concurrent: 4
+    max-servers: 50
+    scorer: truerisk-inspired     # or max-severity (baseline)
+    default-criticality: 3
   drift:
     # Spring cron (sec min hour day month weekday); "-" disables scheduled re-scans.
     cron: ${AG_DRIFT_CRON:0 0 */6 * * *}

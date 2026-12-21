@@ -24,6 +24,12 @@ import java.util.Set;
  */
 public final class ToxicFlowAnalyzer {
 
+  /** Rule id, OWASP reference and title of toxic-flow findings. */
+  public static final String CHECK_ID = ToxicFlowFindings.CHECK_ID;
+
+  public static final String OWASP_REF = ToxicFlowFindings.OWASP_REF;
+  public static final String TITLE = ToxicFlowFindings.TITLE;
+
   private final CapabilityTagger tagger;
   private final FlowSettings settings;
 

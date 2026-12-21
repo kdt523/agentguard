@@ -13,6 +13,7 @@ import io.agentguard.app.fixtures.FixtureCatalog;
 import io.agentguard.app.metrics.DriftMetricsListener;
 import io.agentguard.app.service.DriftService;
 import io.agentguard.app.service.SnapshotService;
+import io.agentguard.app.web.ApiGuardFilter;
 import io.agentguard.core.model.McpServerRef;
 import io.agentguard.core.model.Severity;
 import io.agentguard.core.model.Transport;
@@ -39,7 +40,7 @@ import org.springframework.test.web.servlet.MockMvc;
  * Prometheus counter, and the event visible at {@code GET /api/v1/servers/{key}/drift}.
  */
 @Tag("fixtures")
-@SpringBootTest
+@SpringBootTest(properties = "agentguard.api.key=it-key")
 @AutoConfigureMockMvc
 @RecordApplicationEvents
 @Import(PostgresContainerSupport.class)
@@ -69,6 +70,7 @@ class RugPullDriftIT {
 
     mvc.perform(
             post("/api/v1/servers/{key}/approve", key)
+                .header(ApiGuardFilter.HEADER, "it-key")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"approvedBy\":\"it\"}"))
         .andExpect(status().isOk())

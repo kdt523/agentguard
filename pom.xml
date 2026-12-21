@@ -34,6 +34,9 @@
     <springdoc.version>3.1.1</springdoc.version>
     <wiremock.version>3.13.2</wiremock.version>
     <jgrapht.version>1.5.3</jgrapht.version>
+    <json-schema-validator.version>3.0.9</json-schema-validator.version>
+    <!-- the OGNL version Thymeleaf 3.1.5 is built against (thymeleaf-parent); needed by the standalone engine -->
+    <ognl.version>3.3.4</ognl.version>
     <jacoco.version>0.8.15</jacoco.version>
     <!-- google-java-format 1.37.0 runs standalone via scripts/format.sh (see DECISIONS.md) -->
 
@@ -101,6 +104,16 @@
         <groupId>org.jgrapht</groupId>
         <artifactId>jgrapht-core</artifactId>
         <version>${jgrapht.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>ognl</groupId>
+        <artifactId>ognl</artifactId>
+        <version>${ognl.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.networknt</groupId>
+        <artifactId>json-schema-validator</artifactId>
+        <version>${json-schema-validator.version}</version>
       </dependency>
       <dependency>
         <groupId>org.wiremock</groupId>

@@ -24,7 +24,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import tools.jackson.databind.json.JsonMapper;
 
-@WebMvcTest(ServerController.class)
+@WebMvcTest(controllers = ServerController.class, properties = "agentguard.api.key=k")
 class ServerControllerTest {
 
   private static final Instant AT = Instant.parse("2026-12-21T10:00:00Z");
@@ -39,6 +39,7 @@ class ServerControllerTest {
         .thenReturn(new PinService.Approval("fixture-rugpull", 1, "abc", "alice", AT));
     mvc.perform(
             post("/api/v1/servers/fixture-rugpull/approve")
+                .header(ApiGuardFilter.HEADER, "k")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"approvedBy\":\" alice \"}"))
         .andExpect(status().isOk())
@@ -51,7 +52,8 @@ class ServerControllerTest {
   @Test
   void approve_withoutBody_defaultsApprover() throws Exception {
     when(pins.approve("srv", "api")).thenReturn(new PinService.Approval("srv", 0, "", "api", AT));
-    mvc.perform(post("/api/v1/servers/srv/approve")).andExpect(status().isOk());
+    mvc.perform(post("/api/v1/servers/srv/approve").header(ApiGuardFilter.HEADER, "k"))
+        .andExpect(status().isOk());
     verify(pins).approve("srv", "api");
   }
 
@@ -59,7 +61,7 @@ class ServerControllerTest {
   void approve_unknownServer_is404Problem() throws Exception {
     when(pins.approve(anyString(), anyString()))
         .thenThrow(new UnknownServerException("no snapshot for server 'x'; scan it first"));
-    mvc.perform(post("/api/v1/servers/x/approve"))
+    mvc.perform(post("/api/v1/servers/x/approve").header(ApiGuardFilter.HEADER, "k"))
         .andExpect(status().isNotFound())
         .andExpect(jsonPath("$.title").value("Unknown server"))
         .andExpect(jsonPath("$.detail").value("no snapshot for server 'x'; scan it first"));
@@ -67,9 +69,11 @@ class ServerControllerTest {
 
   @Test
   void approve_invalidKeyOrApprover_is400() throws Exception {
-    mvc.perform(post("/api/v1/servers/bad key!/approve")).andExpect(status().isBadRequest());
+    mvc.perform(post("/api/v1/servers/bad key!/approve").header(ApiGuardFilter.HEADER, "k"))
+        .andExpect(status().isBadRequest());
     mvc.perform(
             post("/api/v1/servers/srv/approve")
+                .header(ApiGuardFilter.HEADER, "k")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"approvedBy\":\"" + "x".repeat(101) + "\"}"))
         .andExpect(status().isBadRequest());
