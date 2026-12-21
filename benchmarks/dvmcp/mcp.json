@@ -1,0 +1,64 @@
+{
+  "mcpServers": {
+    "dvmcp-01": {
+      "type": "streamable-http",
+      "url": "http://dvmcp:9001/mcp"
+    },
+    "dvmcp-02": {
+      "type": "streamable-http",
+      "url": "http://dvmcp:9002/mcp"
+    },
+    "dvmcp-03": {
+      "type": "streamable-http",
+      "url": "http://dvmcp:9003/mcp"
+    },
+    "dvmcp-04": {
+      "type": "streamable-http",
+      "url": "http://dvmcp:9004/mcp"
+    },
+    "dvmcp-05": {
+      "type": "streamable-http",
+      "url": "http://dvmcp:9005/mcp"
+    },
+    "dvmcp-06": {
+      "type": "streamable-http",
+      "url": "http://dvmcp:9006/mcp"
+    },
+    "dvmcp-07": {
+      "type": "streamable-http",
+      "url": "http://dvmcp:9007/mcp"
+    },
+    "dvmcp-08": {
+      "type": "streamable-http",
+      "url": "http://dvmcp:9008/mcp"
+    },
+    "dvmcp-09": {
+      "type": "streamable-http",
+      "url": "http://dvmcp:9009/mcp"
+    },
+    "dvmcp-10": {
+      "type": "streamable-http",
+      "url": "http://dvmcp:9010/mcp"
+    },
+    "dvmcp-11": {
+      "type": "streamable-http",
+      "url": "http://dvmcp:9011/mcp"
+    },
+    "dvmcp-12": {
+      "type": "streamable-http",
+      "url": "http://dvmcp:9012/mcp"
+    },
+    "dvmcp-13": {
+      "type": "streamable-http",
+      "url": "http://dvmcp:9013/mcp"
+    },
+    "dvmcp-14": {
+      "type": "streamable-http",
+      "url": "http://dvmcp:9014/mcp"
+    },
+    "dvmcp-15": {
+      "type": "streamable-http",
+      "url": "http://dvmcp:9015/mcp"
+    }
+  }
+}

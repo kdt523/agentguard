@@ -22,7 +22,10 @@ class TransportFactoryTest {
       new AgentGuardProperties(
           null, null, null, new AgentGuardProperties.Remote(List.of("allowed.test")));
   private final TransportFactory factory =
-      new TransportFactory(new SandboxCommandBuilder(props), props);
+      new TransportFactory(
+          new SandboxCommandBuilder(props),
+          props,
+          org.mockito.Mockito.mock(io.agentguard.app.adapter.sandbox.SandboxInstaller.class));
 
   private static McpServerRef remote(Transport t, String url, boolean thirdParty) {
     return new McpServerRef("r", t, null, null, null, URI.create(url), thirdParty);

@@ -1,5 +1,9 @@
 # Sandbox runtime for third-party Node MCP servers (npx). Runs as non-root.
-FROM node:20-slim
+# Node 24: current reference servers (e.g. server-filesystem 2.5.0) require node >= 24.
+FROM node:24-slim
 RUN useradd --create-home --uid 10001 sandbox
+# /cache: package cache volume mount point. A fresh named volume takes this directory's owner,
+# so the non-root server can fill it (root-owned volumes made every install fail).
+RUN mkdir /cache && chown sandbox:sandbox /cache
 USER sandbox
 WORKDIR /tmp

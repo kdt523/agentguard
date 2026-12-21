@@ -38,12 +38,20 @@ class GraphPerfTest {
   };
   private static final int SERVERS = 30;
   private static final int TOOLS_PER_SERVER = 10;
+
+  /** Sizes measured for the benchmark file (servers x 10 tools): 100, 300, 1000 tools. */
+  private static final int[] BENCH_SERVERS = {10, 30, 100};
+
   private static final int RUNS = 5;
 
   static List<ToolSnapshot> syntheticServers(long seed) {
+    return syntheticServers(seed, SERVERS);
+  }
+
+  static List<ToolSnapshot> syntheticServers(long seed, int serverCount) {
     Random rnd = new Random(seed);
     List<ToolSnapshot> out = new ArrayList<>();
-    for (int s = 0; s < SERVERS; s++) {
+    for (int s = 0; s < serverCount; s++) {
       List<ToolDefinition> tools = new ArrayList<>();
       for (int t = 0; t < TOOLS_PER_SERVER; t++) {
         String[] group = TEMPLATES[rnd.nextInt(TEMPLATES.length)];
@@ -55,9 +63,15 @@ class GraphPerfTest {
     return out;
   }
 
-  @Test
-  void analyze_300ToolsAcross30Servers_underTwoSeconds() throws IOException {
-    List<ToolSnapshot> snaps = syntheticServers(42);
+  /** One measured size: the last report and the sorted run times. */
+  record Measured(int servers, ToxicFlowReport report, long[] millis) {
+    long median() {
+      return millis[RUNS / 2];
+    }
+  }
+
+  static Measured measure(int serverCount) {
+    List<ToolSnapshot> snaps = syntheticServers(42, serverCount);
     Map<String, McpServerRef> servers = new HashMap<>();
     snaps.forEach(s -> servers.put(s.serverKey(), TestTools.trusted(s.serverKey())));
     var analyzer = new ToxicFlowAnalyzer(CapabilityTagger.defaults(), FlowSettings.defaults());
@@ -70,16 +84,23 @@ class GraphPerfTest {
       millis[i] = (System.nanoTime() - t0) / 1_000_000;
     }
     Arrays.sort(millis);
-    long median = millis[RUNS / 2];
-    assertThat(median).as("median ms").isLessThan(2000);
+    return new Measured(serverCount, report, millis);
+  }
+
+  @Test
+  void analyze_300ToolsAcross30Servers_underTwoSeconds() throws IOException {
+    Measured m = measure(SERVERS);
+    assertThat(m.median()).as("median ms").isLessThan(2000);
     if (Boolean.getBoolean("agentguard.benchmarks.write")) {
-      write(report, millis, median);
+      List<Measured> all = new ArrayList<>();
+      for (int s : BENCH_SERVERS) {
+        all.add(s == SERVERS ? m : measure(s));
+      }
+      write(all);
     }
   }
 
-  private static void write(ToxicFlowReport r, long[] millis, long median) throws IOException {
-    FlowGraph g =
-        LayeredGraphBuilder.build(r.tagged(), FlowSettings.defaults().essentialTools()).graph();
+  private static void write(List<Measured> sizes) throws IOException {
     ObjectNode n = JsonMapper.builder().build().createObjectNode();
     n.put("benchmark", "graph_perf");
     n.put("measuredAt", Instant.now().toString());
@@ -88,19 +109,26 @@ class GraphPerfTest {
     n.put("jdk", System.getProperty("java.version"));
     n.put("os", System.getProperty("os.name") + " " + System.getProperty("os.arch"));
     n.put("cpus", Runtime.getRuntime().availableProcessors());
-    n.put("servers", SERVERS);
-    n.put("tools", SERVERS * TOOLS_PER_SERVER);
     n.put("seed", 42);
-    n.put("graphVertices", g.size());
-    n.put("graphEdges", g.edgeCount());
-    n.put("totalPathsCounted", r.totalPaths());
-    n.put("pathsEnumerated", Math.min(r.totalPaths(), PathEnumerator.DEFAULT_MAX_PATHS));
-    n.put("enumerationTruncated", r.truncated());
-    n.put("minCutSize", r.cut().toolIds().size());
     n.put("runs", RUNS);
-    n.put("medianMillis", median);
-    var all = n.putArray("millisSorted");
-    Arrays.stream(millis).forEach(all::add);
+    var arr = n.putArray("sizes");
+    for (Measured m : sizes) {
+      ToxicFlowReport r = m.report();
+      FlowGraph g =
+          LayeredGraphBuilder.build(r.tagged(), FlowSettings.defaults().essentialTools()).graph();
+      ObjectNode e = arr.addObject();
+      e.put("servers", m.servers());
+      e.put("tools", m.servers() * TOOLS_PER_SERVER);
+      e.put("graphVertices", g.size());
+      e.put("graphEdges", g.edgeCount());
+      e.put("totalPathsCounted", r.totalPaths());
+      e.put("pathsEnumerated", Math.min(r.totalPaths(), PathEnumerator.DEFAULT_MAX_PATHS));
+      e.put("enumerationTruncated", r.truncated());
+      e.put("minCutSize", r.cut().toolIds().size());
+      e.put("medianMillis", m.median());
+      var all = e.putArray("millisSorted");
+      Arrays.stream(m.millis()).forEach(all::add);
+    }
     n.put(
         "stagesTimed", "tagging, graph build, DP count, DFS enumeration, top-K, Dinic, greedy(3)");
     Path out = Path.of("..", "benchmarks", "results", "graph_perf.json");

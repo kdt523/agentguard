@@ -17,7 +17,8 @@ import picocli.CommandLine.Command;
       GateCommand.class,
       PinCommand.class,
       DiffCommand.class,
-      RedTeamCommand.class
+      RedTeamCommand.class,
+      BenchCommand.class
     },
     versionProvider = AgentGuardCli.VersionProvider.class,
     description = "Security scanner for AI agents and MCP servers.")

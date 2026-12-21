@@ -37,3 +37,6 @@ START_HERE.md
 
 # jqwik failure database
 .jqwik-database
+
+# Derived benchmark data (regenerated from raw)
+benchmarks/data/derived/

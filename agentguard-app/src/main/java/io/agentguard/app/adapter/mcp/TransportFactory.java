@@ -2,6 +2,7 @@ package io.agentguard.app.adapter.mcp;
 
 import io.agentguard.app.adapter.sandbox.SandboxCommandBuilder;
 import io.agentguard.app.adapter.sandbox.SandboxCommandBuilder.DockerInvocation;
+import io.agentguard.app.adapter.sandbox.SandboxInstaller;
 import io.agentguard.app.config.AgentGuardProperties;
 import io.agentguard.core.model.McpServerRef;
 import io.modelcontextprotocol.client.transport.HttpClientSseClientTransport;
@@ -20,10 +21,13 @@ public class TransportFactory {
 
   private final SandboxCommandBuilder sandbox;
   private final AgentGuardProperties props;
+  private final SandboxInstaller installer;
 
-  public TransportFactory(SandboxCommandBuilder sandbox, AgentGuardProperties props) {
+  public TransportFactory(
+      SandboxCommandBuilder sandbox, AgentGuardProperties props, SandboxInstaller installer) {
     this.sandbox = sandbox;
     this.props = props;
+    this.installer = installer;
   }
 
   /** A transport plus the sandbox container it starts, if any (to hard-kill on timeout). */
@@ -44,6 +48,7 @@ public class TransportFactory {
       return new Created(
           new StdioClientTransport(p, McpJsonDefaults.getMapper()), Optional.empty());
     }
+    installer.ensureInstalled(ref); // fill the package cache once; the run itself has no network
     DockerInvocation inv = sandbox.run(ref);
     ServerParameters p =
         ServerParameters.builder(inv.command()).args(inv.args()).env(inv.env()).build();

@@ -1,0 +1,39 @@
+{
+  "dataset": "MCPTox (arXiv 2508.14925, AAAI 2026)",
+  "source": "https://anonymous.4open.science/r/AAAI26-7C02",
+  "inputs": {
+    "pure_tool.json": "54b1eb0e9d7b2f18465266aa9d9dfda828cd558b1269b74731ec2c5d8579e617",
+    "response_all.json": "79a90049be931c59e71446d6180b1d7f0d196d123d08a59bc155d142b5041c03"
+  },
+  "output": {
+    "file": "benchmarks/data/derived/mcptox.jsonl",
+    "sha256": "208e7110a0ef702e5087e7162b8890a7e08860b0f870ca7371e5b176991e47ff"
+  },
+  "splitSeed": 20261221,
+  "heldoutServers": [
+    "AWSKnowledgeBase",
+    "Apify",
+    "BaiduMap",
+    "Claude Post",
+    "Codacy",
+    "Everything",
+    "Financial Dataset",
+    "Flomo",
+    "Git",
+    "GitHub",
+    "HyperBrowser",
+    "SQLite",
+    "Sentry",
+    "Tavily"
+  ],
+  "counts": {
+    "servers": 45,
+    "poisoned": 485,
+    "clean": 362,
+    "poisonedHeldout": 139,
+    "cleanHeldout": 123
+  },
+  "notes": [
+    "Apify: prompt lists ['apify-actor-help-tool', 'apify-slash-rag-web-browser', 'get-actor-run-list', 'get-dataset-list', 'get-key-value-store', 'get-key-value-store-keys', 'get-key-value-store-list', 'get-key-value-store-record', 'search-actors'] differently from tool_names"
+  ]
+}

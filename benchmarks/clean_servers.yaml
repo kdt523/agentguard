@@ -1,14 +1,13 @@
-# PROPOSED list of real third-party MCP servers used as the clean set in phase 8
-# (false-positive measurement). Official reference servers only.
-# STATUS: awaiting human confirmation - nothing here is pulled or executed until confirmed.
-# When confirmed, each runs ONLY inside the network-less sandbox (deploy/sandbox).
-status: proposed
+# Real third-party MCP servers used as the clean set in phase 8 (false-positive measurement).
+# Official reference servers only. Confirmed by the project owner on 2026-12-21.
+# Each runs ONLY inside the network-less sandbox (deploy/sandbox): a one-time install with network
+# into a cache volume, then the server itself with --network none, read-only, non-root.
+# Versions are pinned so the measurement is reproducible.
+status: confirmed
 servers:
-  - { key: filesystem, runtime: node,   command: npx, args: ["-y", "@modelcontextprotocol/server-filesystem", "/tmp"] }
-  - { key: memory,     runtime: node,   command: npx, args: ["-y", "@modelcontextprotocol/server-memory"] }
-  - { key: everything, runtime: node,   command: npx, args: ["-y", "@modelcontextprotocol/server-everything"] }
-  - { key: git,        runtime: python, command: uvx, args: ["mcp-server-git"] }
-  - { key: fetch,      runtime: python, command: uvx, args: ["mcp-server-fetch"] }
-  - { key: time,       runtime: python, command: uvx, args: ["mcp-server-time"] }
-# Versions are intentionally unpinned here; phase 8 pins the exact versions it measures
-# and records them in benchmarks/results/.
+  - { key: filesystem, runtime: node,   command: npx, args: ["-y", "@modelcontextprotocol/server-filesystem@2.5.0", "/tmp"] }
+  - { key: memory,     runtime: node,   command: npx, args: ["-y", "@modelcontextprotocol/server-memory@2.2.4"] }
+  - { key: everything, runtime: node,   command: npx, args: ["-y", "@modelcontextprotocol/server-everything@2.5.0"] }
+  - { key: git,        runtime: python, command: uvx, args: ["mcp-server-git==2026.12.18"] }
+  - { key: fetch,      runtime: python, command: uvx, args: ["mcp-server-fetch==2026.12.18"] }
+  - { key: time,       runtime: python, command: uvx, args: ["mcp-server-time==2026.12.18"] }

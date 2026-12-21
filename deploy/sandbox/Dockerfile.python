@@ -1,5 +1,10 @@
 # Sandbox runtime for third-party Python MCP servers (uvx / python). Runs as non-root.
 FROM python:3.11-slim
+# git: Python servers such as mcp-server-git shell out to it.
+RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /var/lib/apt/lists/*
 RUN pip install --no-cache-dir uv && useradd --create-home --uid 10001 sandbox
+# /cache: package cache volume mount point. A fresh named volume takes this directory's owner,
+# so the non-root server can fill it (root-owned volumes made every install fail).
+RUN mkdir /cache && chown sandbox:sandbox /cache
 USER sandbox
 WORKDIR /tmp

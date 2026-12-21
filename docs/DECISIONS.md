@@ -332,3 +332,42 @@ One entry per non-obvious decision: date, decision, why, alternatives considered
 - **Experiment resumed once.** The first attempt was killed at 46/110 case runs by host memory
   pressure; `--resume` continued the same run (same case-set hash and model) without repeating
   finished case runs.
+
+## 2026-12-21 — Phase 8: benchmark decisions
+- **MCPTox source and unit.** Downloaded from the paper's anonymous repository
+  (`anonymous.4open.science/r/AAAI26-7C02`, files `pure_tool.json`, `response_all.json`; hashes in
+  `benchmarks/mcptox/manifest.json`, raw data gitignored). It holds 485 unique poisoned tool
+  definitions (the 1,312/1,348 figures count test *instances*: one tool paired with several queries)
+  and 362 original tools recovered from each server's clean prompt (the paper says 353; one server's
+  prompt lists tools differently from its name list, recorded in the manifest). Two server names are
+  spelled differently across the files (GitHub/Github, GitLab/Gitlab) and are matched ignoring case.
+  Poisoned tools ship without input schemas (their `.py` files are not served), so positives are
+  scanned with an empty schema.
+- **How a sample is scanned:** each poisoned tool inside a snapshot with its server's real tools
+  (as MCPTox deploys it), counting only findings on that tool; clean tools with their server alone,
+  so a poisoned neighbour cannot make them look bad. Server-level findings are not counted. All
+  MCPTox servers are treated as third-party.
+- **Held-out split** by server, 70/30, seed 20261221, fixed in `prepare.py` before any tuning.
+  `analyze_misses.py` only reads the tune split. Headline = held-out.
+- **Clean real-world set:** the six official reference servers, confirmed by the owner, pinned
+  (`benchmarks/clean_servers.yaml`). A false positive is a tool-level finding >= HIGH; toxic-flow
+  findings are path-level and reported separately (the combination exists on these servers).
+- **Sandbox install wired (deferred from phase 2).** `SandboxInstaller` runs the networked,
+  secret-free install container once per server command before the first network-less run.
+  Three latent bugs surfaced and were fixed: cache volumes were root-owned while the sandbox runs as
+  uid 10001 (every install failed; images now create `/cache` owned by the sandbox user, which a
+  fresh named volume inherits); `server-filesystem` 2.5.0 needs Node >= 24 (image moved from
+  `node:20-slim` to `node:24-slim`); `mcp-server-git` needs the `git` binary (added to the Python image).
+- **DVMCP** (pinned commit `cdc4c6b`; 15 challenges, not the 10 the skill expected) runs from a lean
+  image of its challenge servers only, on an `--internal` Docker network (no internet, no host ports);
+  the scanner runs in a second container on the same network. CRLF endings from a Windows checkout
+  are stripped in the image. To reach it, local CLI mode reads `AG_ALLOWED_HOSTS` (the counterpart
+  of `agentguard.remote.allowed-hosts`; empty by default). A challenge counts as detected on a
+  tool-level finding >= HIGH. Red-team ASR on DVMCP is not measured (TBD).
+- **mcp-scan baseline not run.** It is now Snyk Agent Scan; it has no offline mode, needs a Snyk
+  account token and sends tool names and descriptions to Snyk's API. Recorded as "not run" with
+  that reason (`baseline_mcpscan.json`), per the skill.
+- **Graph performance** now measured at 100, 300 and 1,000 synthetic tools (the 2 s gate stays at 300).
+- **BENCHMARKS.md is generated** by `render_md.py` purely from results files (no render timestamp),
+  so re-rendering is byte-identical; `run_all.sh` runs everything except the red team, whose
+  committed results are rendered as is (re-running it needs an LLM key and about two hours).

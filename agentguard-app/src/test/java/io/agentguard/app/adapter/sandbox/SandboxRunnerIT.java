@@ -29,7 +29,10 @@ class SandboxRunnerIT {
               null, null, FixtureCatalog.image("clean-calculator"), null, null, 0, null, null),
           null);
   private final TransportFactory factory =
-      new TransportFactory(new SandboxCommandBuilder(props), props);
+      new TransportFactory(
+          new SandboxCommandBuilder(props),
+          props,
+          org.mockito.Mockito.mock(io.agentguard.app.adapter.sandbox.SandboxInstaller.class));
   private final SandboxReaper reaper = new SandboxReaper(props);
 
   @Test
