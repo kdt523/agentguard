@@ -177,8 +177,9 @@ One entry per non-obvious decision: date, decision, why, alternatives considered
 - **Perf results are opt-in:** `GraphPerfTest` (`@Tag("perf")`) always asserts < 2 s, but writes
   `benchmarks/results/graph_perf.json` only with `-Dagentguard.benchmarks.write=true`, so ordinary
   builds never dirty the tree. Phase 8's `run_all.sh` will set the flag.
-- **Optional LLM tagger: not built.** The skill marks it optional; rule tagging is deterministic and
-  covered by tests. Revisit in phase 8 if benchmark mis-tags justify it.
+- **Optional LLM tagger and LLM narrative rewrite: not built.** The skill marks both optional; rule
+  tagging and template narratives are deterministic and covered by tests. Revisit in phase 8 if
+  benchmark mis-tags justify a tagger; a rewrite must never change tool names.
 - **Not yet in `ScanResult`:** `ToxicFlowReport` lives in `core.graph`; putting it on `ScanResult`
   (`core.model`) would create a model↔graph package cycle. Phase 6's scan service assembles flows,
   cut and metrics into `ScanResult`.
