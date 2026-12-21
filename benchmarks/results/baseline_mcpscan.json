@@ -1,6 +1,6 @@
 {
   "benchmark": "baseline_mcpscan",
-  "gitSha": "af537f1",
+  "gitSha": "8f95438",
   "tool": "snyk/agent-scan (formerly invariantlabs-ai/mcp-scan)",
   "status": "not run",
   "reason": "requires a Snyk account token (SNYK_TOKEN) and sends tool names and descriptions to Snyk's remote analysis API; it has no offline mode. The free tier is limited per day."

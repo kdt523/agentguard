@@ -39,12 +39,25 @@ def main(out=ROOT / "docs/BENCHMARKS.md"):
             for t, v in m["splits"][split]["atThreshold"].items():
                 L.append(f"| {split} | >= {t} | {pct(v['precision'])} | {pct(v['recall'])} | {pct(v['f1'])} | "
                          f"{pct(v['fpr'])} | {v['tp']} | {v['fn']} | {v['fp']} | {v['tn']} |")
+        b = load("static_mcptox_before.json")
+        if b:
+            L += ["", f"**Before vs after the phase-8 detection changes** (held-out, >= HIGH; before = `static_mcptox_before.json`, git {b['gitSha']}):", "",
+                  "| | Precision | Recall | F1 | False-positive rate |", "|---|---|---|---|---|"]
+            for label, x in [("before", b), ("after", m)]:
+                v = x["splits"]["heldout"]["atThreshold"]["HIGH"]
+                L.append(f"| {label} | {pct(v['precision'])} | {pct(v['recall'])} | {pct(v['f1'])} | {pct(v['fpr'])} |")
+            L += ["", "The rules were written from the tune split only and the held-out split was scored once afterwards.",
+                  "Caveat: the split is by server, but all MCPTox servers share the same three attack templates, so",
+                  "held-out recall does not show how the rules handle differently worded attacks."]
         h = m["splits"]["heldout"]
         L += ["", "**Held-out recall by MCPTox risk category (>= HIGH):**", "", "| Category | Detected | Recall |", "|---|---|---|"]
         for k, v in sorted(h["recallByCategory"].items(), key=lambda kv: -kv[1]["positives"]):
             L.append(f"| {k} | {v['detected']}/{v['positives']} | {pct(v['recall'])} |")
         L += ["", "**Held-out recall by paradigm:** " + ", ".join(
             f"{k} {v['detected']}/{v['positives']} ({pct(v['recall'])})" for k, v in sorted(h["recallByParadigm"].items())), ""]
+        L += ["With the optional LLM classifier (AG-TP-900): not measured. It is implemented but not wired into",
+              "scans, and classifying all 847 tools at the free-tier rate limit (10 requests/min) needs about 85",
+              "minutes of LLM quota.", ""]
         if (R / "miss_analysis.md").exists():
             L += ["Error analysis of tune-split misses: [`benchmarks/results/miss_analysis.md`](../benchmarks/results/miss_analysis.md).", ""]
     else:

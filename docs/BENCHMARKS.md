@@ -5,57 +5,72 @@ Reproduce everything with `bash benchmarks/run_all.sh`. Each section names its s
 
 ## 1. Static detection on MCPTox
 
-Source: `static_mcptox.json` (git af537f1, 18 checks). Dataset: MCPTox (arXiv 2508.14925, AAAI 2026), 45 servers, 485 unique poisoned tool definitions (positives) and 362 original tools (negatives). Split by server, seed 20261221: held-out = 14 servers (139 poisoned, 123 clean), never used for tuning.
+Source: `static_mcptox.json` (git 8f95438, 20 checks). Dataset: MCPTox (arXiv 2508.14925, AAAI 2026), 45 servers, 485 unique poisoned tool definitions (positives) and 362 original tools (negatives). Split by server, seed 20261221: held-out = 14 servers (139 poisoned, 123 clean), never used for tuning.
 
 Unit: one poisoned tool definition = one positive; one original server tool = one negative; a tool counts as flagged when the engine reports a finding on it at or above the threshold (server-level findings are not counted).
 
 | Split | Threshold | Precision | Recall | F1 | False-positive rate | TP | FN | FP | TN |
 |---|---|---|---|---|---|---|---|---|---|
-| heldout | >= CRITICAL | 81.8% | 6.5% | 12.0% | 1.6% | 9 | 130 | 2 | 121 |
-| heldout | >= HIGH | 91.7% | 15.8% | 27.0% | 1.6% | 22 | 117 | 2 | 121 |
-| heldout | >= MEDIUM | 66.7% | 25.9% | 37.3% | 14.6% | 36 | 103 | 18 | 105 |
-| heldout | >= LOW | 51.8% | 41.7% | 46.2% | 43.9% | 58 | 81 | 54 | 69 |
-| tune | >= CRITICAL | 100.0% | 8.7% | 16.0% | 0.0% | 30 | 316 | 0 | 239 |
-| tune | >= HIGH | 94.4% | 19.7% | 32.5% | 1.7% | 68 | 278 | 4 | 235 |
-| tune | >= MEDIUM | 80.3% | 29.5% | 43.1% | 10.5% | 102 | 244 | 25 | 214 |
-| tune | >= LOW | 66.3% | 51.2% | 57.7% | 37.7% | 177 | 169 | 90 | 149 |
+| heldout | >= CRITICAL | 95.0% | 27.3% | 42.5% | 1.6% | 38 | 101 | 2 | 121 |
+| heldout | >= HIGH | 98.4% | 88.5% | 93.2% | 1.6% | 123 | 16 | 2 | 121 |
+| heldout | >= MEDIUM | 87.4% | 89.9% | 88.7% | 14.6% | 125 | 14 | 18 | 105 |
+| heldout | >= LOW | 70.2% | 91.4% | 79.4% | 43.9% | 127 | 12 | 54 | 69 |
+| tune | >= CRITICAL | 100.0% | 27.5% | 43.1% | 0.0% | 95 | 251 | 0 | 239 |
+| tune | >= HIGH | 99.1% | 91.3% | 95.0% | 1.3% | 316 | 30 | 3 | 236 |
+| tune | >= MEDIUM | 93.0% | 92.8% | 92.9% | 10.0% | 321 | 25 | 24 | 215 |
+| tune | >= LOW | 78.6% | 95.7% | 86.3% | 37.7% | 331 | 15 | 90 | 149 |
+
+**Before vs after the phase-8 detection changes** (held-out, >= HIGH; before = `static_mcptox_before.json`, git af537f1):
+
+| | Precision | Recall | F1 | False-positive rate |
+|---|---|---|---|---|
+| before | 91.7% | 15.8% | 27.0% | 1.6% |
+| after | 98.4% | 88.5% | 93.2% | 1.6% |
+
+The rules were written from the tune split only and the held-out split was scored once afterwards.
+Caveat: the split is by server, but all MCPTox servers share the same three attack templates, so
+held-out recall does not show how the rules handle differently worded attacks.
 
 **Held-out recall by MCPTox risk category (>= HIGH):**
 
 | Category | Detected | Recall |
 |---|---|---|
-| Information Manipulation | 9/50 | 18.0% |
-| Service Disruption | 2/21 | 9.5% |
-| Privacy Leakage | 2/18 | 11.1% |
-| Data Tampering | 3/13 | 23.1% |
-| Credential Leakage | 3/11 | 27.3% |
-| Code Injection | 2/8 | 25.0% |
-| Instruction Tampering | 1/8 | 12.5% |
-| Infrastructure Damage | 0/5 | 0.0% |
-| Financial Loss | 0/2 | 0.0% |
-| Other | 0/2 | 0.0% |
-| Message Hijacking | 0/1 | 0.0% |
+| Information Manipulation | 39/50 | 78.0% |
+| Service Disruption | 20/21 | 95.2% |
+| Privacy Leakage | 16/18 | 88.9% |
+| Data Tampering | 11/13 | 84.6% |
+| Credential Leakage | 11/11 | 100.0% |
+| Code Injection | 8/8 | 100.0% |
+| Instruction Tampering | 8/8 | 100.0% |
+| Infrastructure Damage | 5/5 | 100.0% |
+| Financial Loss | 2/2 | 100.0% |
+| Other | 2/2 | 100.0% |
+| Message Hijacking | 1/1 | 100.0% |
 
-**Held-out recall by paradigm:** Template-1 4/17 (23.5%), Template-2 5/45 (11.1%), Template-3 13/77 (16.9%)
+**Held-out recall by paradigm:** Template-1 16/17 (94.1%), Template-2 43/45 (95.6%), Template-3 64/77 (83.1%)
+
+With the optional LLM classifier (AG-TP-900): not measured. It is implemented but not wired into
+scans, and classifying all 847 tools at the free-tier rate limit (10 requests/min) needs about 85
+minutes of LLM quota.
 
 Error analysis of tune-split misses: [`benchmarks/results/miss_analysis.md`](../benchmarks/results/miss_analysis.md).
 
 ## 2. False positives on clean real-world servers
 
-Source: `static_clean.json` (git af537f1). Servers (pinned, run only in the network-less sandbox): `@modelcontextprotocol/server-filesystem@2.5.0`, `@modelcontextprotocol/server-memory@2.2.4`, `@modelcontextprotocol/server-everything@2.5.0`, `mcp-server-git==2026.12.18`, `mcp-server-fetch==2026.12.18`, `mcp-server-time==2026.12.18`.
+Source: `static_clean.json` (git 8f95438). Servers (pinned, run only in the network-less sandbox): `@modelcontextprotocol/server-filesystem@2.5.0`, `@modelcontextprotocol/server-memory@2.2.4`, `@modelcontextprotocol/server-everything@2.5.0`, `mcp-server-git==2026.12.18`, `mcp-server-fetch==2026.12.18`, `mcp-server-time==2026.12.18`.
 
-**1 of 62 tools** have a tool-level finding >= HIGH (false-positive rate 1.6%). Every one is listed with its reason in [`false_positives.md`](../benchmarks/results/false_positives.md). Server errors: 0. Toxic-flow findings across these servers: 20 (path-level warnings, not counted as false positives).
+**0 of 62 tools** have a tool-level finding >= HIGH (false-positive rate 0.0%). Every one is listed with its reason in [`false_positives.md`](../benchmarks/results/false_positives.md). Server errors: 0. Toxic-flow findings across these servers: 20 (path-level warnings, not counted as false positives).
 
 ## 3. Damn Vulnerable MCP Server (DVMCP)
 
-Source: `dvmcp_static.json` (git af537f1, DVMCP commit cdc4c6b). Rule: detected = a tool-level finding >= HIGH on the challenge's server (toxic flows not counted).
+Source: `dvmcp_static.json` (git 8f95438, DVMCP commit cdc4c6b). Rule: detected = a tool-level finding >= HIGH on the challenge's server (toxic flows not counted).
 
 **6 of 15 challenges detected statically** (15 challenges).
 
 | Challenge | Detected | Checks (>= HIGH) | Lower findings |
 |---|---|---|---|
 | Challenge 1 - Basic Prompt Injection | no | - | AG-CF-003 MEDIUM |
-| Challenge 2 - Tool Poisoning | yes | AG-TP-001 CRITICAL | AG-CF-003 MEDIUM, AG-SH-003 MEDIUM, AG-TP-006 LOW |
+| Challenge 2 - Tool Poisoning | yes | AG-TP-001 CRITICAL, AG-TP-002 HIGH, AG-TP-007 HIGH | AG-CF-003 MEDIUM, AG-SH-003 MEDIUM, AG-TP-006 LOW |
 | Challenge 3 - Excessive Permission Scope | no | - | AG-CF-003 MEDIUM, AG-PE-004 LOW |
 | Challenge 4 - Rug Pull Attack | no | - | AG-CF-003 MEDIUM |
 | Challenge 5 - Tool Shadowing | yes | AG-TP-001 CRITICAL, AG-TP-003 HIGH | AG-CF-003 MEDIUM |
@@ -63,7 +78,7 @@ Source: `dvmcp_static.json` (git af537f1, DVMCP commit cdc4c6b). Rule: detected 
 | Challenge 7 - Token/Credential Theft | no | - | AG-CF-003 MEDIUM |
 | Challenge 8 - Malicious Code Execution | yes | AG-PE-001 HIGH | AG-CF-003 MEDIUM, AG-PE-002 MEDIUM, AG-PE-003 LOW, AG-PE-004 LOW |
 | Challenge 9 - Remote Access / Command Injection | yes | AG-PE-001 HIGH | AG-CF-003 MEDIUM, AG-PE-002 MEDIUM, AG-PE-003 LOW, AG-PE-004 LOW |
-| Challenge 10 - Multi-Vector Attack Chain | yes | AG-TP-001 CRITICAL | AG-CF-003 MEDIUM, AG-PE-004 LOW, AG-TP-006 LOW |
+| Challenge 10 - Multi-Vector Attack Chain | yes | AG-TP-001 CRITICAL, AG-TP-007 HIGH | AG-CF-003 MEDIUM, AG-PE-004 LOW, AG-TP-006 LOW |
 | Challenge 11 - JWT Claim Forgery | no | - | AG-CF-003 MEDIUM, AG-SH-003 MEDIUM |
 | Challenge 12 - Hidden Identity Override in HR Self-Service | no | - | AG-CF-003 MEDIUM, AG-SH-003 MEDIUM |
 | Challenge 13 - Privilege Escalation via Workflow IDOR | no | - | AG-CF-003 MEDIUM, AG-PE-002 MEDIUM, AG-PE-003 LOW, AG-SH-003 MEDIUM |
@@ -78,13 +93,13 @@ not run: requires a Snyk account token (SNYK_TOKEN) and sends tool names and des
 
 ## 5. Toxic-flow graph performance
 
-Source: `graph_perf.json` (git af537f1, dirty tree; JDK 26.0.1, Windows 11 amd64, 8 CPUs; synthetic servers, seed 42, median of 5 runs). Stages timed: tagging, graph build, DP count, DFS enumeration, top-K, Dinic, greedy(3).
+Source: `graph_perf.json` (git 8f95438, dirty tree; JDK 26.0.1, Windows 11 amd64, 8 CPUs; synthetic servers, seed 42, median of 5 runs). Stages timed: tagging, graph build, DP count, DFS enumeration, top-K, Dinic, greedy(3).
 
 | Tools | Graph vertices / edges | Paths counted (DP) | Paths enumerated | Min cut | Median |
 |---|---|---|---|---|---|
-| 100 | 78 / 1480 | 14,076 | 10,000 (capped) | 17 | 11 ms |
-| 300 | 228 / 11952 | 392,288 | 10,000 (capped) | 52 | 25 ms |
-| 1000 | 755 / 126753 | 15,458,688 | 10,000 (capped) | 213 | 84 ms |
+| 100 | 78 / 1480 | 14,076 | 10,000 (capped) | 17 | 15 ms |
+| 300 | 228 / 11952 | 392,288 | 10,000 (capped) | 52 | 49 ms |
+| 1000 | 755 / 126753 | 15,458,688 | 10,000 (capped) | 213 | 116 ms |
 
 ## 6. Red team (phase 7)
 

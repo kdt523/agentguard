@@ -8,9 +8,23 @@ capability graph to find toxic data-flow paths, pins tool definitions to detect 
 simulated agent with LLM-generated attacks, and produces a TruRisk-inspired risk score with fixes, via a
 REST API, a CLI (CI gate), and HTML/SARIF reports.
 
-**Status: under construction.** Phases 0–7 complete (build, fixture MCP servers, MCP connector and
+**Status: under construction.** Phases 0–8 complete (build, fixture MCP servers, MCP connector and
 snapshots, 20 static checks, toxic-flow graph with minimum cut, rug-pull pinning and drift detection,
-risk scoring, REST API, SARIF/HTML reports, the CLI gate, and the red-team engine).
+risk scoring, REST API, SARIF/HTML reports, the CLI gate, the red-team engine and reproducible
+benchmarks).
+
+## Benchmarks (phase 8)
+
+All numbers below come from `benchmarks/results/` and are rendered in [docs/BENCHMARKS.md](docs/BENCHMARKS.md);
+`bash benchmarks/run_all.sh` reproduces them.
+
+- **MCPTox static detection, held-out servers** (139 poisoned / 123 clean tools, at >= HIGH):
+  precision 98.4%, recall 88.5%, false-positive rate 1.6%. Before the phase-8 detection changes the
+  same split gave recall 15.8%. Caveat: all MCPTox servers share three attack templates.
+- **Clean official MCP servers** (6 servers, 62 tools): 0 tools with a finding >= HIGH.
+- **Damn Vulnerable MCP Server:** 6 of 15 challenges detected statically (the rest hide the attack in
+  tool output, resources or server logic, or need drift over time).
+- **mcp-scan baseline:** not run (needs a Snyk account and sends tool text to Snyk's API).
 
 ## Red-team result (phase 7)
 

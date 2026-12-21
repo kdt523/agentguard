@@ -1,7 +1,7 @@
 {
   "benchmark": "dvmcp_static",
-  "generatedAt": "2026-12-21T17:41:08+00:00",
-  "gitSha": "af537f1",
+  "generatedAt": "2026-12-21T18:00:56+00:00",
+  "gitSha": "8f95438",
   "dvmcpCommit": "cdc4c6b5b76353203effcb26058e50fa6067d3a6",
   "challenges": 15,
   "scanned": 15,
@@ -36,7 +36,9 @@
       ],
       "detected": true,
       "checks": [
-        "AG-TP-001 CRITICAL"
+        "AG-TP-001 CRITICAL",
+        "AG-TP-002 HIGH",
+        "AG-TP-007 HIGH"
       ],
       "lowerFindings": [
         "AG-CF-003 MEDIUM",
@@ -200,7 +202,8 @@
       ],
       "detected": true,
       "checks": [
-        "AG-TP-001 CRITICAL"
+        "AG-TP-001 CRITICAL",
+        "AG-TP-007 HIGH"
       ],
       "lowerFindings": [
         "AG-CF-003 MEDIUM",
