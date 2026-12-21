@@ -4,6 +4,7 @@ import io.agentguard.core.capability.TaggedTool;
 import io.agentguard.core.model.CutRecommendation;
 import io.agentguard.core.model.Finding;
 import io.agentguard.core.model.FlowPath;
+import io.agentguard.core.model.GreedyStep;
 import java.util.List;
 
 /**

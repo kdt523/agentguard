@@ -107,9 +107,12 @@ class ModelInvariantsTest {
 
   @Test
   void scanResult_nullParts_haveSafeDefaults() {
-    var r = new ScanResult(UUID.randomUUID(), null, null, null, null, null);
+    var r = new ScanResult(UUID.randomUUID(), null, null, null, null, null, null, null, null, null);
 
     assertThat(r.cut()).isEqualTo(CutRecommendation.none());
+    assertThat(r.flowMetrics()).isEqualTo(FlowMetrics.none());
+    assertThat(r.errors()).isEmpty();
+    assertThat(r.count(Severity.HIGH)).isZero();
   }
 
   @Test
@@ -131,7 +134,18 @@ class ModelInvariantsTest {
             List.of(new ResourceDefinition("u", "n", "d", "text/plain")),
             "h");
     var cut = new CutRecommendation(List.of("a/b"), 1.0);
-    var result = new ScanResult(UUID.randomUUID(), List.of(snap), List.of(), List.of(), cut, null);
+    var result =
+        new ScanResult(
+            UUID.randomUUID(),
+            null,
+            null,
+            List.of(snap),
+            null,
+            List.of(),
+            List.of(),
+            cut,
+            null,
+            null);
 
     assertThat(tool.annotationsOpt()).contains(ann);
     assertThat(stdio.commandOpt()).contains("python");

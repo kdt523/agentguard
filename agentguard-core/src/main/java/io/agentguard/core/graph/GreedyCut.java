@@ -1,5 +1,6 @@
 package io.agentguard.core.graph;
 
+import io.agentguard.core.model.GreedyStep;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashSet;

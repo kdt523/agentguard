@@ -13,6 +13,7 @@ import io.agentguard.core.capability.CapabilityTagger;
 import io.agentguard.core.model.Capability;
 import io.agentguard.core.model.Finding;
 import io.agentguard.core.model.FlowPath;
+import io.agentguard.core.model.GreedyStep;
 import io.agentguard.core.model.McpServerRef;
 import io.agentguard.core.model.Severity;
 import io.agentguard.core.model.ToolSnapshot;

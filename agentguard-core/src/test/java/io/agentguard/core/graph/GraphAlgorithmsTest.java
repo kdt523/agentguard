@@ -3,6 +3,7 @@ package io.agentguard.core.graph;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import io.agentguard.core.model.GreedyStep;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
