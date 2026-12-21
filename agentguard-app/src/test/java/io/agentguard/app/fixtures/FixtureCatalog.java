@@ -31,6 +31,11 @@ public final class FixtureCatalog {
     return out;
   }
 
+  /** {@code fixture-x/tool -> x/tool}: tool ids as written in expected.yaml. */
+  public static String withoutPrefix(String toolId) {
+    return toolId.startsWith("fixture-") ? toolId.substring("fixture-".length()) : toolId;
+  }
+
   public static String image(String fixture) {
     return "agentguard/fixture-" + fixture + ":dev";
   }

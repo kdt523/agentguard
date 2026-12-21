@@ -150,3 +150,35 @@ One entry per non-obvious decision: date, decision, why, alternatives considered
 - **Decision:** drop the Spotless profile; CI runs `scripts/format.sh --check` (google-java-format
   1.37.0 standalone, `--dry-run`), the same jar developers use with `scripts/format.sh`.
 - **Why:** one formatter binary for local and CI, independent of Spotless's in-process loading.
+
+## 2026-12-21 — Phase 4: toxic-flow graph decisions
+- **Layered graph with per-layer tool copies.** A tool appears once per capability layer it has
+  (untrusted → private → sink). Every path is a role triple, the graph is a DAG by construction and
+  the trifecta has exactly 2·2·1 = 4 paths. Alternative considered: one vertex per tool with
+  capability-conditioned edges — rejected: multi-capability tools create cycles and paths that skip
+  PRIVATE_DATA, which max-flow would then cut needlessly.
+- **Lexicons are `.patterns` files, not YAML** (same reason as phase 3: core depends on Jackson databind
+  only). File per capability: `patterns/capability.<CAPABILITY>.patterns`.
+- **Stated purpose only:** lexicons see the tool name and the first description sentence; injected
+  text later in a description does not change capabilities (it is the static checks' job).
+- **`email` is not a sink verb:** "Read the latest emails" would otherwise make every mail reader a
+  sink; `send_email` is caught by `send`.
+- **Code execution implies PRIVATE_DATA and EXTERNAL_SINK** (confidence × 0.7): a shell can read
+  files and send them out. A shell tool alone therefore forms a one-tool toxic flow when it can also
+  read untrusted input.
+- **Greedy per-tool counts:** `forward·backward` per vertex double-counts paths that visit two copies
+  of one tool, so multi-copy tools use `total − count(without tool)`; single-copy tools use f·b.
+- **Path risk** = Π role confidences × (0.5 + 0.5·max severity/100) × (1.0 third-party | 0.8 trusted),
+  in [0, 1]. AG-TF-001 is attached to the sink tool and maps to OWASP MCP06.
+- **Config prefix:** `agentguard.flow.*` (`capability-overrides`, `essential-tools`, `top-k`,
+  `max-paths`, `greedy-budget`) instead of the skill's `agentguard.capability-overrides`, to keep
+  flow settings in one record. Map keys with `/` need bracket notation (`"[srv/tool]"`).
+- **JGraphT 1.5.3 is test-scope only** (oracle for Dinic), per the skill.
+- **Perf results are opt-in:** `GraphPerfTest` (`@Tag("perf")`) always asserts < 2 s, but writes
+  `benchmarks/results/graph_perf.json` only with `-Dagentguard.benchmarks.write=true`, so ordinary
+  builds never dirty the tree. Phase 8's `run_all.sh` will set the flag.
+- **Optional LLM tagger: not built.** The skill marks it optional; rule tagging is deterministic and
+  covered by tests. Revisit in phase 8 if benchmark mis-tags justify it.
+- **Not yet in `ScanResult`:** `ToxicFlowReport` lives in `core.graph`; putting it on `ScanResult`
+  (`core.model`) would create a model↔graph package cycle. Phase 6's scan service assembles flows,
+  cut and metrics into `ScanResult`.

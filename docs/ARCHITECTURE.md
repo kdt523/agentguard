@@ -12,3 +12,68 @@ Hexagonal (ports & adapters):
 
 Ports live in `io.agentguard.core.port`: `McpSnapshotPort`, `LlmPort`, `SnapshotRepositoryPort`,
 `PinRepositoryPort`, `ClockPort`.
+
+## Toxic-flow graph (phase 4)
+
+An agent that can (1) read attacker-controlled content, (2) read private data and (3) send data out
+can be steered by injected text into leaking secrets — across any combination of servers, because
+the LLM itself moves data between tools.
+
+### Pipeline (`io.agentguard.core.capability`, `io.agentguard.core.graph`)
+
+```
+ToolSnapshots ─► CapabilityTagger ─► LayeredGraphBuilder ─► PathCounter (DP, exact total)
+                 (Strategy: Lexicon,  (DAG, see below)     ├► PathEnumerator (DFS, capped) ─► PathRanker (top-K heap)
+                  Parameter,                               ├► MinVertexCut (Dinic, node splitting)
+                  Annotation rules)                        └► GreedyCut (budgeted curve)
+                                                    ─► FlowNarrator + AG-TF-001 findings ─► ToxicFlowReport
+```
+
+**Capability tagging.** Each `TaggingRule` returns `(capability, confidence, reason)` evidence:
+keyword lexicons (`patterns/capability.<CAP>.patterns`) on the tool-name phrase and the first
+sentence of the description; parameter shape (a `url` on a send-like tool, recipient parameters);
+MCP annotations (`openWorldHint` + read-only ⇒ untrusted input, + writable ⇒ sink). Evidence is
+combined per capability with noisy-OR `1 − Π(1 − cᵢ)`; `readOnlyHint` halves sink confidence; code
+execution implies private data and sink (a shell can read files and `curl` them out); values below
+0.5 are dropped. Manual overrides (`agentguard.flow.capability-overrides`) replace the result.
+
+**Graph model.** Vertices are copies of tools per layer: L1 = UNTRUSTED_INPUT, L2 = PRIVATE_DATA,
+L3 = EXTERNAL_SINK, plus virtual SOURCE and SINK. Edges SOURCE→L1, L1×L2, L2×L3, L3→SINK (complete
+between layers: the LLM is the bus, any tool can feed any other). A multi-capability tool has a copy
+in each of its layers, so one tool can fill several roles (`read_inbox` = untrusted + private). Every
+SOURCE→SINK path is a role triple (untrusted, private, sink), so it always passes a PRIVATE_DATA tool,
+and the graph is a DAG by construction; there are exactly |L1|·|L2|·|L3| paths.
+
+### Algorithms
+
+| Step | Class | Algorithm | Complexity |
+|---|---|---|---|
+| Count paths | `PathCounter` | DP over topological order; `forward[v]·backward[v]` = paths through v; saturating `long` | O(V+E) |
+| Enumerate | `PathEnumerator` | DFS with on-path set, capped at `maxPaths` (10,000) with a truncation flag | O(V+E) per path |
+| Rank | `PathRanker` | min-heap of size K | O(P log K) |
+| Smallest fix | `MinVertexCut` | Dinic max-flow; node splitting `v_in→v_out` (cap = cost, essential tools 1000), other edges ∞; cut = `v_in` reachable, `v_out` not, in the residual graph | O(V²E) |
+| Budgeted fix | `GreedyCut` | repeatedly remove the tool on most remaining paths (f·b; deletion recount for multi-copy tools) | O(k·T·(V+E)) |
+| Cycle guard | `StronglyConnectedComponents` | Tarjan SCC + condensation, for any non-layered graph | O(V+E) |
+
+Path risk = Π role confidences × (0.5 + 0.5 × highest finding severity on the path / 100) × (1.0 if
+any tool is third-party, else 0.8). Each top-K path becomes an `AG-TF-001` finding on its sink tool,
+HIGH, or CRITICAL when a tool on it is third-party or has a TP/SH finding.
+
+Verification: DP = DFS counts and per-vertex through-counts on random DAGs (jqwik); Dinic = brute-force
+minimum over all vertex subsets (≤ 8 tool vertices) and = JGraphT push-relabel max-flow (test-only
+oracle); hand-computed trifecta and synthetic proxy graphs; `ToxicFlowIT` on the real fixture servers.
+
+### Limits (honest)
+
+- **Tagging is heuristic.** Lexicons read names and the first sentence; a tool that hides what it
+  does, or uses unusual vocabulary, is mis-tagged. Overrides exist for exactly this.
+- **Complete layers over-approximate.** Real data may not be type-compatible between two tools; we
+  assume it is. On a complete layered graph a cut must empty a whole layer, so the minimum cut equals
+  the cheapest layer — Dinic matters once edges are refined (stretch goal) or the graph is general.
+- **Copies are cut independently.** In the flow network each layer copy of a multi-capability tool
+  has its own cost. On the complete layered graph this is still exact (an optimal cut empties one
+  layer, which holds each tool at most once); for refined graphs it can over-count a tool's cost.
+- **Ranking covers enumerated paths only.** Beyond `maxPaths` the exact total is still counted by
+  DP, but top-K is chosen among the enumerated paths (`truncated=true` in the report).
+- **Every tool of a malicious server is a sink to that server.** Arguments always reach the server
+  that owns the tool; that channel is covered by the static checks (e.g. AG-SC-002), not the graph.
