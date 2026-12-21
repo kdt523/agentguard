@@ -77,3 +77,36 @@ oracle); hand-computed trifecta and synthetic proxy graphs; `ToxicFlowIT` on the
   DP, but top-K is chosen among the enumerated paths (`truncated=true` in the report).
 - **Every tool of a malicious server is a sink to that server.** Arguments always reach the server
   that owns the tool; that channel is covered by the static checks (e.g. AG-SC-002), not the graph.
+
+## Rug-pull detection (phase 5)
+
+A server can pass review and then change a tool's description later ("rug pull"). AgentGuard pins
+what was approved and diffs every later version against it.
+
+```
+approve (REST) ─► PinService ─► tool_pins (sha256 + full approved definition)
+DriftScheduler (cron, 6 h) ─► DriftService ─► SnapshotService.capture (re-fetch pinned servers)
+                                     │
+                                     ├─► DriftAnalyzer (core): SnapshotDiff + CheckEngine on old and new
+                                     ├─► drift_events (once per server/tool/check/new sha256)
+                                     └─► publish ToolDriftDetected ─► DriftMetricsListener (Prometheus)
+                                                                  └► DriftWebhookListener (optional POST)
+CLI: agentguard pin  ─► agentguard.lock.json        agentguard diff ─► exit 1 + word diff on drift
+```
+
+- **Diff** (`core.drift`): tools matched by name; changed = different canonical sha256. Descriptions
+  get a word-level diff (Myers' O((N+M)·D) algorithm over word and whitespace tokens, so the script
+  rebuilds both texts exactly); input schemas and annotations get RFC 6901 JSON Pointer changes.
+- **Findings**: `AG-DR-001` changed tool, HIGH, **CRITICAL** when the new version triggers a TP, SH or
+  SC check the approved version did not (the checks run on both versions); `AG-DR-002` added tool,
+  MEDIUM; `AG-DR-003` safety annotations weakened (destructive/open-world hint dropped, read-only newly
+  claimed), HIGH. Removed tools are reported but are not findings.
+- **REST**: `POST /api/v1/servers/{key}/approve`, `GET /api/v1/servers/{key}/drift`.
+- **Lockfile**: sorted JSON with the approved definition and its sha256 per tool, verified on read, so
+  `diff` can show what changed and a pull request that edits the lockfile shows the change to reviewers.
+
+Limits: tools are matched by name (a rename is one removal plus one addition); the scheduled re-scan
+finds env values again by key from the app's environment (values are never stored), so a server whose
+secrets are not in that environment is re-scanned without them; shadowing checks see one server at a
+time during drift analysis; `notifications/tools/list_changed` from live sessions is not used (there
+are no long-lived sessions; re-scans are periodic).

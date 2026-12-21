@@ -183,3 +183,33 @@ One entry per non-obvious decision: date, decision, why, alternatives considered
 - **Not yet in `ScanResult`:** `ToxicFlowReport` lives in `core.graph`; putting it on `ScanResult`
   (`core.model`) would create a model↔graph package cycle. Phase 6's scan service assembles flows,
   cut and metrics into `ScanResult`.
+
+## 2026-12-21 — Phase 5: rug-pull pinning and drift decisions
+- **Pins store the approved definition** (`tool_pins.definition jsonb`, migration V2), not only the
+  sha256: a field-level diff needs the old text, and snapshots may be pruned later.
+- **Lockfile format extends the skill's `{serverKey: {toolName: sha256}}`** to
+  `{"lockfileVersion":1,"servers":{key:{tool:{sha256, description, inputSchema, annotations}}}}`.
+  Without the definition, `agentguard diff` could only say "hash changed"; with it, it prints the
+  injected words, and lockfile changes are reviewable in PRs. Each entry's sha256 is recomputed on read
+  (an edited lockfile is rejected). LF line endings on every OS.
+- **Myers diff implemented in core** (`WordDiff`) rather than java-diff-utils: core may depend only on
+  Jackson; it is ~80 lines and verified against an LCS dynamic-programming oracle (jqwik) and the
+  paper's own example (ABCABBA → CBABAC, D = 5).
+- **AG-DR-003 "weakened"** = destructiveHint true → not true, openWorldHint true → not true, or
+  readOnlyHint not true → true: each can make a client auto-approve calls it used to confirm.
+- **Removed tools are not findings** (cannot make an agent less safe); they appear in reports.
+- **Event de-duplication:** a drift event is stored and published once per (server, tool, check, new
+  sha256). A server that stays poisoned does not alert every 6 hours; a further change alerts again.
+- **Scheduled re-scan rebuilds refs from `servers.config`** (command, args, url, env keys) and resolves
+  env values by key from the app's own environment; values were never stored.
+- **Cron via `agentguard.drift.cron`** (env `AG_DRIFT_CRON`, default `0 0 */6 * * *`, `-` disables).
+- **Webhook payload is minimal** (server, tool, check id, severity, title, Slack-style `text`); no
+  evidence excerpts, env or config. The URL is never logged. Failures are logged and swallowed; JDK
+  `HttpClient` with 5 s timeouts (no extra dependency).
+- **`notifications/tools/list_changed` not handled (stretch, skipped):** AgentGuard opens a session per
+  fetch and closes it; periodic re-scans and the CLI gate cover the same risk.
+- **CLI local mode reuses the app's MCP connector as a library.** The app's Boot jar now has classifier
+  `exec` (`agentguard-app-<v>-exec.jar`) so the plain jar can be a dependency; the CLI excludes all of
+  the app's transitive dependencies and adds only the MCP SDK and slf4j-simple. Spring stereotype
+  annotations on the connector classes are not needed at runtime (verified with the shaded jar).
+  Shaded CLI jar: about 7 MB. Exit codes: 0 ok, 1 drift, 2 usage/input error, 3 server not fetchable.

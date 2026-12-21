@@ -1,20 +1,38 @@
 package io.agentguard.cli;
 
+import io.agentguard.core.port.McpSnapshotPort;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Properties;
+import java.util.function.Supplier;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
 
-/** Root command of the AgentGuard CLI. Subcommands are added in later phases. */
+/** Root command of the AgentGuard CLI. */
 @Command(
     name = "agentguard",
     mixinStandardHelpOptions = true,
+    subcommands = {PinCommand.class, DiffCommand.class},
     versionProvider = AgentGuardCli.VersionProvider.class,
     description = "Security scanner for AI agents and MCP servers.")
 public class AgentGuardCli implements Runnable {
 
   @CommandLine.Spec CommandLine.Model.CommandSpec spec;
+
+  private final Supplier<McpSnapshotPort> connector;
+
+  public AgentGuardCli() {
+    this(LocalConnector::create);
+  }
+
+  /** For tests: commands fetch servers through {@code connector} instead of real MCP clients. */
+  AgentGuardCli(Supplier<McpSnapshotPort> connector) {
+    this.connector = connector;
+  }
+
+  McpSnapshotPort connector() {
+    return connector.get();
+  }
 
   public static void main(String[] args) {
     System.exit(execute(args));

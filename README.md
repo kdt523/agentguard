@@ -8,8 +8,8 @@ capability graph to find toxic data-flow paths, pins tool definitions to detect 
 simulated agent with LLM-generated attacks, and produces a TruRisk-inspired risk score with fixes, via a
 REST API, a CLI (CI gate), and HTML/SARIF reports.
 
-**Status: under construction.** Phases 0–4 complete (build, fixture MCP servers, MCP connector and
-snapshots, 18 static checks, toxic-flow graph with minimum cut).
+**Status: under construction.** Phases 0–5 complete (build, fixture MCP servers, MCP connector and
+snapshots, 18 static checks, toxic-flow graph with minimum cut, rug-pull pinning and drift detection).
 
 ## Build
 

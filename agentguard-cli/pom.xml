@@ -18,6 +18,30 @@
       <groupId>io.agentguard</groupId>
       <artifactId>agentguard-core</artifactId>
     </dependency>
+    <!--
+      Local mode reuses the app's MCP connector (McpClientAdapter, TransportFactory, sandbox) as plain
+      classes: no Spring context, no database. All of the app's own dependencies are excluded; the
+      connector needs only the MCP SDK (Spring stereotype annotations are not needed at runtime).
+    -->
+    <dependency>
+      <groupId>io.agentguard</groupId>
+      <artifactId>agentguard-app</artifactId>
+      <version>${project.version}</version>
+      <exclusions>
+        <exclusion>
+          <groupId>*</groupId>
+          <artifactId>*</artifactId>
+        </exclusion>
+      </exclusions>
+    </dependency>
+    <dependency>
+      <groupId>io.modelcontextprotocol.sdk</groupId>
+      <artifactId>mcp</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-simple</artifactId>
+    </dependency>
     <dependency>
       <groupId>info.picocli</groupId>
       <artifactId>picocli</artifactId>

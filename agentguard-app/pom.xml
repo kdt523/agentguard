@@ -136,6 +136,10 @@
         <executions>
           <execution>
             <goals><goal>repackage</goal></goals>
+            <configuration>
+              <!-- Boot jar is agentguard-app-*-exec.jar; the plain jar stays a library for the CLI -->
+              <classifier>exec</classifier>
+            </configuration>
           </execution>
         </executions>
       </plugin>
