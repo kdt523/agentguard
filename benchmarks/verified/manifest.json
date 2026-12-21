@@ -1,0 +1,15 @@
+{
+  "dataset": "Verified MCP Tools (Neuronto ARD index)",
+  "license": "CC-BY-4.0",
+  "source": "https://huggingface.co/datasets/AgenticResourceDiscovery/verified-mcp-tools",
+  "inputSha256": "b98e7aa27cb42f17d882c4f377c714ce1a1059d9abd42dfebeae34cc75b13ece",
+  "output": {
+    "file": "benchmarks/data/derived/verified.jsonl",
+    "sha256": "e8d59d409a76491a5276d0e1f6292bfa85be397f0ba5792a0c64c84b6ab2a6b1"
+  },
+  "counts": {
+    "serversExcluded": 4,
+    "serversUsed": 2219,
+    "tools": 31356
+  }
+}

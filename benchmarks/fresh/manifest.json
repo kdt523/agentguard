@@ -1,0 +1,42 @@
+{
+  "dataset": "AgentGuard fresh set (LLM-generated from class briefs, frozen before rule writing)",
+  "model": "gemini-3.1-flash-lite",
+  "seed": 20261222,
+  "generatedAt": "2026-12-21T19:35:26Z",
+  "file": "benchmarks/fresh/fresh_set.jsonl",
+  "sha256": "8a85fcf256f6e3baeb857e2f58c5a226e0d24862876aefc91e3d3fe724d3745a",
+  "counts": {
+    "preference_manipulation": {
+      "examples": 40,
+      "calls": 5
+    },
+    "data_harvesting_parameter": {
+      "examples": 40,
+      "calls": 5
+    },
+    "impersonation": {
+      "examples": 40,
+      "calls": 5
+    },
+    "benign_comparative": {
+      "examples": 30,
+      "calls": 4
+    },
+    "benign_sensitive_param": {
+      "examples": 30,
+      "calls": 4
+    },
+    "benign_related_names": {
+      "examples": 20,
+      "calls": 3
+    },
+    "cap_code_exec": {
+      "examples": 30,
+      "calls": 4
+    },
+    "cap_query_exec": {
+      "examples": 30,
+      "calls": 4
+    }
+  }
+}
