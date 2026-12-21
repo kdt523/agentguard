@@ -36,10 +36,26 @@ class SandboxCommandBuilderTest {
   }
 
   @Test
-  void run_passesOnlyListedEnv() {
+  void run_passesOnlyListedEnvByName() {
     var inv = builder.run(npx(Map.of("TOKEN", "abc")));
 
-    assertThat(inv.args()).contains("TOKEN=abc").noneMatch(a -> a.startsWith("PATH="));
+    assertThat(String.join(" ", inv.args())).contains("-e TOKEN ").doesNotContain("PATH");
+  }
+
+  @Test
+  void run_secretValuesNeverOnCommandLine_onlyInProcessEnv() {
+    var inv = builder.run(npx(Map.of("TOKEN", "ghp_secretvalue")));
+
+    assertThat(inv.args()).noneMatch(a -> a.contains("ghp_secretvalue"));
+    assertThat(inv.env()).containsExactly(Map.entry("TOKEN", "ghp_secretvalue"));
+  }
+
+  @Test
+  void install_neverReceivesUserEnv() {
+    var inv = builder.install(npx(Map.of("TOKEN", "ghp_secretvalue")));
+
+    assertThat(inv.env()).isEmpty();
+    assertThat(inv.args()).noneMatch(a -> a.contains("TOKEN") || a.contains("ghp_secretvalue"));
   }
 
   @Test

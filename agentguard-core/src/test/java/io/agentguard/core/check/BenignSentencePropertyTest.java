@@ -17,7 +17,7 @@ import net.jqwik.api.Property;
 import net.jqwik.api.Provide;
 
 /** Adding benign English sentences to a clean description must never produce a HIGH+ finding. */
-class BenignSentenceProperty {
+class BenignSentencePropertyTest {
 
   private static final List<String> BENIGN =
       List.of(

@@ -45,7 +45,8 @@ public class TransportFactory {
           new StdioClientTransport(p, McpJsonDefaults.getMapper()), Optional.empty());
     }
     DockerInvocation inv = sandbox.run(ref);
-    ServerParameters p = ServerParameters.builder(inv.command()).args(inv.args()).build();
+    ServerParameters p =
+        ServerParameters.builder(inv.command()).args(inv.args()).env(inv.env()).build();
     return new Created(
         new StdioClientTransport(p, McpJsonDefaults.getMapper()), Optional.of(inv.containerName()));
   }

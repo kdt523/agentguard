@@ -34,3 +34,6 @@ agentguard-blueprint/
 CLAUDE.md
 PLAN.md
 START_HERE.md
+
+# jqwik failure database
+.jqwik-database

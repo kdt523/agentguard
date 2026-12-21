@@ -43,11 +43,13 @@ class SandboxRunnerIT {
         McpClient.sync(created.transport()).requestTimeout(Duration.ofSeconds(30)).build();
     String networkMode;
     String readOnly;
+    String env;
     try {
       client.initialize();
       assertThat(client.listTools().tools()).hasSize(2);
       networkMode = docker("inspect", "-f", "{{.HostConfig.NetworkMode}}", name);
       readOnly = docker("inspect", "-f", "{{.HostConfig.ReadonlyRootfs}}", name);
+      env = docker("inspect", "-f", "{{json .Config.Env}}", name);
     } finally {
       client.closeGracefully();
       reaper.kill(name);
@@ -55,6 +57,7 @@ class SandboxRunnerIT {
 
     assertThat(networkMode).isEqualTo("none");
     assertThat(readOnly).isEqualTo("true");
+    assertThat(env).contains("\"A=1\"");
     assertThat(docker("ps", "-a", "-q", "--filter", "name=" + name)).isEmpty();
   }
 

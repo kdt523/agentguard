@@ -26,8 +26,18 @@ public class SandboxCommandBuilder {
     this.cfg = props.sandbox();
   }
 
-  /** A docker invocation: the executable, its arguments, and the container name it creates. */
-  public record DockerInvocation(String command, List<String> args, String containerName) {}
+  /**
+   * A docker invocation: the executable, its arguments, the container name it creates, and the env
+   * the docker CLI process must be started with. Secret values travel only in {@code env}: the args
+   * name the variables ({@code -e KEY}) so values never appear on the host process command line.
+   */
+  public record DockerInvocation(
+      String command, List<String> args, String containerName, Map<String, String> env) {
+    public DockerInvocation {
+      args = List.copyOf(args);
+      env = Map.copyOf(env);
+    }
+  }
 
   /** The locked-down run of the server, speaking MCP over stdin/stdout. */
   public DockerInvocation run(McpServerRef ref) {
@@ -58,14 +68,17 @@ public class SandboxCommandBuilder {
             "npm_config_offline=true",
             "-e",
             "UV_OFFLINE=1"));
-    commonCacheArgs(ref, a);
+    cacheArgs(ref, a);
+    // Only env the user listed, by name; the value comes from the docker CLI's own environment.
+    ref.env().keySet().stream().sorted().forEach(k -> a.addAll(List.of("-e", k)));
     appendServer(ref, a);
-    return new DockerInvocation(cfg.dockerCommand(), List.copyOf(a), name);
+    return new DockerInvocation(cfg.dockerCommand(), a, name, ref.env());
   }
 
   /**
    * One-time install with network access into the server's cache volume. The server is started with
-   * stdin closed, so it downloads its packages and exits.
+   * stdin closed, so it downloads its packages and exits. It never receives the user's env: secrets
+   * only reach the network-less {@link #run} container.
    */
   public DockerInvocation install(McpServerRef ref) {
     String name = containerName(ref) + "-install";
@@ -78,9 +91,9 @@ public class SandboxCommandBuilder {
             "--cap-drop", "ALL",
             "--security-opt", "no-new-privileges",
             "-e", "HOME=/tmp"));
-    commonCacheArgs(ref, a);
+    cacheArgs(ref, a);
     appendServer(ref, a);
-    return new DockerInvocation(cfg.dockerCommand(), List.copyOf(a), name);
+    return new DockerInvocation(cfg.dockerCommand(), a, name, Map.of());
   }
 
   /** The image chosen for this server's runtime (node for npx/node, python otherwise). */
@@ -97,15 +110,11 @@ public class SandboxCommandBuilder {
     return "agentguard-sbx-cache-" + sanitize(ref.key());
   }
 
-  private void commonCacheArgs(McpServerRef ref, List<String> a) {
+  private static void cacheArgs(McpServerRef ref, List<String> a) {
     a.addAll(List.of("-v", cacheVolume(ref) + ":" + CACHE_MOUNT));
     a.addAll(List.of("-e", "npm_config_cache=" + CACHE_MOUNT + "/npm"));
     a.addAll(List.of("-e", "UV_CACHE_DIR=" + CACHE_MOUNT + "/uv"));
     a.addAll(List.of("-e", "UV_TOOL_DIR=" + CACHE_MOUNT + "/uv-tools"));
-    // Only env the user listed; values go via -e KEY=VALUE, never inherited from the host.
-    for (Map.Entry<String, String> e : ref.env().entrySet()) {
-      a.addAll(List.of("-e", e.getKey() + "=" + e.getValue()));
-    }
   }
 
   private void appendServer(McpServerRef ref, List<String> a) {

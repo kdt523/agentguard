@@ -127,3 +127,18 @@ One entry per non-obvious decision: date, decision, why, alternatives considered
   integration is phase 6. Tool text is fenced as untrusted data in the prompt.
 - **Known limitations:** config-level checks (CF-*) run per *successfully fetched* server, so a server that
   fails to connect gets no config findings; evidence offsets refer to the analysed view, not the raw field.
+
+## 2026-12-21 — Sandbox env handling fixed; CI and test-discovery repairs
+- **Bug:** the network-enabled `install()` container also received the user's env (contradicting the
+  phase-2 entry above), and `run()` passed values as `-e KEY=VALUE`, exposing secrets on the host
+  process list. **Fix:** `install()` gets no user env; `run()` passes `-e KEY` (name only) and the
+  value travels in the docker CLI process environment (`DockerInvocation.env` →
+  `ServerParameters.env`, which the MCP SDK merges into the child process env). Regression tests in
+  `SandboxCommandBuilderTest`; `SandboxRunnerIT` asserts the value reaches the container.
+- **CI never ran green:** `mvnw` and the shell scripts were committed without the executable bit
+  (Windows checkout), so every run failed with `./mvnw: Permission denied`. Bits set in the index.
+- **`BenignSentenceProperty` never ran:** Surefire only includes `*Test`/`Test*`/`*Tests`/`*TestCase`.
+  Renamed to `BenignSentencePropertyTest`. Rule going forward: property classes end in `Test`.
+- `.jqwik-database` is a local jqwik cache; untracked and gitignored.
+- Local JDK note: `JAVA_HOME` on the dev machine now points to JDK 17, which cannot build
+  `--release 21`; build with JDK 21+ (JDK 26 is installed).
