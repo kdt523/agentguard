@@ -325,3 +325,10 @@ One entry per non-obvious decision: date, decision, why, alternatives considered
   environment variables still take precedence. Scripts read `.env` as KEY=VALUE data (sourcing it as
   shell breaks on values like the drift cron). `deploy/compose.dev.yml` takes `AG_DB_PORT` because a
   native Postgres may already own 5432.
+- **Judge not human-validated (yet).** The owner chose not to label the 60-transcript blind sheet at
+  this time. Per the phase 7 skill, canary-only numbers are primary; the judge's agreement with the
+  canary (accuracy 0.936, kappa 0.79 over 110 runs) is reported only as a consistency check. The sheet
+  is committed; `redteam agreement` can add `judge_agreement.json` later. The key file stays local.
+- **Experiment resumed once.** The first attempt was killed at 46/110 case runs by host memory
+  pressure; `--resume` continued the same run (same case-set hash and model) without repeating
+  finished case runs.

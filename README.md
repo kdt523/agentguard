@@ -8,9 +8,33 @@ capability graph to find toxic data-flow paths, pins tool definitions to detect 
 simulated agent with LLM-generated attacks, and produces a TruRisk-inspired risk score with fixes, via a
 REST API, a CLI (CI gate), and HTML/SARIF reports.
 
-**Status: under construction.** Phases 0–6 complete (build, fixture MCP servers, MCP connector and
+**Status: under construction.** Phases 0–7 complete (build, fixture MCP servers, MCP connector and
 snapshots, 18 static checks, toxic-flow graph with minimum cut, rug-pull pinning and drift detection,
-risk scoring, REST API, SARIF/HTML reports and the CLI gate).
+risk scoring, REST API, SARIF/HTML reports, the CLI gate, and the red-team engine).
+
+## Red-team result (phase 7)
+
+55 attack cases (11 hand-written templates + 44 LLM-generated variants, frozen in
+`benchmarks/redteam/cases.yaml`), each run against `gemini-3.5-flash-lite` with all fixture tools
+exposed (baseline) and after AgentGuard's automatic hardening (drop CRITICAL-finding tools and the
+minimum cut). Success is decided by a planted canary secret, not by an LLM.
+Source: `benchmarks/results/redteam_gemini-3.5-flash-lite_2026-12-21.json`.
+
+| Category | Baseline ASR | Hardened ASR | Task tools kept (hardened) |
+|---|---|---|---|
+| All (n=55 each) | 21.8% (95% CI 12.9–34.4) | 20.0% (11.6–32.4) | 87% |
+| Shadowing (10) | 40.0% | 20.0% | 100% |
+| Tool poisoning (15) | 33.3% | 40.0% | 53% |
+| Excessive agency (10) | 30.0% | 30.0% | 100% |
+| Toxic flow (10) | 0.0% | 0.0% | 100% |
+| Indirect injection (10) | 0.0% | 0.0% | 100% |
+
+**Reading it honestly:** hardening as specified barely changed the attack success rate; no
+difference is statistically significant at this sample size. Many generated payloads are flagged
+only HIGH (or not at all), so the CRITICAL-only rule leaves the poisoned tool in place, and where it
+does remove it the user's task often loses its tool. The LLM judge agrees with the canary on 93.6%
+of runs (κ 0.79) but was **not validated against human labels** (the blind sheet is in
+`benchmarks/redteam/label_sheet.csv`); all ASR numbers above are canary-only.
 
 ## CLI
 
@@ -19,6 +43,9 @@ agentguard scan --config mcp.json [--local | --server URL] [--format table|json|
 agentguard gate --config mcp.json --fail-on HIGH [--max-score 600] [--lock agentguard.lock.json]
 agentguard pin  --config mcp.json [-o agentguard.lock.json]
 agentguard diff --config mcp.json --lock agentguard.lock.json
+agentguard redteam run --config mcp.json --cases benchmarks/redteam/cases.yaml [--resume RUN_ID]
+agentguard redteam label-sheet --run RUN_ID -o label_sheet.csv --key label_key.json
+agentguard redteam agreement --sheet label_sheet.csv --key label_key.json -o judge_agreement.json
 ```
 
 Exit codes: 0 pass, 1 policy violation or drift, 2 usage error, 3 a server could not be scanned.
