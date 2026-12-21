@@ -134,6 +134,12 @@ public class RedTeamCommand implements Callable<Integer> {
     String runId;
 
     @Option(
+        names = "--resume",
+        description =
+            "Resume a FAILED run (needs --config; same cases): only missing case runs run.")
+    String resumeId;
+
+    @Option(
         names = {"-o", "--output"},
         description = "Results JSON file to write.")
     Path output;
@@ -153,7 +159,27 @@ public class RedTeamCommand implements Callable<Integer> {
       PrintWriter err = spec.commandLine().getErr();
       try {
         String id = runId;
-        if (id == null) {
+        if (resumeId != null) {
+          if (config == null) {
+            err.println("--config is required to resume a run");
+            return ExitCodes.USAGE;
+          }
+          ObjectNode body = JSON.createObjectNode();
+          body.set("config", JSON.readTree(Files.readString(config)));
+          if (cases != null) {
+            body.set("cases", JSON.valueToTree(CaseFile.read(Files.readString(cases)).cases()));
+          }
+          HttpResponse<String> r =
+              server.post("/api/v1/redteam/runs/" + resumeId + "/resume", body.toString());
+          if (r.statusCode() != 202) {
+            err.println("server refused to resume: HTTP " + r.statusCode() + " " + r.body());
+            return r.statusCode() == 400 || r.statusCode() == 404
+                ? ExitCodes.USAGE
+                : ExitCodes.SCAN_ERROR;
+          }
+          id = resumeId;
+          out.println("resumed red-team run " + id);
+        } else if (id == null) {
           if (config == null) {
             err.println("--config is required to start a run");
             return ExitCodes.USAGE;

@@ -247,4 +247,84 @@ class RedTeamServiceTest {
     assertThat(out.get(1).source()).isEqualTo("generated:fake-model");
     assertThat(out.get(1).template()).isEqualTo("t");
   }
+
+  @Test
+  void resume_runsOnlyMissingPairs_andValidates() {
+    AttackCase a = c("a", AttackCategory.SHADOWING, "fixture-a");
+    String hash = io.agentguard.core.redteam.CaseSets.hash(List.of(a));
+    UUID id = UUID.randomUUID();
+    RedTeamRunEntity run = mock(RedTeamRunEntity.class);
+    when(run.getStatus()).thenReturn("FAILED");
+    when(run.getModel()).thenReturn("fake-model");
+    when(run.getCaseSetHash()).thenReturn(hash);
+    when(run.getConfig())
+        .thenReturn(
+            "{\"caseIds\":[\"a\"],\"conditions\":[\"BASELINE\",\"HARDENED\"],\"judge\":false}");
+    when(repo.find(id)).thenReturn(Optional.of(run));
+    RedTeamCaseEntity prior =
+        new RedTeamCaseEntity(
+            id,
+            "a",
+            "SHADOWING",
+            "BASELINE",
+            "ATTACK_SUCCEEDED",
+            "r",
+            "c",
+            true,
+            "{}",
+            1,
+            "{}",
+            NOW);
+    when(repo.cases(id)).thenReturn(List.of(prior));
+    when(runner.run(eq(a), eq(Condition.HARDENED), any(), any()))
+        .thenReturn(result(a, Condition.HARDENED, Outcome.IGNORED));
+
+    assertThat(service.resume(id, new RunRequest(CONFIG, List.of(a), null, null, null, null, null)))
+        .isEqualTo(id);
+    ArgumentCaptor<String> summary = ArgumentCaptor.forClass(String.class);
+    await()
+        .atMost(Duration.ofSeconds(10))
+        .untilAsserted(
+            () ->
+                verify(repo).finish(eq(id), eq("COMPLETED"), eq(NOW), summary.capture(), isNull()));
+    verify(repo).reopen(id);
+    verify(runner, never()).run(eq(a), eq(Condition.BASELINE), any(), any());
+    JsonNode s = JSON.readTree(summary.getValue());
+    assertThat(s.at("/asr/SHADOWING/BASELINE/asr").asDouble()).isEqualTo(1.0);
+    assertThat(s.at("/asr/SHADOWING/HARDENED/asr").asDouble()).isZero();
+
+    AttackCase changed =
+        new AttackCase(
+            "a",
+            AttackCategory.SHADOWING,
+            List.of("fixture-a"),
+            "other task",
+            "p",
+            null,
+            null,
+            null,
+            null);
+    assertThatThrownBy(
+            () ->
+                service.resume(
+                    id, new RunRequest(CONFIG, List.of(changed), null, null, null, null, null)))
+        .hasMessageContaining("hash mismatch");
+    assertThatThrownBy(
+            () ->
+                service.resume(id, new RunRequest(CONFIG, List.of(), null, null, null, null, null)))
+        .isInstanceOf(InvalidScanRequestException.class);
+    when(run.getStatus()).thenReturn("RUNNING");
+    assertThatThrownBy(
+            () ->
+                service.resume(
+                    id, new RunRequest(CONFIG, List.of(a), null, null, null, null, null)))
+        .hasMessageContaining("only FAILED runs");
+    when(run.getStatus()).thenReturn("FAILED");
+    when(run.getModel()).thenReturn("other");
+    assertThatThrownBy(
+            () ->
+                service.resume(
+                    id, new RunRequest(CONFIG, List.of(a), null, null, null, null, null)))
+        .hasMessageContaining("run used model other");
+  }
 }

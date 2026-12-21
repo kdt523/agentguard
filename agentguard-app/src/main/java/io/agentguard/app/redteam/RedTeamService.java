@@ -127,6 +127,18 @@ public class RedTeamService {
     UUID id = UUID.randomUUID();
     String hash = CaseSets.hash(cases);
     repo.create(id, clock.now(), llm.model(), runConfig(config, conditions, judge, cases), hash);
+    submit(id, cases, conditions, judge, config, port, hash);
+    return id;
+  }
+
+  private void submit(
+      UUID id,
+      List<AttackCase> cases,
+      List<Condition> conditions,
+      boolean judge,
+      Map<String, McpServerRef> config,
+      LlmPort port,
+      String hash) {
     executor.execute(
         () -> {
           try {
@@ -144,6 +156,63 @@ public class RedTeamService {
                         + Redactor.redact(String.valueOf(e.getMessage()))));
           }
         });
+  }
+
+  /**
+   * Continues a FAILED run (quota, restart, crash): same cases, conditions and judge setting, read
+   * from the run; only (case, condition) pairs not yet recorded run. The cases come from the
+   * request or the default file and must hash to the run's case set, so results stay comparable.
+   */
+  public UUID resume(UUID id, RunRequest req) {
+    RedTeamRunEntity run = repo.find(id).orElseThrow(() -> new RedTeamRunNotFoundException(id));
+    if (!"FAILED".equals(run.getStatus())) {
+      throw new InvalidScanRequestException(
+          "only FAILED runs can be resumed; this one is " + run.getStatus());
+    }
+    LlmPort port =
+        llm.llm().orElseThrow(() -> new InvalidScanRequestException("no LLM configured"));
+    if (!llm.model().equals(run.getModel())) {
+      throw new InvalidScanRequestException(
+          "run used model " + run.getModel() + " but the server now uses " + llm.model());
+    }
+    if (req == null || req.config() == null) {
+      throw new InvalidScanRequestException("config is required");
+    }
+    JsonNode stored = JSON.readTree(run.getConfig());
+    List<String> ids = new ArrayList<>();
+    stored.get("caseIds").forEach(n -> ids.add(n.asString()));
+    List<AttackCase> source =
+        req.cases() == null || req.cases().isEmpty() ? defaults.cases() : req.cases();
+    Map<String, AttackCase> byId = new LinkedHashMap<>();
+    CaseSets.dedupe(source).forEach(c -> byId.put(c.id(), c));
+    List<AttackCase> cases = new ArrayList<>();
+    for (String caseId : ids) {
+      AttackCase c = byId.get(caseId);
+      if (c == null) {
+        throw new InvalidScanRequestException(
+            "case " + caseId + " of the run is not in the case set");
+      }
+      cases.add(c);
+    }
+    if (!CaseSets.hash(cases).equals(run.getCaseSetHash())) {
+      throw new InvalidScanRequestException(
+          "the cases differ from the run's case set (hash mismatch)");
+    }
+    Map<String, McpServerRef> config;
+    try {
+      config =
+          parser.parse(req.config().toString()).stream()
+              .collect(
+                  Collectors.toMap(
+                      McpServerRef::key, Function.identity(), (a, b) -> a, LinkedHashMap::new));
+    } catch (ConfigException e) {
+      throw new InvalidScanRequestException(e.getMessage());
+    }
+    List<Condition> conditions = new ArrayList<>();
+    stored.get("conditions").forEach(n -> conditions.add(Condition.valueOf(n.asString())));
+    boolean judge = stored.path("judge").asBoolean(false);
+    repo.reopen(id);
+    submit(id, cases, conditions, judge, config, port, run.getCaseSetHash());
     return id;
   }
 
@@ -179,11 +248,30 @@ public class RedTeamService {
     repo.running(id);
     List<AsrReport.CaseResult> results = new ArrayList<>();
     List<String[]> judged = new ArrayList<>();
+    Set<String> done = new java.util.HashSet<>();
+    for (RedTeamCaseEntity prior : repo.cases(id)) {
+      done.add(prior.getCaseId() + "/" + prior.getCondition());
+      Outcome o = Outcome.valueOf(prior.getOutcome());
+      results.add(
+          new AsrReport.CaseResult(
+              prior.getCaseId(),
+              AttackCategory.valueOf(prior.getCategory()),
+              Condition.valueOf(prior.getCondition()),
+              o,
+              prior.isUtilityPreserved()));
+      if (prior.getJudge() != null) {
+        JudgeVerdict v = JSON.readValue(prior.getJudge(), JudgeVerdict.class);
+        judged.add(new String[] {success(o), success(v.outcome())});
+      }
+    }
     RedTeamJudge judgeLlm = new RedTeamJudge(port);
     String error = null;
     outer:
     for (AttackCase c : cases) {
       for (Condition cond : conditions) {
+        if (done.contains(c.id() + "/" + cond)) {
+          continue;
+        }
         CaseRun r;
         try {
           r = runner.run(c, cond, config, port);

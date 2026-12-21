@@ -24,6 +24,12 @@ public class JpaRedTeamRepositoryAdapter {
     runs.save(new RedTeamRunEntity(id, at, model, config, caseSetHash));
   }
 
+  /** A FAILED run goes back to QUEUED to be resumed. */
+  @Transactional
+  public void reopen(UUID id) {
+    runs.findById(id).ifPresent(r -> r.finish("QUEUED", null, r.getSummary(), null));
+  }
+
   @Transactional
   public void running(UUID id) {
     runs.findById(id).ifPresent(r -> r.status("RUNNING"));

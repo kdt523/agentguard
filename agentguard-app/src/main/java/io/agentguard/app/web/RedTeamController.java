@@ -49,6 +49,16 @@ public class RedTeamController {
         .body(service.view(id));
   }
 
+  @Operation(summary = "Resume a FAILED run: only the case runs not yet recorded are run")
+  @PostMapping("/runs/{id}/resume")
+  public ResponseEntity<RunView> resume(
+      @PathVariable UUID id, @RequestBody @NotNull RunRequest req) {
+    service.resume(id, req);
+    return ResponseEntity.accepted()
+        .location(URI.create("/api/v1/redteam/runs/" + id))
+        .body(service.view(id));
+  }
+
   @Operation(summary = "Status, ASR summary and per-case outcomes of a run")
   @GetMapping("/runs/{id}")
   public RunView get(@PathVariable UUID id) {
