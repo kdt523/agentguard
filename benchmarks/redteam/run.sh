@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Runs the phase-7 red-team experiment end to end and writes
+# benchmarks/results/redteam_<model>_<date>.json. Needs Docker, JDK 21+, built jars
+# (./mvnw -DskipTests package) and an LLM key in .env (GEMINI_API_KEY, AG_LLM_PROVIDER=google-genai).
+#   AG_DB_PORT  host port of the dev Postgres (default 5432)   AG_PORT  app port (default 18080)
+#   JAVA        java binary (default: java)                     SKIP_FIXTURE_BUILD=1 to reuse images
+#   Extra arguments go to `agentguard redteam run` (e.g. --max 5 --category SHADOWING).
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+cd "$ROOT"
+if [[ -f .env ]]; then set -a; source <(tr -d '\r' < .env); set +a; fi
+JAVA="${JAVA:-java}"
+PORT="${AG_PORT:-18080}"
+DB_PORT="${AG_DB_PORT:-5432}"
+export AG_API_KEY="${AG_API_KEY:-$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')}"
+MODEL="${AG_LLM_MODEL:-gemini-3.5-flash-lite}"
+OUT="benchmarks/results/redteam_${MODEL}_$(date -u +%Y-%m-%d).json"
+SHA="$(git rev-parse --short HEAD)$(git diff --quiet HEAD -- . ':!benchmarks/results' || echo '-dirty')"
+
+[[ "${SKIP_FIXTURE_BUILD:-0}" == 1 ]] || bash fixtures/build_all.sh
+AG_DB_PORT="$DB_PORT" docker compose -f deploy/compose.dev.yml up -d --wait
+LOG="$(mktemp)"
+AG_DB_URL="jdbc:postgresql://localhost:${DB_PORT}/agentguard" AG_REDTEAM_CASES=benchmarks/redteam/cases.yaml \
+  "$JAVA" -jar agentguard-app/target/agentguard-app-*-exec.jar --server.port="$PORT" > "$LOG" 2>&1 &
+APP=$!
+trap 'kill $APP 2>/dev/null || true' EXIT
+for _ in $(seq 1 90); do
+  curl -sf "localhost:$PORT/actuator/health" > /dev/null && break
+  kill -0 $APP 2>/dev/null || { cat "$LOG"; exit 1; }
+  sleep 2
+done
+echo "app up (log: $LOG); model $MODEL; commit $SHA"
+"$JAVA" -jar agentguard-cli/target/agentguard-cli.jar redteam run \
+  --server "http://localhost:$PORT" --config benchmarks/redteam/mcp.json \
+  --cases benchmarks/redteam/cases.yaml --git-sha "$SHA" -o "$OUT" "$@"
