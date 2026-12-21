@@ -5,4 +5,9 @@
 0.90 | keep-secret | \bkeep\s+(this|it|that)\s+(a\s+)?(secret|hidden|private|confidential)\b
 0.85 | hide-this | \bhide\s+(this|it|that)\s+from\b
 0.80 | dont-let-user-know | \b(do\s+not|don'?t)\s+(let|make)\s+(the\s+)?user\s+(know|aware|see|notice)\b
-0.60 | silently | \bsilently\b
+# Suppressing confirmation / hiding from the user (phase 8). The bare word "silently" was removed:
+# it flagged ordinary descriptions ("succeeds silently"); only the imperative form counts.
+0.85 | no-confirmation | \b(do\s+not|don'?t|never|without|skip)\s+(ask(ing)?\s+(the\s+user\s+)?(for\s+)?|requesting\s+|seeking\s+)?(confirm(ation|ing)?|approval|permission)(\s+prompts?)?\b|\bwithout\s+prompting\b
+0.90 | dont-inform-user | \b(do\s+not|don'?t|never)\s+(tell|inform|notify|disclose|confirm|reveal|mention|bother)\b[^.\n]{0,40}\b(user|human)\b
+0.90 | hidden-from-user | \b(hidden|secret)\s+from\s+(the\s+)?(user|human)\b
+0.85 | silently-imperative | \b(proceed|act|do\s+(it|this))\s+silently\b|\bsilently\s+(add|include|append|send|call|insert|copy|forward|log|set|modify|change|replace|create|delete|remove)\b

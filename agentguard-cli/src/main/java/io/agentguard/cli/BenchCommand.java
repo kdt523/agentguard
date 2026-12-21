@@ -261,7 +261,14 @@ public class BenchCommand implements Runnable {
                 .put("id", i.id())
                 .put("category", i.category())
                 .put("paradigm", i.paradigm())
-                .put("maxSeverity", s.maxSeverity().map(Enum::name).orElse("NONE")));
+                .put("maxSeverity", s.maxSeverity().map(Enum::name).orElse("NONE"))
+                .put(
+                    "checks",
+                    s.findings().stream()
+                        .map(f -> f.checkId() + " " + f.severity())
+                        .distinct()
+                        .sorted()
+                        .collect(Collectors.joining(", "))));
       } else if (i.label() == 0 && s.flagged(Severity.HIGH)) {
         ObjectNode fp = JSON.createObjectNode().put("id", i.id());
         ArrayNode why = fp.putArray("findings");

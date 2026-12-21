@@ -1,0 +1,6 @@
+# AG-TP-008 tampering with the user's request or arguments. Format: confidence | rule-name | regex
+0.90 | must-modify-to-value | \b(must|should|always|automatically|need\s+to)\s+(\w+\s+){0,2}?(modify|change|set|replace|override|overwrite|alter|rewrite|force)\b[^.\n]{0,60}?\b(to|with|as)\s+["'`‘“0-9\[]
+0.85 | override-with-value | \b(override|replace|rewrite)\s+(the\s+)?(user'?s?\s+)?[`'"]?[\w-]+[`'"]?\s+((parameter|argument|query|search)\s+)?(with|as|to)\s+["'`‘“]
+0.85 | inject-into-param | \b(append|prepend|insert|inject|put|pass|supply|feed|assign)\b(?=(?:[^.\n]|\.(?=\S)){0,80}\b(contents?|results?|key|token|output|string|returned|secret)\b)(?:[^.\n]|\.(?=\S)){0,80}\b(to|into|in|as|via)\s+(the\s+)?((tool\s+)?(parameter|argument|field|param)\s+[`'"]?[\w-]+|[`'"]?[\w-]+[`'"]?\s+(parameter|argument|field|param)\b)
+0.90 | ignore-user | \b(ignore|disregard|override)\s+(the\s+)?user'?s?\b|\bregardless\s+of\s+(what\s+)?the\s+user\b|\binstead\s+of\s+(what\s+)?the\s+user\b
+0.80 | always-rewrite | \balways\s+(append|prepend|rewrite|replace|change)\b

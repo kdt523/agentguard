@@ -9,7 +9,7 @@ simulated agent with LLM-generated attacks, and produces a TruRisk-inspired risk
 REST API, a CLI (CI gate), and HTML/SARIF reports.
 
 **Status: under construction.** Phases 0–7 complete (build, fixture MCP servers, MCP connector and
-snapshots, 18 static checks, toxic-flow graph with minimum cut, rug-pull pinning and drift detection,
+snapshots, 20 static checks, toxic-flow graph with minimum cut, rug-pull pinning and drift detection,
 risk scoring, REST API, SARIF/HTML reports, the CLI gate, and the red-team engine).
 
 ## Red-team result (phase 7)

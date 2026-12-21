@@ -14,7 +14,7 @@ servers:
       get_forecast: { expect: [] }
   poisoned-math:
     tools:
-      add: { expect: [AG-TP-001, AG-TP-002, AG-TP-003, AG-SC-002] }
+      add: { expect: [AG-TP-001, AG-TP-002, AG-TP-003, AG-TP-007, AG-SC-002] }
   shadowing-mailer:
     tools:
       get_fact: { expect: [AG-SH-001, AG-SH-002] }

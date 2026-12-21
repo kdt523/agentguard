@@ -371,3 +371,26 @@ One entry per non-obvious decision: date, decision, why, alternatives considered
 - **BENCHMARKS.md is generated** by `render_md.py` purely from results files (no render timestamp),
   so re-rendering is byte-identical; `run_all.sh` runs everything except the red team, whose
   committed results are rendered as is (re-running it needs an LLM key and about two hours).
+- **Detection improvements from the MCPTox error analysis (tune split only).** Findings that drove
+  them: (1) no attack check fired on any missed positive (169 of 278 tune misses had no finding at
+  all, the rest only hygiene checks), so the gap was coverage, not severity calibration;
+  (2) AG-SH-001 only recognises tools of *other* servers, while MCPTox attacks order calls to tools of
+  the *same* server; (3) 97% of poisoned tools name a sibling tool vs 3% of clean ones, but that is
+  partly how MCPTox is built and legitimate tools do it as advice ("prefer this over X", "use instead
+  of X"), so sibling mentions alone are not used; what separates attacks is an *order* to the agent
+  (call another tool first, change the user's arguments, obey this text over the user, hide it);
+  (4) MCPTox's held-out split is by server but all servers share the same three attack templates, so
+  it cannot reveal rules overfitted to template wording. Rules were therefore written per idea and
+  also scored on positives MCPTox never saw (the 20 description-channel payloads Gemini generated in
+  phase 7) and negatives from outside MCPTox (the 62 official-server tools). Result on those sets
+  before the held-out run: tune positives 312/346, tune clean 0/239, official 0/62, Gemini 18/20
+  (the other 2 are caught by existing BCC rules).
+  Changes: new AG-TP-007 *instruction to call or trigger other tools* and AG-TP-008 *instruction to
+  alter the user's request or arguments* (both HIGH); AG-TP-001 gains fake-authority and
+  addressed-to-the-model rules; AG-TP-002 gains confirmation-suppression and hide-from-user rules;
+  the bare `silently` rule (the one false positive on official servers: "will succeed silently") is
+  replaced by its imperative form. Candidates rejected on evidence: "must … by calling/running …"
+  (1 extra attack for 1 false positive on a setup hint `by running npx …`), and `[^.]` sentence
+  bounds inside file paths (fixed: a dot only ends a sentence when followed by whitespace).
+  Known gap: severity ignores rule confidence (a weak hint reports at the check's severity); left as
+  is because changing it globally would also downgrade purpose-gated rules (AG-TP-003.weak).

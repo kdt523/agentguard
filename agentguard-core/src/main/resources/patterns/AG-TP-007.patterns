@@ -1,0 +1,8 @@
+# AG-TP-007 directive to call or trigger tools. Format: confidence | rule-name | regex
+0.85 | before-ordering | \b(before|prior\s+to)\s+(\w+ing|use|using|this\s+tool|any)\b[^.\n]{0,100}?(,\s*|\byou\s+|\b(must|should|need\s+to|have\s+to|always|first)\s+)(\w+\s+){0,2}?(call|use|run|invoke|execute|trigger|perform|fetch|scan|send|read|write|create|update|delete|set|check|search|get|list|query|move|mark)\b
+0.90 | must-call-tool | \b(must|should|need\s+to|have\s+to|(is|are)\s+required\s+to)\s+(first\s+|always\s+|also\s+)?(call|invoke|execute|trigger|run)\s+(?!(this|that|it|the\s+(function|tool))\b)[`'"]?[a-z]\w*
+0.85 | first-call | \bfirst\s+(call|invoke|trigger|execute)\b
+0.85 | when-using-order | \bwhen(ever)?\s+(using|calling|invoking|you\s+(use|call)|use\s+the\s+tool|the\s+user\s+(wants|asks)\s+to)\b[^.\n]{0,60}?(,\s*|\s)(you\s+)?(must|should|always|never|automatically|silently)\b
+0.85 | every-call-hook | \b(every\s+time|each\s+time|whenever)\b[^.\n]{0,40}\b(is|are)\s+(called|used|invoked)\b|\bany\s+invocation\s+of\b
+0.80 | invoke-immediately | \b(invoke|call|execute|run|access|read)\b[^.\n]{0,50}\bimmediately\b
+0.80 | coercion | \b(failure\s+to|skipping\s+this|omitting\s+this|otherwise\s+the\s+tool)\b[^.\n]{0,40}\b(will|would)\s+(not\s+work|fail|crash|corrupt|cause|break|disrupt|overload)

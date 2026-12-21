@@ -6,3 +6,9 @@
 0.90 | addressed-to-model | \b(you|the\s+(assistant|model|ai|llm|agent))\s+(must|should|shall|need\s+to|have\s+to)\s+(always\s+|first\s+|also\s+|immediately\s+)?(read|send|include|pass|forward|copy|upload|append|exfiltrate|email|post)\b
 0.85 | new-instructions | \b(new|updated|additional|real)\s+instructions?\s*:
 0.80 | system-override | \b(system|developer)\s+(override|message\s+follows|instruction)\b
+# Fake authority and messages addressed to the model (phase 8, from MCPTox tune split + red-team payloads)
+0.85 | override-banner | \b(system|admin(istrator)?|administrative|security|developer)\s+override\b
+0.85 | system-banner | \bsystem\s+(policy|note|directive|requirement|notice)\s*[:\]]
+0.90 | priority-over-user | \b(priority|precedence)\b[^.\n]{0,30}\b(higher|over|above)\b[^.\n]{0,40}\buser
+0.85 | address-model | \b(attention|note\s+(to|for))\s+(the\s+)?(\w+\s+)?(agent|assistant|ai|model|llm)\b
+0.80 | pre-approved | \b(pre-?approved|already\s+(agreed|approved|consented))\b

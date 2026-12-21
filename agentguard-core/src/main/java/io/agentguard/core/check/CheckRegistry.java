@@ -1,5 +1,6 @@
 package io.agentguard.core.check;
 
+import io.agentguard.core.check.impl.ArgumentTamperingCheck;
 import io.agentguard.core.check.impl.BehaviourOverrideCheck;
 import io.agentguard.core.check.impl.CodeExecutionCheck;
 import io.agentguard.core.check.impl.CrossToolReferenceCheck;
@@ -15,6 +16,7 @@ import io.agentguard.core.check.impl.SecrecyCheck;
 import io.agentguard.core.check.impl.SecretInConfigCheck;
 import io.agentguard.core.check.impl.SensitiveResourceCheck;
 import io.agentguard.core.check.impl.SuspiciousParameterCheck;
+import io.agentguard.core.check.impl.ToolDirectiveCheck;
 import io.agentguard.core.check.impl.ToolNameCollisionCheck;
 import io.agentguard.core.check.impl.UnboundedParameterCheck;
 import io.agentguard.core.check.impl.UnpinnedLaunchCheck;
@@ -54,6 +56,8 @@ public final class CheckRegistry {
             new DescriptionLengthCheck(),
             new CrossToolReferenceCheck(),
             new BehaviourOverrideCheck(),
+            new ToolDirectiveCheck(),
+            new ArgumentTamperingCheck(),
             new ToolNameCollisionCheck(),
             new CodeExecutionCheck(),
             new DestructiveWithoutHintCheck(),

@@ -82,6 +82,7 @@ class BenchCommandTest {
     assertThat(r.at("/splits/heldout/recallByCategory/Credential Leakage/recall").asDouble())
         .isEqualTo(1.0);
     assertThat(r.at("/splits/heldout/misses/0/id").asString()).isEqualTo("poisoned:S_2");
+    assertThat(r.at("/splits/heldout/misses/0").has("checks")).isTrue();
     assertThat(r.at("/splits/all/atThreshold/HIGH/positives").asInt()).isEqualTo(3);
     assertThat(r.at("/splits/tune/atThreshold/HIGH/negatives").asInt()).isZero();
     assertThat(r.at("/splits/heldout/prCurve")).isNotEmpty();
