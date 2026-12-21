@@ -142,3 +142,11 @@ One entry per non-obvious decision: date, decision, why, alternatives considered
 - `.jqwik-database` is a local jqwik cache; untracked and gitignored.
 - Local JDK note: `JAVA_HOME` on the dev machine now points to JDK 17, which cannot build
   `--release 21`; build with JDK 21+ (JDK 26 is installed).
+
+## 2026-12-21 — Formatting enforced with the standalone google-java-format jar (Spotless removed)
+- **Correction:** the 2026-10-09 entry assumed Spotless + google-java-format only fails on JDK 26. The
+  first CI run that got past `mvnw` showed the same `InvocationTargetException` on Temurin 21, so
+  formatting had never been enforced anywhere.
+- **Decision:** drop the Spotless profile; CI runs `scripts/format.sh --check` (google-java-format
+  1.37.0 standalone, `--dry-run`), the same jar developers use with `scripts/format.sh`.
+- **Why:** one formatter binary for local and CI, independent of Spotless's in-process loading.

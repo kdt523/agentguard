@@ -21,9 +21,11 @@ jobs:
           distribution: temurin
           java-version: "21"
           cache: maven
+      - name: Format check (google-java-format, standalone)
+        run: bash scripts/format.sh --check
       - name: Build fixture MCP server images (needed by integration tests)
         run: bash fixtures/build_all.sh
-      - name: Build, test, coverage, format check
+      - name: Build, test, coverage
         run: ./mvnw -B verify
       - name: Upload JaCoCo reports
         if: always()
