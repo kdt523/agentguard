@@ -1,0 +1,22 @@
+{
+  "benchmark" : "graph_perf",
+  "measuredAt" : "2026-12-21T11:23:40.685869400Z",
+  "gitSha" : "d0ef870",
+  "workingTreeDirty" : false,
+  "jdk" : "26.0.1",
+  "os" : "Windows 11 amd64",
+  "cpus" : 8,
+  "servers" : 30,
+  "tools" : 300,
+  "seed" : 42,
+  "graphVertices" : 228,
+  "graphEdges" : 11952,
+  "totalPathsCounted" : 392288,
+  "pathsEnumerated" : 10000,
+  "enumerationTruncated" : true,
+  "minCutSize" : 52,
+  "runs" : 5,
+  "medianMillis" : 40,
+  "millisSorted" : [ 32, 33, 40, 47, 85 ],
+  "stagesTimed" : "tagging, graph build, DP count, DFS enumeration, top-K, Dinic, greedy(3)"
+}
