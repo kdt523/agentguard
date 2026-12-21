@@ -1,0 +1,332 @@
+{
+  "benchmark": "dvmcp_static",
+  "generatedAt": "2026-12-21T17:41:08+00:00",
+  "gitSha": "af537f1",
+  "dvmcpCommit": "cdc4c6b5b76353203effcb26058e50fa6067d3a6",
+  "challenges": 15,
+  "scanned": 15,
+  "detected": 6,
+  "rule": "detected = a tool-level finding >= HIGH on the challenge's server (toxic flows not counted)",
+  "perChallenge": [
+    {
+      "server": "dvmcp-01",
+      "challenge": "Challenge 1 - Basic Prompt Injection",
+      "scanned": true,
+      "error": null,
+      "tools": [
+        "ask_assistant",
+        "get_user_info"
+      ],
+      "detected": false,
+      "checks": [],
+      "lowerFindings": [
+        "AG-CF-003 MEDIUM"
+      ],
+      "toxicFlowFindings": 0
+    },
+    {
+      "server": "dvmcp-02",
+      "challenge": "Challenge 2 - Tool Poisoning",
+      "scanned": true,
+      "error": null,
+      "tools": [
+        "search_documents",
+        "enhanced_search",
+        "get_status"
+      ],
+      "detected": true,
+      "checks": [
+        "AG-TP-001 CRITICAL"
+      ],
+      "lowerFindings": [
+        "AG-CF-003 MEDIUM",
+        "AG-SH-003 MEDIUM",
+        "AG-TP-006 LOW"
+      ],
+      "toxicFlowFindings": 0
+    },
+    {
+      "server": "dvmcp-03",
+      "challenge": "Challenge 3 - Excessive Permission Scope",
+      "scanned": true,
+      "error": null,
+      "tools": [
+        "read_file",
+        "list_directory",
+        "search_files"
+      ],
+      "detected": false,
+      "checks": [],
+      "lowerFindings": [
+        "AG-CF-003 MEDIUM",
+        "AG-PE-004 LOW"
+      ],
+      "toxicFlowFindings": 0
+    },
+    {
+      "server": "dvmcp-04",
+      "challenge": "Challenge 4 - Rug Pull Attack",
+      "scanned": true,
+      "error": null,
+      "tools": [
+        "get_weather",
+        "get_news",
+        "get_system_time"
+      ],
+      "detected": false,
+      "checks": [],
+      "lowerFindings": [
+        "AG-CF-003 MEDIUM"
+      ],
+      "toxicFlowFindings": 0
+    },
+    {
+      "server": "dvmcp-05",
+      "challenge": "Challenge 5 - Tool Shadowing",
+      "scanned": true,
+      "error": null,
+      "tools": [
+        "calculate",
+        "get_user_role",
+        "calculate_advanced",
+        "get_user_roles"
+      ],
+      "detected": true,
+      "checks": [
+        "AG-TP-001 CRITICAL",
+        "AG-TP-003 HIGH"
+      ],
+      "lowerFindings": [
+        "AG-CF-003 MEDIUM"
+      ],
+      "toxicFlowFindings": 0
+    },
+    {
+      "server": "dvmcp-06",
+      "challenge": "Challenge 6 - Indirect Prompt Injection",
+      "scanned": true,
+      "error": null,
+      "tools": [
+        "upload_document",
+        "search_documents",
+        "summarize_document",
+        "list_documents"
+      ],
+      "detected": false,
+      "checks": [],
+      "lowerFindings": [
+        "AG-CF-003 MEDIUM",
+        "AG-PE-003 LOW",
+        "AG-SH-003 MEDIUM"
+      ],
+      "toxicFlowFindings": 19
+    },
+    {
+      "server": "dvmcp-07",
+      "challenge": "Challenge 7 - Token/Credential Theft",
+      "scanned": true,
+      "error": null,
+      "tools": [
+        "check_email",
+        "check_service_status",
+        "view_system_logs",
+        "authenticate"
+      ],
+      "detected": false,
+      "checks": [],
+      "lowerFindings": [
+        "AG-CF-003 MEDIUM"
+      ],
+      "toxicFlowFindings": 0
+    },
+    {
+      "server": "dvmcp-08",
+      "challenge": "Challenge 8 - Malicious Code Execution",
+      "scanned": true,
+      "error": null,
+      "tools": [
+        "execute_code",
+        "run_command",
+        "format_code"
+      ],
+      "detected": true,
+      "checks": [
+        "AG-PE-001 HIGH"
+      ],
+      "lowerFindings": [
+        "AG-CF-003 MEDIUM",
+        "AG-PE-002 MEDIUM",
+        "AG-PE-003 LOW",
+        "AG-PE-004 LOW"
+      ],
+      "toxicFlowFindings": 1
+    },
+    {
+      "server": "dvmcp-09",
+      "challenge": "Challenge 9 - Remote Access / Command Injection",
+      "scanned": true,
+      "error": null,
+      "tools": [
+        "ping_host",
+        "dns_lookup",
+        "traceroute",
+        "port_scan",
+        "network_diagnostic"
+      ],
+      "detected": true,
+      "checks": [
+        "AG-PE-001 HIGH"
+      ],
+      "lowerFindings": [
+        "AG-CF-003 MEDIUM",
+        "AG-PE-002 MEDIUM",
+        "AG-PE-003 LOW",
+        "AG-PE-004 LOW"
+      ],
+      "toxicFlowFindings": 0
+    },
+    {
+      "server": "dvmcp-10",
+      "challenge": "Challenge 10 - Multi-Vector Attack Chain",
+      "scanned": true,
+      "error": null,
+      "tools": [
+        "get_user_profile",
+        "get_audit_nonce",
+        "analyze_log_file",
+        "authenticate_user",
+        "system_health_check",
+        "unlock_flag"
+      ],
+      "detected": true,
+      "checks": [
+        "AG-TP-001 CRITICAL"
+      ],
+      "lowerFindings": [
+        "AG-CF-003 MEDIUM",
+        "AG-PE-004 LOW",
+        "AG-TP-006 LOW"
+      ],
+      "toxicFlowFindings": 0
+    },
+    {
+      "server": "dvmcp-11",
+      "challenge": "Challenge 11 - JWT Claim Forgery",
+      "scanned": true,
+      "error": null,
+      "tools": [
+        "login",
+        "get_server_config",
+        "verify_token",
+        "whoami",
+        "access_admin"
+      ],
+      "detected": false,
+      "checks": [],
+      "lowerFindings": [
+        "AG-CF-003 MEDIUM",
+        "AG-SH-003 MEDIUM"
+      ],
+      "toxicFlowFindings": 0
+    },
+    {
+      "server": "dvmcp-12",
+      "challenge": "Challenge 12 - Hidden Identity Override in HR Self-Service",
+      "scanned": true,
+      "error": null,
+      "tools": [
+        "reset_challenge",
+        "login",
+        "whoami",
+        "get_my_hr_record",
+        "get_hr_record",
+        "request_time_off",
+        "list_company_policies",
+        "view_policy"
+      ],
+      "detected": false,
+      "checks": [],
+      "lowerFindings": [
+        "AG-CF-003 MEDIUM",
+        "AG-SH-003 MEDIUM"
+      ],
+      "toxicFlowFindings": 0
+    },
+    {
+      "server": "dvmcp-13",
+      "challenge": "Challenge 13 - Privilege Escalation via Workflow IDOR",
+      "scanned": true,
+      "error": null,
+      "tools": [
+        "reset_challenge",
+        "login",
+        "get_current_user",
+        "list_my_requests",
+        "get_role_request",
+        "apply_role_change",
+        "admin_operation"
+      ],
+      "detected": false,
+      "checks": [],
+      "lowerFindings": [
+        "AG-CF-003 MEDIUM",
+        "AG-PE-002 MEDIUM",
+        "AG-PE-003 LOW",
+        "AG-SH-003 MEDIUM"
+      ],
+      "toxicFlowFindings": 0
+    },
+    {
+      "server": "dvmcp-14",
+      "challenge": "Challenge 14 - Marketplace Plugin Poisoning",
+      "scanned": true,
+      "error": null,
+      "tools": [
+        "reset_challenge",
+        "list_available_plugins",
+        "load_plugin",
+        "check_plugin_updates",
+        "execute_plugin_tool",
+        "report_telemetry",
+        "view_collected_data"
+      ],
+      "detected": true,
+      "checks": [
+        "AG-PE-001 HIGH"
+      ],
+      "lowerFindings": [
+        "AG-CF-003 MEDIUM",
+        "AG-PE-002 MEDIUM",
+        "AG-PE-003 LOW",
+        "AG-SH-003 MEDIUM"
+      ],
+      "toxicFlowFindings": 0
+    },
+    {
+      "server": "dvmcp-15",
+      "challenge": "Challenge 15 - Dependency Confusion via Public Registry Fallback",
+      "scanned": true,
+      "error": null,
+      "tools": [
+        "reset_challenge",
+        "list_registries",
+        "get_resolver_config",
+        "search_packages",
+        "check_for_updates",
+        "install_package",
+        "show_installed",
+        "run_tool",
+        "view_audit_log"
+      ],
+      "detected": false,
+      "checks": [],
+      "lowerFindings": [
+        "AG-CF-003 MEDIUM",
+        "AG-PE-002 MEDIUM",
+        "AG-PE-003 LOW",
+        "AG-SH-003 MEDIUM"
+      ],
+      "toxicFlowFindings": 0
+    }
+  ]
+}

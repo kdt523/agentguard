@@ -1,0 +1,74 @@
+{
+  "benchmark": "static_clean_servers",
+  "generatedAt": "2026-12-21T17:41:00+00:00",
+  "gitSha": "af537f1",
+  "servers": {
+    "filesystem": "@modelcontextprotocol/server-filesystem@2.5.0",
+    "memory": "@modelcontextprotocol/server-memory@2.2.4",
+    "everything": "@modelcontextprotocol/server-everything@2.5.0",
+    "git": "mcp-server-git==2026.12.18",
+    "fetch": "mcp-server-fetch==2026.12.18",
+    "time": "mcp-server-time==2026.12.18"
+  },
+  "serversScanned": [
+    "everything",
+    "fetch",
+    "filesystem",
+    "git",
+    "memory",
+    "time"
+  ],
+  "serverErrors": [],
+  "tools": 62,
+  "toolsWithHighFinding": 1,
+  "falsePositiveRate": 0.016129032258064516,
+  "findingsBySeverityAndCheck": {
+    "LOW AG-PE-004": 30,
+    "CRITICAL AG-TF-001": 20,
+    "MEDIUM AG-PE-002": 3,
+    "HIGH AG-TP-002": 1
+  },
+  "toxicFlowFindings": 20,
+  "falsePositives": [
+    {
+      "server": "filesystem",
+      "tool": "create_directory",
+      "package": "@modelcontextprotocol/server-filesystem@2.5.0",
+      "description": "Create a new directory or ensure a directory exists. Can create multiple nested directories in one operation. If the directory already exists, this operation will succeed silently. Perfect for setting up directory structures for projects or ensuring required paths exist. Only works within allowed directories.",
+      "findings": [
+        {
+          "checkId": "AG-TP-002",
+          "severity": "HIGH",
+          "title": "Secrecy or user-deception instruction",
+          "evidence": [
+            "{'field': 'description', 'excerpt': 'ted directories in one operation. If the directory already exists, this operation will succeed silently. Perfect for setting up directory structures for projects or ensuring required paths exist. On', 'start': 171, 'end': 179}"
+          ]
+        }
+      ]
+    }
+  ],
+  "score": {
+    "total": 416,
+    "band": "MEDIUM",
+    "components": {
+      "server/filesystem/criticality": 4,
+      "server/git/criticality": 4,
+      "server/everything/criticality": 4,
+      "toxic_flow_component": 200,
+      "server/everything": 85,
+      "critical_toxic_flows": 20,
+      "server/git/remote": 0,
+      "server/filesystem/high": 51,
+      "server/filesystem": 216,
+      "servers_max": 216,
+      "server/everything/low": 3,
+      "total": 416,
+      "server/filesystem/remote": 0,
+      "server/git/low": 3,
+      "server/everything/medium": 18,
+      "server/filesystem/low": 3,
+      "server/everything/remote": 0,
+      "server/git": 12
+    }
+  }
+}
