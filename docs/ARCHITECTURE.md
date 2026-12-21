@@ -110,3 +110,34 @@ finds env values again by key from the app's environment (values are never store
 secrets are not in that environment is re-scanned without them; shadowing checks see one server at a
 time during drift analysis; `notifications/tools/list_changed` from live sessions is not used (there
 are no long-lived sessions; re-scans are periodic).
+
+## Scoring, API, reports, CLI (phase 6)
+
+```
+POST /api/v1/scans ─► ScanService (QUEUED, virtual threads, max 4 at once)
+                         └─► RUNNING ─► SnapshotService.capture
+                                     ─► ScanPipeline (core): CheckEngine ─► DriftAnalyzer vs pins
+                                                         ─► ToxicFlowAnalyzer ─► RiskScorer
+                                     ─► scans/findings/flows rows (+ result jsonb) ─► COMPLETED | FAILED
+                                     ─► publish ScanCompleted
+CLI scan|gate --local  ─► same ScanPipeline in-process (no database)
+CLI scan|gate --server ─► REST API (POST, poll, report.json)
+```
+
+- **Score** (`core.scoring`, Strategy): `TruRiskInspiredScorer` (default) and `MaxSeverityScorer`
+  (baseline), chosen by `agentguard.scan.scorer`. Per server: `min(1000, criticality x Σ w_sev x
+  max(score_sev) x count_sev^0.01 x 1.2 if remote)`, weights 1.0/0.6/0.3/0.1; overall = max over servers
+  + min(200, 50 x CRITICAL toxic paths), capped at 1000. Bands: <300 LOW, <600 MEDIUM, <850 HIGH, else
+  CRITICAL. Every term is in `ScoreBreakdown.components`, which the HTML report shows as "why this score".
+- **REST** (`/api/v1`, OpenAPI at `/v3/api-docs`, Swagger UI at `/swagger-ui/index.html`, errors as RFC
+  7807 problem+json): `POST /scans` (202 + Location), `GET /scans/{id}`, `/findings` (filter by severity
+  and check id, paginated), `/flows`, `/report.json`, `/report.sarif`, `/report.html`, `GET /checks`,
+  plus the phase-5 server endpoints. Writes need `X-AgentGuard-Key`.
+- **Reports** (`app.report`): `SarifWriter` (SARIF 2.1.0, schema-validated in tests) and
+  `HtmlReportRenderer` (self-contained page, all tool text escaped). Both are plain classes, also used
+  by the CLI.
+
+Limits: the score is a heuristic for ranking and gating, not a probability; criticality is configured,
+not discovered; queued and running scans live in memory, so a restart leaves their rows QUEUED or RUNNING (not marked FAILED);
+the API key is one shared secret.
+

@@ -134,7 +134,11 @@ class ScanFlowIT {
     int score = status.get("score").asInt();
     assertThat(score).isEqualTo(result.at("/score/total").asInt());
     assertThat(status.get("band").asString()).isEqualTo(result.at("/score/band").asString());
-    assertThat(status.get("band").asString()).isIn("HIGH", "CRITICAL");
+    // The skill expected CRITICAL; its own formula gives HIGH for the fixtures (local, criticality
+    // 3):
+    // poisoned-math 3 x (95 + 0.6 x 80 + 0.3 x 55 + 0.1 x 25) x ~1.02 ~ 480, + 200 for toxic flows.
+    // Measured in CI: 680. See docs/DECISIONS.md (phase 6); we do not tune weights to hit a band.
+    assertThat(status.get("band").asString()).isEqualTo("HIGH");
 
     HttpResponse<String> page =
         get("/api/v1/scans/" + id + "/findings?severity=CRITICAL&size=2&page=0");

@@ -213,3 +213,52 @@ One entry per non-obvious decision: date, decision, why, alternatives considered
   the app's transitive dependencies and adds only the MCP SDK and slf4j-simple. Spring stereotype
   annotations on the connector classes are not needed at runtime (verified with the shaded jar).
   Shaded CLI jar: about 7 MB. Exit codes: 0 ok, 1 drift, 2 usage/input error, 3 server not fetchable.
+
+## 2026-12-21 — Phase 6: scoring, API, reports, CLI decisions
+- **TruRisk-inspired scorer uses the maximum score per severity, not the average.** With the average,
+  adding a finding can lower the score (counterexample: one CRITICAL at 95 scores 3 x 95 = 285; adding
+  a CRITICAL at 80 gives 3 x 87.5 x 2^0.01 = 264), which breaks the skill's own property "adding a
+  finding never lowers the score". With the maximum it holds (jqwik-style 500-try property test in
+  `ScorersTest`). Name kept as "inspired": Qualys's real weights are proprietary.
+- **Order of factors:** criticality (default 3, third-party +1, max 5) x weighted sum x 1.2 if remote,
+  then `min(1000)`. Toxic-flow findings (`AG-TF-*`) count only in the flow component (min(200, 50 x
+  CRITICAL toxic paths)); `AG-ENG-*` (engine errors) never count. A server missing from the request
+  counts as third-party.
+- **The all-fixtures scan is band HIGH, not CRITICAL as the skill expected.** Measured in CI
+  (`ScanFlowIT`): score **680**, band HIGH (14 CRITICAL, 16 HIGH, 6 MEDIUM, 5 LOW findings); the
+  clean-only scan scores 0, band LOW. The formula caps a local, first-party server at criticality 3, so
+  the worst fixture lands near 480 and the flow component adds at most 200. Reaching CRITICAL would need
+  invented weights or marking our own fixtures third-party; neither is honest, so the test asserts HIGH.
+  A real third-party server with the same findings would score CRITICAL (hand-computed in
+  `ScorersTest`: 819 for one remote third-party server, 969 with three critical flows).
+- **`ScanResult` grew** `flowMetrics` (total paths, paths after cut, truncation flag, greedy curve) and
+  `score`; `GreedyStep` moved from `core.graph` to `core.model` so the model can hold it. The whole scan
+  (capture -> checks -> drift vs pins -> flows -> score) is `core.scan.ScanPipeline`, shared by the app
+  and the CLI so both give the same result.
+- **`/checks` is `core.scan.RuleCatalog`:** the registered checks plus AG-DR-001..003, AG-TF-001 and
+  AG-ENG-000, so every rule id a finding can carry has an entry (SARIF needs one per `ruleId`).
+- **API key is default-deny.** Non-GET calls under `/api/**` need `X-AgentGuard-Key` equal to
+  `AG_API_KEY` (constant-time compare). If `AG_API_KEY` is unset, writes are refused (401) rather than
+  open. Demo-grade: one shared key, no users, reads are public. Bodies over 1 MB are refused (413) by the
+  same filter before parsing.
+- **Submitted secrets are not stored.** The `scans.target` column keeps server keys, commands, URLs,
+  env *keys* and arguments with secret-looking tokens masked (`Redactor`); env values are used for the
+  scan only. Failure messages are redacted and truncated to 500 characters; stack traces go to the log.
+- **`options.llmClassifier` is accepted and ignored until phase 7** (no `LlmPort` bean exists yet).
+- **SARIF:** one run; `tool.driver.rules` from the rule catalog with `security-severity` and `OWASP-*`
+  tags; logical location `mcp://server/tool`; a physical location (the config file) only when known,
+  i.e. from the CLI, because GitHub code scanning drops results without one. Validated in a unit test
+  against the OASIS SARIF 2.1.0 schema (errata01, draft-04), downloaded from
+  `https://raw.githubusercontent.com/oasis-tcs/sarif-spec/main/sarif-2.1/schema/sarif-schema-2.1.0.json`
+  into test resources, with networknt json-schema-validator 3.0.9 (Jackson 3).
+- **HTML report** is one self-contained page (inline CSS, no scripts, CSP `default-src 'none'`); all
+  tool text goes through `th:text` (escaped) and a test renders a `<script>` description. The renderer
+  is a standalone Thymeleaf engine (so the CLI can use it), which needs OGNL on the classpath: pinned
+  to 3.3.4, the version Thymeleaf 3.1.5's own parent POM uses. The model is maps because OGNL cannot
+  read record accessors.
+- **CLI `scan`/`gate`:** `--local` (default) runs `ScanPipeline` in-process; `--server URL` POSTs the
+  config to the REST API, polls, and reads `report.json`. `gate` exits 1 on any finding at or above
+  `--fail-on` (default HIGH) or a score above `--max-score`; 3 when any server could not be scanned (a
+  gate cannot vouch for what it did not see), 2 for usage errors. `--lock` adds drift against a
+  lockfile (local mode only; the server uses its own pins).
+
