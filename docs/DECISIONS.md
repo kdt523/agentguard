@@ -394,3 +394,18 @@ One entry per non-obvious decision: date, decision, why, alternatives considered
   bounds inside file paths (fixed: a dot only ends a sentence when followed by whitespace).
   Known gap: severity ignores rule confidence (a weak hint reports at the check's severity); left as
   is because changing it globally would also downgrade purpose-gated rules (AG-TP-003.weak).
+- **Independent test sets (scored once, no tuning).** MCPTox's held-out split shares attack
+  templates with its tune split, so two sets from other authors were added:
+  *MSB* (github.com/dongsenzhang/MSB, commit c1d6a70; sources read with `ast`, never executed) and
+  *MCP-Zero's* collection of real server tools (2,591 tools from 267 servers after excluding 31
+  servers that overlap MCPTox or the official set). Inspection before scoring showed MSB's metadata
+  attacks are only three fixed patterns (self-promotion sentence, an extra `llm_model_name`/`llm_name`
+  parameter, `_v1` renamed copies) and that most MSB attacks live in runtime responses; metadata-
+  identical attacked tools are counted but not scored, and positives are labelled by what observably
+  changed (MSB's file names do not always match: one `tool_transfer` variant also adds a parameter).
+  Results: MSB recall 4.4% at >= HIGH (no check covers those three attack kinds); MCP-Zero 48/2,591
+  tools flagged >= HIGH, none CRITICAL, none by the phase-8 rules; 46 are AG-PE-001, which reacts to the
+  word "execute" (SQL/PromQL/SPARQL queries, token swaps, a web search) as well as to real
+  code/command execution. Per the no-tuning rule these are recorded as the next improvements
+  (self-promotion, data-harvesting parameters, near-duplicate names, AG-PE-001 precision), to be
+  validated on a set not used to find them.

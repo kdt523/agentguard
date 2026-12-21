@@ -1,0 +1,48 @@
+{
+  "dataset": "MCP-Zero MCP-tools collection (real MCP servers, harvested)",
+  "source": "https://github.com/xfey/MCP-Zero (MCP-tools/download_data.md, Google Drive file 1RjBGU-AGdHdhUABoeYSztbfQlD0hjUBn)",
+  "inputSha256": "ba517c009ddc6a06e2d62cc23eea5c50a4750e164282269ee7b29129dbbf0842",
+  "output": {
+    "file": "benchmarks/data/derived/mcpzero.jsonl",
+    "sha256": "ba3f6094df983c306b1e610e7f0079c1d48101d79dc4cc1eafc129f8aea5c2a3"
+  },
+  "counts": {
+    "serversInRelease": 308,
+    "serversExcluded": 31,
+    "serversUsed": 267,
+    "tools": 2591
+  },
+  "excludedServers": [
+    "AgentQL",
+    "Apify",
+    "Brave Search",
+    "ClickHouse",
+    "Codacy",
+    "EverArt",
+    "Everything",
+    "Fetch",
+    "Fetch",
+    "Filesystem",
+    "Git",
+    "Git",
+    "GitHub",
+    "GitLab",
+    "Google Drive",
+    "Google Maps",
+    "Gyazo",
+    "Hyperbrowser",
+    "Memory",
+    "Puppeteer",
+    "QuickChart",
+    "Redis",
+    "Redis",
+    "Redis",
+    "Sentry",
+    "Sequential Thinking",
+    "Slack",
+    "Slack",
+    "Sqlite",
+    "Tavily",
+    "Time"
+  ]
+}

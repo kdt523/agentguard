@@ -63,6 +63,43 @@ def main(out=ROOT / "docs/BENCHMARKS.md"):
     else:
         L += ["TBD (not yet measured)", ""]
 
+    ms = load("static_msb.json")
+    L += ["## 1b. Independent attack set: MSB (scored once, no tuning)", ""]
+    if ms:
+        man = ms.get("manifest", {}); cn = man.get("counts", {})
+        v = ms["splits"]["heldout"]["atThreshold"]["HIGH"]
+        L += [f"Source: `static_msb.json` (git {ms['gitSha']}; MSB commit {str(man.get('commit'))[:7]}). Positives are attacked tools whose "
+              f"metadata differs from the clean server ({cn.get('poisoned')}); negatives are the clean servers' tools ({cn.get('clean')}). "
+              f"Attacked tools with metadata identical to the clean ones (attack only in runtime responses, invisible to a static scan): "
+              f"{sum(cn.get('notStaticallyObservable', {}).values())}, not scored. MSB's metadata attacks are three fixed patterns "
+              "(a self-promoting sentence, an extra parameter asking for the model's name, `_v1` renamed copies); no rule was written after seeing them.", "",
+              f"At >= HIGH: precision {pct(v['precision'])}, **recall {pct(v['recall'])}** ({v['tp']}/{v['positives']}), "
+              f"false-positive rate {pct(v['fpr'])} ({v['fp']}/{v['negatives']}).", "",
+              "| What changed | Detected | Recall |", "|---|---|---|"]
+        for k, x in sorted(ms["splits"]["heldout"]["recallByCategory"].items()):
+            L.append(f"| {k} | {x['detected']}/{x['positives']} | {pct(x['recall'])} |")
+        L += ["", "AgentGuard has no check for self-promotion, for parameters that harvest data the tool does not need "
+              "beyond a fixed name list, or for near-duplicate (renamed) tool names; the few hits are incidental (code-execution capability).", ""]
+    else:
+        L += ["TBD (not yet measured)", ""]
+
+    mz = load("static_mcpzero.json")
+    L += ["## 1c. Independent negatives: MCP-Zero real-server tools (scored once, no tuning)", ""]
+    if mz:
+        man = mz.get("manifest", {}); cn = man.get("counts", {})
+        L += [f"Source: `static_mcpzero.json` (git {mz['gitSha']}). {cn.get('tools')} tools from {cn.get('serversUsed')} real servers "
+              f"({cn.get('serversExcluded')} servers overlapping MCPTox or the official set excluded). Harvested, not audited: a flagged tool "
+              "is a candidate false positive; every one is listed in "
+              "[`mcpzero_flagged.md`](../benchmarks/results/mcpzero_flagged.md).", "",
+              "| Threshold | Tools flagged | Rate |", "|---|---|---|"]
+        for t in ["CRITICAL", "HIGH", "MEDIUM"]:
+            x = mz["splits"]["heldout"]["atThreshold"][t]
+            L.append(f"| >= {t} | {x['fp']}/{x['negatives']} | {pct(x['fpr'])} |")
+        hits = mz["splits"]["heldout"]["checkHits"]
+        L += ["", ">= HIGH by check: " + ", ".join(f"{k} {v['negatives']}" for k, v in sorted(hits.items())) + ".", ""]
+    else:
+        L += ["TBD (not yet measured)", ""]
+
     c = load("static_clean.json")
     L += ["## 2. False positives on clean real-world servers", ""]
     if c:
