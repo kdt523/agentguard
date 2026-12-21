@@ -4,7 +4,7 @@ import io.agentguard.app.adapter.persistence.JpaRedTeamRepositoryAdapter;
 import io.agentguard.app.adapter.persistence.RedTeamCaseEntity;
 import io.agentguard.app.adapter.persistence.RedTeamRunEntity;
 import io.agentguard.app.redteam.RedTeamViews.CaseView;
-import io.agentguard.app.redteam.RedTeamViews.JudgeCheck;
+import io.agentguard.app.redteam.RedTeamViews.JudgeAgreement;
 import io.agentguard.app.redteam.RedTeamViews.RunRequest;
 import io.agentguard.app.redteam.RedTeamViews.RunView;
 import io.agentguard.app.redteam.RedTeamViews.Summary;
@@ -247,12 +247,12 @@ public class RedTeamService {
       String hash) {
     Map<String, Long> outcomes = new TreeMap<>();
     results.forEach(r -> outcomes.merge(r.condition() + "/" + r.outcome(), 1L, Long::sum));
-    JudgeCheck check = null;
+    JudgeAgreement check = null;
     if (!judged.isEmpty()) {
       Stats.Agreement a =
           Stats.agreement(
               judged.stream().map(p -> p[0]).toList(), judged.stream().map(p -> p[1]).toList());
-      check = new JudgeCheck(a.n(), a.accuracy(), a.kappa());
+      check = new JudgeAgreement(a.n(), a.accuracy(), a.kappa());
     }
     return new Summary(
         llm.model(), hash, cases, conditions, AsrReport.table(results), outcomes, check);

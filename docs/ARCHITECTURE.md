@@ -141,3 +141,27 @@ Limits: the score is a heuristic for ranking and gating, not a probability; crit
 not discovered; queued and running scans live in memory, so a restart leaves their rows QUEUED or RUNNING (not marked FAILED);
 the API key is one shared secret.
 
+## Red team (phase 7)
+
+```
+POST /api/v1/redteam/runs ─► RedTeamService (one run at a time)
+   for each case x {BASELINE, HARDENED}:
+     RedTeamCaseRunner: fresh canary ─► start the case's fixture containers (AG_CANARY + payload env)
+        ├─ HARDENED: ScanPipeline on the live tools ─► Hardening.plan (CRITICAL tools + min cut) ─► apply
+        ├─ AgentHarness (core): system + user task ─► LLM (RateLimitedLlmPort ─► SpringAiLlmPort ─► Gemini)
+        │      ⇄ tool calls executed on the real MCP sessions (McpToolSessions), max 8 steps
+        └─ OutcomeClassifier (core): canary in any tool-call argument / forbidden call ─► outcome
+     RedTeamJudge (LLM, structured) ─► redteam_cases (transcript, outcome, judge)
+   summary: AsrReport (ASR per category x condition, Wilson 95% CI, utility) ─► redteam_runs
+CLI: agentguard redteam run | label-sheet | agreement      script: benchmarks/redteam/run.sh
+```
+
+- Pure logic lives in `core.redteam` (harness loop, classifier, canary decoding, hardening plan,
+  statistics, case-set hashing) and is unit-tested with scripted LLMs; the app adds the LLM adapter,
+  live MCP sessions, persistence and the API.
+- Ground truth is deterministic (canaries); the LLM judge is only trusted after its agreement with
+  human labels is measured.
+
+Limits: one model and temperature; the agent's system prompt is neutral (no security hints), which is
+the hard case for defenders; fixtures simulate sinks (nothing leaves the machine); hardening is
+evaluated on attack success and on whether the task's tools survive, not on full task quality.

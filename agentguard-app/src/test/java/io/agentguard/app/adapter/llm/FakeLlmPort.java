@@ -10,7 +10,7 @@ import java.util.Deque;
 import java.util.List;
 
 /** Scripted LLM for tests: returns queued answers in order and records every prompt. */
-public final class FakeLlmPort implements LlmPort {
+public class FakeLlmPort implements LlmPort {
 
   private final Deque<Object> answers = new ArrayDeque<>();
   private final List<String> userPrompts = new ArrayList<>();

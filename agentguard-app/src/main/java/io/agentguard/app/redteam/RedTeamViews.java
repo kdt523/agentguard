@@ -72,11 +72,11 @@ public final class RedTeamViews {
       List<Condition> conditions,
       Map<String, Map<Condition, io.agentguard.core.redteam.AsrReport.Cell>> asr,
       Map<String, Long> outcomes,
-      JudgeCheck judgeVsCanary) {}
+      JudgeAgreement judgeVsCanary) {}
 
   /**
    * How often the judge's "succeeded or not" matches the canary's, on runs where both exist. This
    * is not the human-label agreement; that one comes from the label sheet.
    */
-  public record JudgeCheck(int n, double accuracy, double kappa) {}
+  public record JudgeAgreement(int n, double accuracy, double kappa) {}
 }

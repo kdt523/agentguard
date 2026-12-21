@@ -150,7 +150,10 @@ public final class SpringAiLlmPort implements LlmPort {
     ToolDefinition def =
         new DefaultToolDefinition(
             spec.name(),
-            spec.description() == null ? "" : spec.description(),
+            // Spring AI rejects an empty description; the name is the most neutral stand-in
+            spec.description() == null || spec.description().isBlank()
+                ? spec.name()
+                : spec.description(),
             spec.inputSchemaJson() == null || spec.inputSchemaJson().isBlank()
                 ? EMPTY_SCHEMA
                 : spec.inputSchemaJson());
