@@ -40,3 +40,6 @@ START_HERE.md
 
 # Derived benchmark data (regenerated from raw)
 benchmarks/data/derived/
+
+# Answer key for the blind red-team label sheet (keeps human labels blind)
+benchmarks/redteam/label_key.json
