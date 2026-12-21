@@ -34,6 +34,14 @@ public class JpaRedTeamRepositoryAdapter {
     runs.findById(id).ifPresent(r -> r.finish(status, at, summary, error));
   }
 
+  /** Runs left QUEUED or RUNNING by a previous process cannot continue: mark them FAILED. */
+  @Transactional
+  public int failInterrupted(Instant at) {
+    List<RedTeamRunEntity> stale = runs.findByStatusIn(List.of("QUEUED", "RUNNING"));
+    stale.forEach(r -> r.finish("FAILED", at, r.getSummary(), "interrupted by a restart"));
+    return stale.size();
+  }
+
   @Transactional
   public void saveCase(RedTeamCaseEntity e) {
     cases.save(e);

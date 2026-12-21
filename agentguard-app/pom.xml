@@ -118,9 +118,9 @@
       <scope>test</scope>
     </dependency>
     <dependency>
+      <!-- also needed at runtime: the MCP SDK validates tool schemas with it -->
       <groupId>com.networknt</groupId>
       <artifactId>json-schema-validator</artifactId>
-      <scope>test</scope>
     </dependency>
     <dependency>
       <groupId>com.tngtech.archunit</groupId>

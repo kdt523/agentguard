@@ -26,6 +26,11 @@ public class ApiExceptionHandler {
     return problem(HttpStatus.NOT_FOUND, "Unknown red-team run", e.getMessage());
   }
 
+  @ExceptionHandler(io.agentguard.app.adapter.llm.LlmOutputException.class)
+  ProblemDetail llmOutput(io.agentguard.app.adapter.llm.LlmOutputException e) {
+    return problem(HttpStatus.BAD_GATEWAY, "LLM answer unusable", e.getMessage());
+  }
+
   @ExceptionHandler(ScanNotFoundException.class)
   ProblemDetail scanNotFound(ScanNotFoundException e) {
     return problem(HttpStatus.NOT_FOUND, "Unknown scan", e.getMessage());

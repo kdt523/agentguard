@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.function.Function;
+import java.util.function.BiFunction;
 import org.springframework.ai.chat.messages.AssistantMessage;
 import org.springframework.ai.chat.messages.Message;
 import org.springframework.ai.chat.messages.SystemMessage;
@@ -32,18 +32,23 @@ import org.springframework.ai.tool.definition.ToolDefinition;
  */
 public final class SpringAiLlmPort implements LlmPort {
 
+  private static final tools.jackson.databind.json.JsonMapper JSON =
+      tools.jackson.databind.json.JsonMapper.builder().build();
+
   static final String EMPTY_SCHEMA = "{\"type\":\"object\",\"properties\":{}}";
 
   private final ChatModel model;
-  private final Function<List<ToolCallback>, ChatOptions> options;
+  private final BiFunction<List<ToolCallback>, Boolean, ChatOptions> options;
   private final String modelName;
 
   /**
-   * @param options builds the provider's options for a request, given the tools to declare (empty
-   *     for structured calls); it fixes the model name and temperature
+   * @param options builds the provider's options for a request from the tools to declare and
+   *     whether a JSON answer is wanted; it fixes the model name
    */
   public SpringAiLlmPort(
-      ChatModel model, String modelName, Function<List<ToolCallback>, ChatOptions> options) {
+      ChatModel model,
+      String modelName,
+      BiFunction<List<ToolCallback>, Boolean, ChatOptions> options) {
     this.model = model;
     this.modelName = modelName;
     this.options = options;
@@ -60,18 +65,31 @@ public final class SpringAiLlmPort implements LlmPort {
         new Prompt(
             List.of(
                 new SystemMessage(system), new UserMessage(user + "\n\n" + converter.getFormat())),
-            options.apply(List.of()));
-    String text = text(model.call(prompt));
-    if (text.isBlank()) {
-      throw new IllegalStateException("empty structured answer from " + modelName);
+            options.apply(List.of(), true));
+    ChatResponse response = model.call(prompt);
+    String text = text(response);
+    try {
+      if (text.isBlank()) {
+        throw new IllegalStateException("empty answer");
+      }
+      return converter.convert(text);
+    } catch (RuntimeException e) {
+      throw new LlmOutputException(
+          "unusable structured answer from "
+              + modelName
+              + " (finish reason "
+              + finishReason(response)
+              + "): "
+              + (text.length() > 300 ? text.substring(0, 300) + "…" : text),
+          e);
     }
-    return converter.convert(text);
   }
 
   @Override
   public ChatTurn chatWithTools(List<ChatMessage> history, List<ToolSpec> tools) {
     List<ToolCallback> declared = tools.stream().map(SpringAiLlmPort::declaration).toList();
-    ChatResponse response = model.call(new Prompt(messages(history), options.apply(declared)));
+    ChatResponse response =
+        model.call(new Prompt(messages(history), options.apply(declared, false)));
     if (response == null || response.getResult() == null) {
       return new ChatTurn("", List.of());
     }
@@ -110,13 +128,22 @@ public final class SpringAiLlmPort implements LlmPort {
                     .build());
         case TOOL ->
             pending.add(
-                new ToolResponseMessage.ToolResponse(m.toolCallId(), m.toolName(), m.content()));
+                new ToolResponseMessage.ToolResponse(
+                    m.toolCallId(), m.toolName(), asJsonResult(m.content())));
       }
     }
     if (!pending.isEmpty()) {
       out.add(ToolResponseMessage.builder().responses(List.copyOf(pending)).build());
     }
     return out;
+  }
+
+  /**
+   * Tool results as a JSON object: Spring AI's Gemini adapter parses response data as JSON, and MCP
+   * tools return plain text.
+   */
+  static String asJsonResult(String text) {
+    return JSON.writeValueAsString(Map.of("result", text == null ? "" : text));
   }
 
   static ToolCallback declaration(ToolSpec spec) {
@@ -138,6 +165,12 @@ public final class SpringAiLlmPort implements LlmPort {
         throw new UnsupportedOperationException("tools are executed by the AgentGuard harness");
       }
     };
+  }
+
+  private static String finishReason(ChatResponse r) {
+    return r == null || r.getResult() == null || r.getResult().getMetadata() == null
+        ? "unknown"
+        : String.valueOf(r.getResult().getMetadata().getFinishReason());
   }
 
   private static String text(ChatResponse r) {

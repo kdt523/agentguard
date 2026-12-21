@@ -80,6 +80,15 @@ public class RedTeamService {
     this.defaults = defaults;
   }
 
+  /** Runs cut off by a restart would show RUNNING forever; they are marked FAILED at startup. */
+  @jakarta.annotation.PostConstruct
+  void failInterruptedRuns() {
+    int n = repo.failInterrupted(clock.now());
+    if (n > 0) {
+      log.warn("marked {} interrupted red-team run(s) as FAILED", n);
+    }
+  }
+
   /** Validates, stores the run as QUEUED and starts it; returns its id. */
   public UUID start(RunRequest req) {
     LlmPort port =
@@ -118,7 +127,23 @@ public class RedTeamService {
     UUID id = UUID.randomUUID();
     String hash = CaseSets.hash(cases);
     repo.create(id, clock.now(), llm.model(), runConfig(config, conditions, judge, cases), hash);
-    executor.submit(() -> run(id, cases, conditions, judge, config, port, hash));
+    executor.execute(
+        () -> {
+          try {
+            run(id, cases, conditions, judge, config, port, hash);
+          } catch (RuntimeException | Error e) {
+            log.error("red-team run {} failed", id, e);
+            repo.finish(
+                id,
+                "FAILED",
+                clock.now(),
+                null,
+                truncate(
+                    e.getClass().getSimpleName()
+                        + ": "
+                        + Redactor.redact(String.valueOf(e.getMessage()))));
+          }
+        });
     return id;
   }
 

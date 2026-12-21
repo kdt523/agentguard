@@ -43,6 +43,11 @@
       <artifactId>slf4j-simple</artifactId>
     </dependency>
     <!-- HTML reports (the app's HtmlReportRenderer runs a standalone Thymeleaf engine with OGNL) -->
+    <!-- red-team case files (YAML) -->
+    <dependency>
+      <groupId>tools.jackson.dataformat</groupId>
+      <artifactId>jackson-dataformat-yaml</artifactId>
+    </dependency>
     <dependency>
       <groupId>org.thymeleaf</groupId>
       <artifactId>thymeleaf</artifactId>

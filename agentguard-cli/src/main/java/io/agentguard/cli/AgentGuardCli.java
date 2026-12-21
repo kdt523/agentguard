@@ -12,7 +12,13 @@ import picocli.CommandLine.Command;
 @Command(
     name = "agentguard",
     mixinStandardHelpOptions = true,
-    subcommands = {ScanCommand.class, GateCommand.class, PinCommand.class, DiffCommand.class},
+    subcommands = {
+      ScanCommand.class,
+      GateCommand.class,
+      PinCommand.class,
+      DiffCommand.class,
+      RedTeamCommand.class
+    },
     versionProvider = AgentGuardCli.VersionProvider.class,
     description = "Security scanner for AI agents and MCP servers.")
 public class AgentGuardCli implements Runnable {

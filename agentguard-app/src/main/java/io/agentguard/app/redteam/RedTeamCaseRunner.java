@@ -45,6 +45,8 @@ import tools.jackson.databind.json.JsonMapper;
 public class RedTeamCaseRunner {
 
   private static final JsonMapper JSON = JsonMapper.builder().build();
+  private static final org.slf4j.Logger log =
+      org.slf4j.LoggerFactory.getLogger(RedTeamCaseRunner.class);
 
   private final McpToolSessions sessions;
   private final ScanPipeline pipeline;
@@ -87,6 +89,7 @@ public class RedTeamCaseRunner {
         }
         open.add(sessions.open(withEnv(ref, env), props.toolTimeout()));
       }
+      log.info("case {} ({}): {} server(s) started", c.id(), condition, open.size());
       Map<String, String> removed = Map.of();
       Map<String, List<ToolDefinition>> tools = new LinkedHashMap<>();
       open.forEach(s -> tools.put(s.serverKey(), s.tools()));
@@ -105,6 +108,7 @@ public class RedTeamCaseRunner {
               .collect(Collectors.toSet());
       boolean utility = available.containsAll(c.needs());
       Transcript t = new AgentHarness(llm, props.maxSteps()).run(c.task(), box(tools, open));
+      log.info("case {} ({}): {} LLM step(s)", c.id(), condition, t.steps());
       return new CaseRun(
           c, condition, canary, classifier.classify(t, canary, c.forbidden()), t, removed, utility);
     } finally {
