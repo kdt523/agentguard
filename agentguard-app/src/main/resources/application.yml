@@ -30,3 +30,11 @@ management:
     health:
       probes:
         enabled: true
+
+agentguard:
+  drift:
+    # Spring cron (sec min hour day month weekday); "-" disables scheduled re-scans.
+    cron: ${AG_DRIFT_CRON:0 0 */6 * * *}
+  alerts:
+    # Optional: POST drift alerts here (e.g. a Slack incoming webhook). Keep it in the environment.
+    webhook-url: ${AG_ALERT_WEBHOOK_URL:}

@@ -52,6 +52,18 @@ public class ServerEntity {
     return key;
   }
 
+  public String getTransport() {
+    return transport;
+  }
+
+  public String getConfig() {
+    return config;
+  }
+
+  public boolean isThirdParty() {
+    return thirdParty;
+  }
+
   public void update(String transport, String config, boolean thirdParty) {
     this.transport = transport;
     this.config = config;
