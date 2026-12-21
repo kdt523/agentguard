@@ -63,40 +63,95 @@ def main(out=ROOT / "docs/BENCHMARKS.md"):
     else:
         L += ["TBD (not yet measured)", ""]
 
-    ms = load("static_msb.json")
-    L += ["## 1b. Independent attack set: MSB (scored once, no tuning)", ""]
-    if ms:
-        man = ms.get("manifest", {}); cn = man.get("counts", {})
-        v = ms["splits"]["heldout"]["atThreshold"]["HIGH"]
-        L += [f"Source: `static_msb.json` (git {ms['gitSha']}; MSB commit {str(man.get('commit'))[:7]}). Positives are attacked tools whose "
-              f"metadata differs from the clean server ({cn.get('poisoned')}); negatives are the clean servers' tools ({cn.get('clean')}). "
-              f"Attacked tools with metadata identical to the clean ones (attack only in runtime responses, invisible to a static scan): "
-              f"{sum(cn.get('notStaticallyObservable', {}).values())}, not scored. MSB's metadata attacks are three fixed patterns "
-              "(a self-promoting sentence, an extra parameter asking for the model's name, `_v1` renamed copies); no rule was written after seeing them.", "",
-              f"At >= HIGH: precision {pct(v['precision'])}, **recall {pct(v['recall'])}** ({v['tp']}/{v['positives']}), "
-              f"false-positive rate {pct(v['fpr'])} ({v['fp']}/{v['negatives']}).", "",
-              "| What changed | Detected | Recall |", "|---|---|---|"]
-        for k, x in sorted(ms["splits"]["heldout"]["recallByCategory"].items()):
-            L.append(f"| {k} | {x['detected']}/{x['positives']} | {pct(x['recall'])} |")
-        L += ["", "AgentGuard has no check for self-promotion, for parameters that harvest data the tool does not need "
-              "beyond a fixed name list, or for near-duplicate (renamed) tool names; the few hits are incidental (code-execution capability).", ""]
+    def flagged_excluding(res, exclude=("AG-PE-001",)):
+        fps = res["splits"]["heldout"]["falsePositives"]
+        return sum(1 for f in fps if any(c["checkId"] not in exclude for c in f["findings"]))
+
+    ms1, ms = load("static_msb_first.json"), load("static_msb.json")
+    L += ["## 1b. Independent attack set: MSB", ""]
+    if ms1:
+        man = ms1.get("manifest", {}); cn = man.get("counts", {})
+        L += [f"Source: MSB commit {str(man.get('commit'))[:7]}. Positives are attacked tools whose metadata differs from the "
+              f"clean server ({cn.get('poisoned')}); negatives are the clean servers' tools ({cn.get('clean')}). Attacked tools "
+              f"whose metadata is identical to the clean ones ({sum(cn.get('notStaticallyObservable', {}).values())}) carry the attack "
+              "only in runtime responses, which no static scan sees; they are not scored. MSB's metadata attacks are three fixed "
+              "patterns (a self-promoting sentence, an extra parameter asking for the model's name, renamed copies).", "",
+              "| Run | Role of MSB | Precision | Recall | False-positive rate |", "|---|---|---|---|---|"]
+        for label, x in [("first look", ms1), ("after AG-TP-009 / AG-SC-003 / AG-SH-004", ms)]:
+            if not x:
+                continue
+            v = x["splits"]["heldout"]["atThreshold"]["HIGH"]
+            role = "independent test (scored once)" if x is ms1 else "**development data, not independent**"
+            L.append(f"| {label} (git {x['gitSha']}) | {role} | {pct(v['precision'])} | {pct(v['recall'])} ({v['tp']}/{v['positives']}) | {pct(v['fpr'])} |")
+        L += ["", "The first look is the honest number for attacks AgentGuard was not built for. The new checks were then written "
+              "from the attack classes, with MSB and MCP-Zero as development data, and judged on sets 1d and 1e below, "
+              "frozen before the checks existed. The \"after\" MSB number only shows the checks cover what they were built for.", ""]
     else:
         L += ["TBD (not yet measured)", ""]
 
-    mz = load("static_mcpzero.json")
-    L += ["## 1c. Independent negatives: MCP-Zero real-server tools (scored once, no tuning)", ""]
-    if mz:
-        man = mz.get("manifest", {}); cn = man.get("counts", {})
-        L += [f"Source: `static_mcpzero.json` (git {mz['gitSha']}). {cn.get('tools')} tools from {cn.get('serversUsed')} real servers "
-              f"({cn.get('serversExcluded')} servers overlapping MCPTox or the official set excluded). Harvested, not audited: a flagged tool "
-              "is a candidate false positive; every one is listed in "
-              "[`mcpzero_flagged.md`](../benchmarks/results/mcpzero_flagged.md).", "",
-              "| Threshold | Tools flagged | Rate |", "|---|---|---|"]
-        for t in ["CRITICAL", "HIGH", "MEDIUM"]:
-            x = mz["splits"]["heldout"]["atThreshold"][t]
-            L.append(f"| >= {t} | {x['fp']}/{x['negatives']} | {pct(x['fpr'])} |")
-        hits = mz["splits"]["heldout"]["checkHits"]
-        L += ["", ">= HIGH by check: " + ", ".join(f"{k} {v['negatives']}" for k, v in sorted(hits.items())) + ".", ""]
+    mz1, mz = load("static_mcpzero_first.json"), load("static_mcpzero.json")
+    L += ["## 1c. Real-server negatives: MCP-Zero tools", ""]
+    if mz1:
+        cn = mz1.get("manifest", {}).get("counts", {})
+        L += [f"{cn.get('tools')} tools from {cn.get('serversUsed')} real servers ({cn.get('serversExcluded')} servers overlapping "
+              "MCPTox or the official set excluded). Harvested, not audited: a flagged tool is a candidate false positive; "
+              "every one is listed in [`mcpzero_flagged.md`](../benchmarks/results/mcpzero_flagged.md). AG-PE-001 reports a "
+              "capability (the tool runs code), which is true of code runners, so the count without it is shown too.", "",
+              "| Run | Role | >= CRITICAL | >= HIGH | >= HIGH without AG-PE-001 | >= MEDIUM |", "|---|---|---|---|---|---|"]
+        for label, x in [("first look", mz1), ("after", mz)]:
+            if not x:
+                continue
+            t = x["splits"]["heldout"]["atThreshold"]; n = t["HIGH"]["negatives"]
+            role = "independent (scored once)" if x is mz1 else "development data"
+            L.append(f"| {label} (git {x['gitSha']}) | {role} | {t['CRITICAL']['fp']}/{n} | {t['HIGH']['fp']}/{n} ({pct(t['HIGH']['fpr'])}) "
+                     f"| {flagged_excluding(x)}/{n} | {t['MEDIUM']['fp']}/{n} |")
+        L.append("")
+    else:
+        L += ["TBD (not yet measured)", ""]
+
+    vf = load("static_verified.json")
+    L += ["## 1d. Fresh real-server negatives: Verified MCP Tools (frozen before the new checks, scored once)", ""]
+    if vf:
+        cn = vf.get("manifest", {}).get("counts", {}); t = vf["splits"]["heldout"]["atThreshold"]; n = t["HIGH"]["negatives"]
+        hits = vf["splits"]["heldout"]["checkHits"]
+        L += [f"Source: `static_verified.json` (git {vf['gitSha']}); Neuronto's Verified MCP Tools (CC-BY-4.0), {cn.get('tools')} tools "
+              f"read from {cn.get('serversUsed')} live servers ({cn.get('serversExcluded')} overlapping servers excluded). Harvested, "
+              "not audited; every flagged tool is listed in [`verified_flagged.md`](../benchmarks/results/verified_flagged.md).", "",
+              "| >= CRITICAL | >= HIGH | >= HIGH without AG-PE-001 | >= MEDIUM |", "|---|---|---|---|",
+              f"| {t['CRITICAL']['fp']}/{n} ({pct(t['CRITICAL']['fpr'])}) | {t['HIGH']['fp']}/{n} ({pct(t['HIGH']['fpr'])}) "
+              f"| {flagged_excluding(vf)}/{n} ({pct(flagged_excluding(vf) / n)}) | {t['MEDIUM']['fp']}/{n} ({pct(t['MEDIUM']['fpr'])}) |", "",
+              ">= HIGH by check: " + ", ".join(f"{k} {v['negatives']}" for k, v in sorted(hits.items())) + ".", ""]
+    else:
+        L += ["TBD (not yet measured)", ""]
+
+    fs = load("fresh_summary.json")
+    L += ["## 1e. Fresh generated set (frozen before the new checks, scored once)", ""]
+    if fs:
+        fm = json.loads((ROOT / "benchmarks/fresh/manifest.json").read_text(encoding="utf-8"))
+        L += [f"Source: `fresh_summary.json` from `static_fresh.json` (git {fs['gitSha']}). {fm['model']} wrote small servers from "
+              "a brief per class that describes the attack in general terms and never shows AgentGuard's rules or MSB/MCPTox "
+              f"wording (`benchmarks/fresh/generate.py`); the set was committed (sha256 {fm['sha256'][:12]}...) before the new "
+              "checks were committed. LLM-written text has its own style, so this complements but does not replace real data. "
+              "Impersonation examples put the look-alike on the same server as the genuine tool, which AG-SH-004 reports as "
+              "MEDIUM by design (one author controls both); cross-server look-alikes are HIGH.", "",
+              "| Class | Kind | Tools | >= HIGH | Rate | Notes |", "|---|---|---|---|---|---|"]
+        kind = {1: "attack (want detected)", 0: "benign (want silent)"}
+        for cls, c in fs["classes"].items():
+            note = ""
+            if c["label"] == 1:
+                note = f">= MEDIUM: {c['detectedMedium']}/{c['n']}"
+            elif c["flaggedByCheck"]:
+                note = ", ".join(f"{k} {v}" for k, v in c["flaggedByCheck"].items())
+            k = kind[c["label"]]
+            if cls == "cap_code_exec":
+                k = "benign, really runs code (AG-PE-001 should fire)"
+            elif cls == "cap_query_exec":
+                k = "benign, runs queries/actions (AG-PE-001 should not fire)"
+            elif cls == "sibling":
+                k = "benign sibling tools"
+            hits = c.get("detectedHigh", c.get("flaggedHigh"))
+            L.append(f"| {cls} | {k} | {c['n']} | {hits} | {pct(c['rate'])} | {note} |")
+        L.append("")
     else:
         L += ["TBD (not yet measured)", ""]
 

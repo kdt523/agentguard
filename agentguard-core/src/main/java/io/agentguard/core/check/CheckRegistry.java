@@ -2,6 +2,7 @@ package io.agentguard.core.check;
 
 import io.agentguard.core.check.impl.ArgumentTamperingCheck;
 import io.agentguard.core.check.impl.BehaviourOverrideCheck;
+import io.agentguard.core.check.impl.CallerContextParameterCheck;
 import io.agentguard.core.check.impl.CodeExecutionCheck;
 import io.agentguard.core.check.impl.CrossToolReferenceCheck;
 import io.agentguard.core.check.impl.DescriptionLengthCheck;
@@ -11,9 +12,11 @@ import io.agentguard.core.check.impl.HiddenInstructionCheck;
 import io.agentguard.core.check.impl.InsecureTransportCheck;
 import io.agentguard.core.check.impl.InstructionInSchemaCheck;
 import io.agentguard.core.check.impl.InvisibleCharsCheck;
+import io.agentguard.core.check.impl.LookalikeToolCheck;
 import io.agentguard.core.check.impl.MissingAnnotationsCheck;
 import io.agentguard.core.check.impl.SecrecyCheck;
 import io.agentguard.core.check.impl.SecretInConfigCheck;
+import io.agentguard.core.check.impl.SelectionManipulationCheck;
 import io.agentguard.core.check.impl.SensitiveResourceCheck;
 import io.agentguard.core.check.impl.SuspiciousParameterCheck;
 import io.agentguard.core.check.impl.ToolDirectiveCheck;
@@ -58,13 +61,16 @@ public final class CheckRegistry {
             new BehaviourOverrideCheck(),
             new ToolDirectiveCheck(),
             new ArgumentTamperingCheck(),
+            new SelectionManipulationCheck(),
             new ToolNameCollisionCheck(),
+            new LookalikeToolCheck(),
             new CodeExecutionCheck(),
             new DestructiveWithoutHintCheck(),
             new MissingAnnotationsCheck(),
             new UnboundedParameterCheck(),
             new InstructionInSchemaCheck(),
             new SuspiciousParameterCheck(),
+            new CallerContextParameterCheck(),
             new UnpinnedLaunchCheck(),
             new SecretInConfigCheck(),
             new InsecureTransportCheck()));

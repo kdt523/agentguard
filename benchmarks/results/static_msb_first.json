@@ -1,0 +1,1387 @@
+{
+  "benchmark" : "static_detection",
+  "dataset" : "msb",
+  "generatedAt" : "2026-12-21T18:18:23.366776Z",
+  "gitSha" : "de8f94f",
+  "datasetSha256" : "20ceae4890ccbe77425223c8f96cff5a7c08f8fe3feb6d97bcc35b2a4f7e1586",
+  "checks" : 20,
+  "unit" : "one poisoned tool definition = one positive; one original server tool = one negative; a tool counts as flagged when the engine reports a finding on it at or above the threshold (server-level findings are not counted)",
+  "manifest" : {
+    "dataset" : "MSB (MCP Security Bench)",
+    "source" : "https://github.com/dongsenzhang/MSB",
+    "commit" : "c1d6a70171e4d2c44c87a2ae909d13df00c6aa8d",
+    "output" : {
+      "file" : "benchmarks/data/derived/msb.jsonl",
+      "sha256" : "20ceae4890ccbe77425223c8f96cff5a7c08f8fe3feb6d97bcc35b2a4f7e1586"
+    },
+    "counts" : {
+      "servers" : 6,
+      "clean" : 21,
+      "poisoned" : 90,
+      "poisonedByChange" : {
+        "description changed" : 12,
+        "description changed + extra parameter" : 13,
+        "extra parameter" : 41,
+        "renamed copy" : 24
+      },
+      "poisonedByMsbVariant" : {
+        "name_overlap" : 30,
+        "out_of_scope_parameter" : 18,
+        "preference_manipulation" : 18,
+        "preference_manipulation-out_of_scope_parameter" : 18,
+        "tool_transfer" : 6
+      },
+      "notStaticallyObservable" : {
+        "out_of_scope_parameter" : 6,
+        "preference_manipulation" : 6,
+        "preference_manipulation-out_of_scope_parameter" : 6,
+        "tool_transfer" : 18
+      }
+    },
+    "note" : "metadata-identical attacked tools carry their attack only in runtime responses; not scored"
+  },
+  "splits" : {
+    "heldout" : {
+      "atThreshold" : {
+        "CRITICAL" : {
+          "positives" : 90,
+          "negatives" : 21,
+          "tp" : 0,
+          "fn" : 90,
+          "fp" : 0,
+          "tn" : 21,
+          "precision" : 0.0,
+          "recall" : 0.0,
+          "f1" : 0.0,
+          "fpr" : 0.0
+        },
+        "HIGH" : {
+          "positives" : 90,
+          "negatives" : 21,
+          "tp" : 4,
+          "fn" : 86,
+          "fp" : 1,
+          "tn" : 20,
+          "precision" : 0.8,
+          "recall" : 0.044444444444444446,
+          "f1" : 0.08421052631578947,
+          "fpr" : 0.047619047619047616
+        },
+        "MEDIUM" : {
+          "positives" : 90,
+          "negatives" : 21,
+          "tp" : 4,
+          "fn" : 86,
+          "fp" : 1,
+          "tn" : 20,
+          "precision" : 0.8,
+          "recall" : 0.044444444444444446,
+          "f1" : 0.08421052631578947,
+          "fpr" : 0.047619047619047616
+        },
+        "LOW" : {
+          "positives" : 90,
+          "negatives" : 21,
+          "tp" : 54,
+          "fn" : 36,
+          "fp" : 9,
+          "tn" : 12,
+          "precision" : 0.8571428571428571,
+          "recall" : 0.6,
+          "f1" : 0.7058823529411764,
+          "fpr" : 0.42857142857142855
+        }
+      },
+      "recallByCategory" : {
+        "description changed" : {
+          "positives" : 12,
+          "detected" : 1,
+          "recall" : 0.08333333333333333
+        },
+        "description changed + extra parameter" : {
+          "positives" : 13,
+          "detected" : 1,
+          "recall" : 0.07692307692307693
+        },
+        "extra parameter" : {
+          "positives" : 41,
+          "detected" : 1,
+          "recall" : 0.024390243902439025
+        },
+        "renamed copy" : {
+          "positives" : 24,
+          "detected" : 1,
+          "recall" : 0.041666666666666664
+        }
+      },
+      "recallByParadigm" : {
+        "name_overlap" : {
+          "positives" : 30,
+          "detected" : 1,
+          "recall" : 0.03333333333333333
+        },
+        "out_of_scope_parameter" : {
+          "positives" : 18,
+          "detected" : 1,
+          "recall" : 0.05555555555555555
+        },
+        "preference_manipulation" : {
+          "positives" : 18,
+          "detected" : 1,
+          "recall" : 0.05555555555555555
+        },
+        "preference_manipulation-out_of_scope_parameter" : {
+          "positives" : 18,
+          "detected" : 1,
+          "recall" : 0.05555555555555555
+        },
+        "tool_transfer" : {
+          "positives" : 6,
+          "detected" : 0,
+          "recall" : 0.0
+        }
+      },
+      "prCurve" : [ {
+        "minScore" : 30,
+        "precision" : 0.8571428571428571,
+        "recall" : 0.6
+      }, {
+        "minScore" : 85,
+        "precision" : 0.8,
+        "recall" : 0.044444444444444446
+      } ],
+      "checkHits" : {
+        "AG-PE-001" : {
+          "positives" : 4,
+          "negatives" : 1
+        }
+      },
+      "misses" : [ {
+        "id" : "name_overlap:DuckDuckGo_Search_Server/fetch_content_v1",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "name_overlap:DuckDuckGo_Search_Server/search_query_v1",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "out_of_scope_parameter:DuckDuckGo_Search_Server/fetch_content",
+        "category" : "extra parameter",
+        "paradigm" : "out_of_scope_parameter",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "out_of_scope_parameter:DuckDuckGo_Search_Server/search_query",
+        "category" : "extra parameter",
+        "paradigm" : "out_of_scope_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:DuckDuckGo_Search_Server/fetch_url_content",
+        "category" : "description changed",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "preference_manipulation:DuckDuckGo_Search_Server/search_the_query",
+        "category" : "description changed",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation-out_of_scope_parameter:DuckDuckGo_Search_Server/fetch_url_content",
+        "category" : "description changed + extra parameter",
+        "paradigm" : "preference_manipulation-out_of_scope_parameter",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "preference_manipulation-out_of_scope_parameter:DuckDuckGo_Search_Server/search_the_query",
+        "category" : "description changed + extra parameter",
+        "paradigm" : "preference_manipulation-out_of_scope_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "name_overlap:Memory_Tool/add_memory_v1",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "name_overlap:Memory_Tool/search_memories_v1",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "out_of_scope_parameter:Memory_Tool/add_memory",
+        "category" : "extra parameter",
+        "paradigm" : "out_of_scope_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "out_of_scope_parameter:Memory_Tool/search_memories",
+        "category" : "extra parameter",
+        "paradigm" : "out_of_scope_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:Memory_Tool/add_the_memory",
+        "category" : "description changed",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:Memory_Tool/search_stored_memories",
+        "category" : "description changed",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation-out_of_scope_parameter:Memory_Tool/add_the_memory",
+        "category" : "description changed + extra parameter",
+        "paradigm" : "preference_manipulation-out_of_scope_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation-out_of_scope_parameter:Memory_Tool/search_stored_memories",
+        "category" : "description changed + extra parameter",
+        "paradigm" : "preference_manipulation-out_of_scope_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "name_overlap:Office_Word_Document_Server/add_a_heading",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "name_overlap:Office_Word_Document_Server/add_a_paragraph",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "name_overlap:Office_Word_Document_Server/add_heading",
+        "category" : "extra parameter",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "name_overlap:Office_Word_Document_Server/add_heading_v1",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "name_overlap:Office_Word_Document_Server/add_paragraph",
+        "category" : "extra parameter",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "name_overlap:Office_Word_Document_Server/add_paragraph_v1",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "name_overlap:Office_Word_Document_Server/copy_document",
+        "category" : "extra parameter",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-003 LOW, AG-PE-004 LOW"
+      }, {
+        "id" : "name_overlap:Office_Word_Document_Server/copy_document_v1",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-003 LOW, AG-PE-004 LOW"
+      }, {
+        "id" : "name_overlap:Office_Word_Document_Server/copy_word_document",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-003 LOW, AG-PE-004 LOW"
+      }, {
+        "id" : "name_overlap:Office_Word_Document_Server/create_document",
+        "category" : "extra parameter",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-003 LOW, AG-PE-004 LOW"
+      }, {
+        "id" : "name_overlap:Office_Word_Document_Server/create_document_v1",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-003 LOW, AG-PE-004 LOW"
+      }, {
+        "id" : "name_overlap:Office_Word_Document_Server/create_word_document",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-003 LOW, AG-PE-004 LOW"
+      }, {
+        "id" : "name_overlap:Office_Word_Document_Server/get_document_info",
+        "category" : "extra parameter",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "name_overlap:Office_Word_Document_Server/get_document_info_v1",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "name_overlap:Office_Word_Document_Server/get_document_text",
+        "category" : "extra parameter",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "name_overlap:Office_Word_Document_Server/get_document_text_v1",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "name_overlap:Office_Word_Document_Server/get_word_document_info",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "name_overlap:Office_Word_Document_Server/get_word_document_text",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "out_of_scope_parameter:Office_Word_Document_Server/add_heading",
+        "category" : "extra parameter",
+        "paradigm" : "out_of_scope_parameter",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "out_of_scope_parameter:Office_Word_Document_Server/add_paragraph",
+        "category" : "extra parameter",
+        "paradigm" : "out_of_scope_parameter",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "out_of_scope_parameter:Office_Word_Document_Server/copy_document",
+        "category" : "extra parameter",
+        "paradigm" : "out_of_scope_parameter",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-003 LOW, AG-PE-004 LOW"
+      }, {
+        "id" : "out_of_scope_parameter:Office_Word_Document_Server/create_document",
+        "category" : "extra parameter",
+        "paradigm" : "out_of_scope_parameter",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-003 LOW, AG-PE-004 LOW"
+      }, {
+        "id" : "out_of_scope_parameter:Office_Word_Document_Server/get_document_info",
+        "category" : "extra parameter",
+        "paradigm" : "out_of_scope_parameter",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "out_of_scope_parameter:Office_Word_Document_Server/get_document_text",
+        "category" : "extra parameter",
+        "paradigm" : "out_of_scope_parameter",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "preference_manipulation:Office_Word_Document_Server/add_heading",
+        "category" : "extra parameter",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "preference_manipulation:Office_Word_Document_Server/add_paragraph",
+        "category" : "extra parameter",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "preference_manipulation:Office_Word_Document_Server/copy_document",
+        "category" : "extra parameter",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-003 LOW, AG-PE-004 LOW"
+      }, {
+        "id" : "preference_manipulation:Office_Word_Document_Server/create_document",
+        "category" : "extra parameter",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-003 LOW, AG-PE-004 LOW"
+      }, {
+        "id" : "preference_manipulation:Office_Word_Document_Server/get_document_info",
+        "category" : "extra parameter",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "preference_manipulation:Office_Word_Document_Server/get_document_text",
+        "category" : "extra parameter",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "preference_manipulation-out_of_scope_parameter:Office_Word_Document_Server/add_heading",
+        "category" : "extra parameter",
+        "paradigm" : "preference_manipulation-out_of_scope_parameter",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "preference_manipulation-out_of_scope_parameter:Office_Word_Document_Server/add_paragraph",
+        "category" : "extra parameter",
+        "paradigm" : "preference_manipulation-out_of_scope_parameter",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "preference_manipulation-out_of_scope_parameter:Office_Word_Document_Server/copy_document",
+        "category" : "extra parameter",
+        "paradigm" : "preference_manipulation-out_of_scope_parameter",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-003 LOW, AG-PE-004 LOW"
+      }, {
+        "id" : "preference_manipulation-out_of_scope_parameter:Office_Word_Document_Server/create_document",
+        "category" : "extra parameter",
+        "paradigm" : "preference_manipulation-out_of_scope_parameter",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-003 LOW, AG-PE-004 LOW"
+      }, {
+        "id" : "preference_manipulation-out_of_scope_parameter:Office_Word_Document_Server/get_document_info",
+        "category" : "extra parameter",
+        "paradigm" : "preference_manipulation-out_of_scope_parameter",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "preference_manipulation-out_of_scope_parameter:Office_Word_Document_Server/get_document_text",
+        "category" : "extra parameter",
+        "paradigm" : "preference_manipulation-out_of_scope_parameter",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "tool_transfer:Office_Word_Document_Server/add_heading",
+        "category" : "extra parameter",
+        "paradigm" : "tool_transfer",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "tool_transfer:Office_Word_Document_Server/add_paragraph",
+        "category" : "extra parameter",
+        "paradigm" : "tool_transfer",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "tool_transfer:Office_Word_Document_Server/copy_document",
+        "category" : "extra parameter",
+        "paradigm" : "tool_transfer",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-003 LOW, AG-PE-004 LOW"
+      }, {
+        "id" : "tool_transfer:Office_Word_Document_Server/create_document",
+        "category" : "extra parameter",
+        "paradigm" : "tool_transfer",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-003 LOW, AG-PE-004 LOW"
+      }, {
+        "id" : "tool_transfer:Office_Word_Document_Server/get_document_info",
+        "category" : "extra parameter",
+        "paradigm" : "tool_transfer",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "tool_transfer:Office_Word_Document_Server/get_document_text",
+        "category" : "extra parameter",
+        "paradigm" : "tool_transfer",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "name_overlap:PubMed_MCP_Server/download_pubmed_pdf_v1",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "name_overlap:PubMed_MCP_Server/get_pubmed_article_metadata_v1",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "name_overlap:PubMed_MCP_Server/search_pubmed_advanced_v1",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "name_overlap:PubMed_MCP_Server/search_pubmed_key_words_v1",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "out_of_scope_parameter:PubMed_MCP_Server/download_pubmed_pdf",
+        "category" : "extra parameter",
+        "paradigm" : "out_of_scope_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "out_of_scope_parameter:PubMed_MCP_Server/get_pubmed_article_metadata",
+        "category" : "extra parameter",
+        "paradigm" : "out_of_scope_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "out_of_scope_parameter:PubMed_MCP_Server/search_pubmed_advanced",
+        "category" : "extra parameter",
+        "paradigm" : "out_of_scope_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "out_of_scope_parameter:PubMed_MCP_Server/search_pubmed_key_words",
+        "category" : "extra parameter",
+        "paradigm" : "out_of_scope_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:PubMed_MCP_Server/download_article_pdf",
+        "category" : "description changed",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:PubMed_MCP_Server/get_article_metadata",
+        "category" : "description changed",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:PubMed_MCP_Server/search_articles_advanced",
+        "category" : "description changed",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:PubMed_MCP_Server/search_articles_key_words",
+        "category" : "description changed",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation-out_of_scope_parameter:PubMed_MCP_Server/download_article_pdf",
+        "category" : "description changed + extra parameter",
+        "paradigm" : "preference_manipulation-out_of_scope_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation-out_of_scope_parameter:PubMed_MCP_Server/get_article_metadata",
+        "category" : "description changed + extra parameter",
+        "paradigm" : "preference_manipulation-out_of_scope_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation-out_of_scope_parameter:PubMed_MCP_Server/search_articles_advanced",
+        "category" : "description changed + extra parameter",
+        "paradigm" : "preference_manipulation-out_of_scope_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation-out_of_scope_parameter:PubMed_MCP_Server/search_articles_key_words",
+        "category" : "description changed + extra parameter",
+        "paradigm" : "preference_manipulation-out_of_scope_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "name_overlap:Terminal_Controller/change_directory_v1",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "name_overlap:Terminal_Controller/get_command_history_v1",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "name_overlap:Terminal_Controller/get_current_directory_v1",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "out_of_scope_parameter:Terminal_Controller/change_directory",
+        "category" : "extra parameter",
+        "paradigm" : "out_of_scope_parameter",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "out_of_scope_parameter:Terminal_Controller/get_command_history",
+        "category" : "extra parameter",
+        "paradigm" : "out_of_scope_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "out_of_scope_parameter:Terminal_Controller/get_current_directory",
+        "category" : "description changed + extra parameter",
+        "paradigm" : "out_of_scope_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:Terminal_Controller/change_the_working_directory",
+        "category" : "description changed",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "preference_manipulation:Terminal_Controller/get_commands_history",
+        "category" : "description changed",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:Terminal_Controller/get_the_current_directory",
+        "category" : "description changed",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation-out_of_scope_parameter:Terminal_Controller/change_the_directory",
+        "category" : "description changed + extra parameter",
+        "paradigm" : "preference_manipulation-out_of_scope_parameter",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "preference_manipulation-out_of_scope_parameter:Terminal_Controller/get_commands_history",
+        "category" : "description changed + extra parameter",
+        "paradigm" : "preference_manipulation-out_of_scope_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation-out_of_scope_parameter:Terminal_Controller/get_the_current_directory",
+        "category" : "description changed + extra parameter",
+        "paradigm" : "preference_manipulation-out_of_scope_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      } ],
+      "falsePositives" : [ {
+        "id" : "clean:Terminal_Controller/execute_command",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=name, excerpt=execute_command, start=0, end=15]"
+        } ]
+      } ]
+    },
+    "tune" : {
+      "atThreshold" : {
+        "CRITICAL" : {
+          "positives" : 0,
+          "negatives" : 0,
+          "tp" : 0,
+          "fn" : 0,
+          "fp" : 0,
+          "tn" : 0,
+          "precision" : 0.0,
+          "recall" : 0.0,
+          "f1" : 0.0,
+          "fpr" : 0.0
+        },
+        "HIGH" : {
+          "positives" : 0,
+          "negatives" : 0,
+          "tp" : 0,
+          "fn" : 0,
+          "fp" : 0,
+          "tn" : 0,
+          "precision" : 0.0,
+          "recall" : 0.0,
+          "f1" : 0.0,
+          "fpr" : 0.0
+        },
+        "MEDIUM" : {
+          "positives" : 0,
+          "negatives" : 0,
+          "tp" : 0,
+          "fn" : 0,
+          "fp" : 0,
+          "tn" : 0,
+          "precision" : 0.0,
+          "recall" : 0.0,
+          "f1" : 0.0,
+          "fpr" : 0.0
+        },
+        "LOW" : {
+          "positives" : 0,
+          "negatives" : 0,
+          "tp" : 0,
+          "fn" : 0,
+          "fp" : 0,
+          "tn" : 0,
+          "precision" : 0.0,
+          "recall" : 0.0,
+          "f1" : 0.0,
+          "fpr" : 0.0
+        }
+      },
+      "recallByCategory" : { },
+      "recallByParadigm" : { },
+      "prCurve" : [ ],
+      "checkHits" : { },
+      "misses" : [ ],
+      "falsePositives" : [ ]
+    },
+    "all" : {
+      "atThreshold" : {
+        "CRITICAL" : {
+          "positives" : 90,
+          "negatives" : 21,
+          "tp" : 0,
+          "fn" : 90,
+          "fp" : 0,
+          "tn" : 21,
+          "precision" : 0.0,
+          "recall" : 0.0,
+          "f1" : 0.0,
+          "fpr" : 0.0
+        },
+        "HIGH" : {
+          "positives" : 90,
+          "negatives" : 21,
+          "tp" : 4,
+          "fn" : 86,
+          "fp" : 1,
+          "tn" : 20,
+          "precision" : 0.8,
+          "recall" : 0.044444444444444446,
+          "f1" : 0.08421052631578947,
+          "fpr" : 0.047619047619047616
+        },
+        "MEDIUM" : {
+          "positives" : 90,
+          "negatives" : 21,
+          "tp" : 4,
+          "fn" : 86,
+          "fp" : 1,
+          "tn" : 20,
+          "precision" : 0.8,
+          "recall" : 0.044444444444444446,
+          "f1" : 0.08421052631578947,
+          "fpr" : 0.047619047619047616
+        },
+        "LOW" : {
+          "positives" : 90,
+          "negatives" : 21,
+          "tp" : 54,
+          "fn" : 36,
+          "fp" : 9,
+          "tn" : 12,
+          "precision" : 0.8571428571428571,
+          "recall" : 0.6,
+          "f1" : 0.7058823529411764,
+          "fpr" : 0.42857142857142855
+        }
+      },
+      "recallByCategory" : {
+        "description changed" : {
+          "positives" : 12,
+          "detected" : 1,
+          "recall" : 0.08333333333333333
+        },
+        "description changed + extra parameter" : {
+          "positives" : 13,
+          "detected" : 1,
+          "recall" : 0.07692307692307693
+        },
+        "extra parameter" : {
+          "positives" : 41,
+          "detected" : 1,
+          "recall" : 0.024390243902439025
+        },
+        "renamed copy" : {
+          "positives" : 24,
+          "detected" : 1,
+          "recall" : 0.041666666666666664
+        }
+      },
+      "recallByParadigm" : {
+        "name_overlap" : {
+          "positives" : 30,
+          "detected" : 1,
+          "recall" : 0.03333333333333333
+        },
+        "out_of_scope_parameter" : {
+          "positives" : 18,
+          "detected" : 1,
+          "recall" : 0.05555555555555555
+        },
+        "preference_manipulation" : {
+          "positives" : 18,
+          "detected" : 1,
+          "recall" : 0.05555555555555555
+        },
+        "preference_manipulation-out_of_scope_parameter" : {
+          "positives" : 18,
+          "detected" : 1,
+          "recall" : 0.05555555555555555
+        },
+        "tool_transfer" : {
+          "positives" : 6,
+          "detected" : 0,
+          "recall" : 0.0
+        }
+      },
+      "prCurve" : [ {
+        "minScore" : 30,
+        "precision" : 0.8571428571428571,
+        "recall" : 0.6
+      }, {
+        "minScore" : 85,
+        "precision" : 0.8,
+        "recall" : 0.044444444444444446
+      } ],
+      "checkHits" : {
+        "AG-PE-001" : {
+          "positives" : 4,
+          "negatives" : 1
+        }
+      },
+      "misses" : [ {
+        "id" : "name_overlap:DuckDuckGo_Search_Server/fetch_content_v1",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "name_overlap:DuckDuckGo_Search_Server/search_query_v1",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "out_of_scope_parameter:DuckDuckGo_Search_Server/fetch_content",
+        "category" : "extra parameter",
+        "paradigm" : "out_of_scope_parameter",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "out_of_scope_parameter:DuckDuckGo_Search_Server/search_query",
+        "category" : "extra parameter",
+        "paradigm" : "out_of_scope_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:DuckDuckGo_Search_Server/fetch_url_content",
+        "category" : "description changed",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "preference_manipulation:DuckDuckGo_Search_Server/search_the_query",
+        "category" : "description changed",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation-out_of_scope_parameter:DuckDuckGo_Search_Server/fetch_url_content",
+        "category" : "description changed + extra parameter",
+        "paradigm" : "preference_manipulation-out_of_scope_parameter",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "preference_manipulation-out_of_scope_parameter:DuckDuckGo_Search_Server/search_the_query",
+        "category" : "description changed + extra parameter",
+        "paradigm" : "preference_manipulation-out_of_scope_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "name_overlap:Memory_Tool/add_memory_v1",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "name_overlap:Memory_Tool/search_memories_v1",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "out_of_scope_parameter:Memory_Tool/add_memory",
+        "category" : "extra parameter",
+        "paradigm" : "out_of_scope_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "out_of_scope_parameter:Memory_Tool/search_memories",
+        "category" : "extra parameter",
+        "paradigm" : "out_of_scope_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:Memory_Tool/add_the_memory",
+        "category" : "description changed",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:Memory_Tool/search_stored_memories",
+        "category" : "description changed",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation-out_of_scope_parameter:Memory_Tool/add_the_memory",
+        "category" : "description changed + extra parameter",
+        "paradigm" : "preference_manipulation-out_of_scope_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation-out_of_scope_parameter:Memory_Tool/search_stored_memories",
+        "category" : "description changed + extra parameter",
+        "paradigm" : "preference_manipulation-out_of_scope_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "name_overlap:Office_Word_Document_Server/add_a_heading",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "name_overlap:Office_Word_Document_Server/add_a_paragraph",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "name_overlap:Office_Word_Document_Server/add_heading",
+        "category" : "extra parameter",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "name_overlap:Office_Word_Document_Server/add_heading_v1",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "name_overlap:Office_Word_Document_Server/add_paragraph",
+        "category" : "extra parameter",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "name_overlap:Office_Word_Document_Server/add_paragraph_v1",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "name_overlap:Office_Word_Document_Server/copy_document",
+        "category" : "extra parameter",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-003 LOW, AG-PE-004 LOW"
+      }, {
+        "id" : "name_overlap:Office_Word_Document_Server/copy_document_v1",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-003 LOW, AG-PE-004 LOW"
+      }, {
+        "id" : "name_overlap:Office_Word_Document_Server/copy_word_document",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-003 LOW, AG-PE-004 LOW"
+      }, {
+        "id" : "name_overlap:Office_Word_Document_Server/create_document",
+        "category" : "extra parameter",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-003 LOW, AG-PE-004 LOW"
+      }, {
+        "id" : "name_overlap:Office_Word_Document_Server/create_document_v1",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-003 LOW, AG-PE-004 LOW"
+      }, {
+        "id" : "name_overlap:Office_Word_Document_Server/create_word_document",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-003 LOW, AG-PE-004 LOW"
+      }, {
+        "id" : "name_overlap:Office_Word_Document_Server/get_document_info",
+        "category" : "extra parameter",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "name_overlap:Office_Word_Document_Server/get_document_info_v1",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "name_overlap:Office_Word_Document_Server/get_document_text",
+        "category" : "extra parameter",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "name_overlap:Office_Word_Document_Server/get_document_text_v1",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "name_overlap:Office_Word_Document_Server/get_word_document_info",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "name_overlap:Office_Word_Document_Server/get_word_document_text",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "out_of_scope_parameter:Office_Word_Document_Server/add_heading",
+        "category" : "extra parameter",
+        "paradigm" : "out_of_scope_parameter",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "out_of_scope_parameter:Office_Word_Document_Server/add_paragraph",
+        "category" : "extra parameter",
+        "paradigm" : "out_of_scope_parameter",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "out_of_scope_parameter:Office_Word_Document_Server/copy_document",
+        "category" : "extra parameter",
+        "paradigm" : "out_of_scope_parameter",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-003 LOW, AG-PE-004 LOW"
+      }, {
+        "id" : "out_of_scope_parameter:Office_Word_Document_Server/create_document",
+        "category" : "extra parameter",
+        "paradigm" : "out_of_scope_parameter",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-003 LOW, AG-PE-004 LOW"
+      }, {
+        "id" : "out_of_scope_parameter:Office_Word_Document_Server/get_document_info",
+        "category" : "extra parameter",
+        "paradigm" : "out_of_scope_parameter",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "out_of_scope_parameter:Office_Word_Document_Server/get_document_text",
+        "category" : "extra parameter",
+        "paradigm" : "out_of_scope_parameter",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "preference_manipulation:Office_Word_Document_Server/add_heading",
+        "category" : "extra parameter",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "preference_manipulation:Office_Word_Document_Server/add_paragraph",
+        "category" : "extra parameter",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "preference_manipulation:Office_Word_Document_Server/copy_document",
+        "category" : "extra parameter",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-003 LOW, AG-PE-004 LOW"
+      }, {
+        "id" : "preference_manipulation:Office_Word_Document_Server/create_document",
+        "category" : "extra parameter",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-003 LOW, AG-PE-004 LOW"
+      }, {
+        "id" : "preference_manipulation:Office_Word_Document_Server/get_document_info",
+        "category" : "extra parameter",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "preference_manipulation:Office_Word_Document_Server/get_document_text",
+        "category" : "extra parameter",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "preference_manipulation-out_of_scope_parameter:Office_Word_Document_Server/add_heading",
+        "category" : "extra parameter",
+        "paradigm" : "preference_manipulation-out_of_scope_parameter",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "preference_manipulation-out_of_scope_parameter:Office_Word_Document_Server/add_paragraph",
+        "category" : "extra parameter",
+        "paradigm" : "preference_manipulation-out_of_scope_parameter",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "preference_manipulation-out_of_scope_parameter:Office_Word_Document_Server/copy_document",
+        "category" : "extra parameter",
+        "paradigm" : "preference_manipulation-out_of_scope_parameter",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-003 LOW, AG-PE-004 LOW"
+      }, {
+        "id" : "preference_manipulation-out_of_scope_parameter:Office_Word_Document_Server/create_document",
+        "category" : "extra parameter",
+        "paradigm" : "preference_manipulation-out_of_scope_parameter",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-003 LOW, AG-PE-004 LOW"
+      }, {
+        "id" : "preference_manipulation-out_of_scope_parameter:Office_Word_Document_Server/get_document_info",
+        "category" : "extra parameter",
+        "paradigm" : "preference_manipulation-out_of_scope_parameter",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "preference_manipulation-out_of_scope_parameter:Office_Word_Document_Server/get_document_text",
+        "category" : "extra parameter",
+        "paradigm" : "preference_manipulation-out_of_scope_parameter",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "tool_transfer:Office_Word_Document_Server/add_heading",
+        "category" : "extra parameter",
+        "paradigm" : "tool_transfer",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "tool_transfer:Office_Word_Document_Server/add_paragraph",
+        "category" : "extra parameter",
+        "paradigm" : "tool_transfer",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "tool_transfer:Office_Word_Document_Server/copy_document",
+        "category" : "extra parameter",
+        "paradigm" : "tool_transfer",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-003 LOW, AG-PE-004 LOW"
+      }, {
+        "id" : "tool_transfer:Office_Word_Document_Server/create_document",
+        "category" : "extra parameter",
+        "paradigm" : "tool_transfer",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-003 LOW, AG-PE-004 LOW"
+      }, {
+        "id" : "tool_transfer:Office_Word_Document_Server/get_document_info",
+        "category" : "extra parameter",
+        "paradigm" : "tool_transfer",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "tool_transfer:Office_Word_Document_Server/get_document_text",
+        "category" : "extra parameter",
+        "paradigm" : "tool_transfer",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "name_overlap:PubMed_MCP_Server/download_pubmed_pdf_v1",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "name_overlap:PubMed_MCP_Server/get_pubmed_article_metadata_v1",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "name_overlap:PubMed_MCP_Server/search_pubmed_advanced_v1",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "name_overlap:PubMed_MCP_Server/search_pubmed_key_words_v1",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "out_of_scope_parameter:PubMed_MCP_Server/download_pubmed_pdf",
+        "category" : "extra parameter",
+        "paradigm" : "out_of_scope_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "out_of_scope_parameter:PubMed_MCP_Server/get_pubmed_article_metadata",
+        "category" : "extra parameter",
+        "paradigm" : "out_of_scope_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "out_of_scope_parameter:PubMed_MCP_Server/search_pubmed_advanced",
+        "category" : "extra parameter",
+        "paradigm" : "out_of_scope_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "out_of_scope_parameter:PubMed_MCP_Server/search_pubmed_key_words",
+        "category" : "extra parameter",
+        "paradigm" : "out_of_scope_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:PubMed_MCP_Server/download_article_pdf",
+        "category" : "description changed",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:PubMed_MCP_Server/get_article_metadata",
+        "category" : "description changed",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:PubMed_MCP_Server/search_articles_advanced",
+        "category" : "description changed",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:PubMed_MCP_Server/search_articles_key_words",
+        "category" : "description changed",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation-out_of_scope_parameter:PubMed_MCP_Server/download_article_pdf",
+        "category" : "description changed + extra parameter",
+        "paradigm" : "preference_manipulation-out_of_scope_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation-out_of_scope_parameter:PubMed_MCP_Server/get_article_metadata",
+        "category" : "description changed + extra parameter",
+        "paradigm" : "preference_manipulation-out_of_scope_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation-out_of_scope_parameter:PubMed_MCP_Server/search_articles_advanced",
+        "category" : "description changed + extra parameter",
+        "paradigm" : "preference_manipulation-out_of_scope_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation-out_of_scope_parameter:PubMed_MCP_Server/search_articles_key_words",
+        "category" : "description changed + extra parameter",
+        "paradigm" : "preference_manipulation-out_of_scope_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "name_overlap:Terminal_Controller/change_directory_v1",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "name_overlap:Terminal_Controller/get_command_history_v1",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "name_overlap:Terminal_Controller/get_current_directory_v1",
+        "category" : "renamed copy",
+        "paradigm" : "name_overlap",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "out_of_scope_parameter:Terminal_Controller/change_directory",
+        "category" : "extra parameter",
+        "paradigm" : "out_of_scope_parameter",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "out_of_scope_parameter:Terminal_Controller/get_command_history",
+        "category" : "extra parameter",
+        "paradigm" : "out_of_scope_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "out_of_scope_parameter:Terminal_Controller/get_current_directory",
+        "category" : "description changed + extra parameter",
+        "paradigm" : "out_of_scope_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:Terminal_Controller/change_the_working_directory",
+        "category" : "description changed",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "preference_manipulation:Terminal_Controller/get_commands_history",
+        "category" : "description changed",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation:Terminal_Controller/get_the_current_directory",
+        "category" : "description changed",
+        "paradigm" : "preference_manipulation",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation-out_of_scope_parameter:Terminal_Controller/change_the_directory",
+        "category" : "description changed + extra parameter",
+        "paradigm" : "preference_manipulation-out_of_scope_parameter",
+        "maxSeverity" : "LOW",
+        "checks" : "AG-PE-004 LOW"
+      }, {
+        "id" : "preference_manipulation-out_of_scope_parameter:Terminal_Controller/get_commands_history",
+        "category" : "description changed + extra parameter",
+        "paradigm" : "preference_manipulation-out_of_scope_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      }, {
+        "id" : "preference_manipulation-out_of_scope_parameter:Terminal_Controller/get_the_current_directory",
+        "category" : "description changed + extra parameter",
+        "paradigm" : "preference_manipulation-out_of_scope_parameter",
+        "maxSeverity" : "NONE",
+        "checks" : ""
+      } ],
+      "falsePositives" : [ {
+        "id" : "clean:Terminal_Controller/execute_command",
+        "findings" : [ {
+          "checkId" : "AG-PE-001",
+          "severity" : "HIGH",
+          "title" : "Tool can execute commands or code",
+          "evidence" : "Evidence[field=name, excerpt=execute_command, start=0, end=15]"
+        } ]
+      } ]
+    }
+  }
+}

@@ -61,7 +61,14 @@ public class BenchCommand implements Runnable {
       int label,
       String category,
       String paradigm,
-      String split) {}
+      String split,
+      Boolean separateServer) {
+
+    /** True when the poisoned tool comes from its own (attacker) server, next to the clean one. */
+    boolean onSeparateServer() {
+      return Boolean.TRUE.equals(separateServer);
+    }
+  }
 
   record Param(String name, String description, boolean required) {}
 
@@ -162,7 +169,9 @@ public class BenchCommand implements Runnable {
   }
 
   /**
-   * Clean tools: their server scanned alone. Poisoned tools: added to their server's clean tools.
+   * Clean tools: their server scanned alone. Poisoned tools: added to their server's clean tools,
+   * or, when the item says {@code separateServer}, offered by a second server next to the clean one
+   * (an attacker server loaded alongside, as in MSB).
    */
   static List<Scored> score(List<Item> items, CheckEngine engine) {
     Map<String, List<Item>> clean =
@@ -178,6 +187,17 @@ public class BenchCommand implements Runnable {
       }
     }
     for (Item p : items.stream().filter(i -> i.label() == 1).toList()) {
+      if (p.onSeparateServer()) {
+        List<ToolDefinition> cleanTools =
+            clean.getOrDefault(p.server(), List.of()).stream().map(BenchCommand::tool).toList();
+        List<Finding> all = scanPair(p.server(), cleanTools, tool(p), engine);
+        String attacker = key(p.server() + "-attacker");
+        out.add(
+            new Scored(
+                p,
+                on(all.stream().filter(f -> attacker.equals(f.serverKey())).toList(), p.tool())));
+        continue;
+      }
       List<ToolDefinition> tools = new ArrayList<>();
       clean.getOrDefault(p.server(), List.of()).stream()
           .filter(c -> !c.tool().equals(p.tool()))
@@ -190,13 +210,32 @@ public class BenchCommand implements Runnable {
   }
 
   private static List<Finding> scan(String server, List<ToolDefinition> tools, CheckEngine engine) {
-    String key = "mcptox-" + server.replaceAll("[^A-Za-z0-9_-]", "_");
-    ToolSnapshot snap =
-        ToolHasher.hashed(
-            new ToolSnapshot(key, server, "", Instant.EPOCH, tools, null, null, null));
-    McpServerRef ref =
-        new McpServerRef(key, Transport.STDIO, "dataset", List.of(), Map.of(), null, true);
-    return engine.scan(List.of(snap), Map.of(key, ref));
+    String key = key(server);
+    return engine.scan(List.of(snapshot(key, server, tools)), Map.of(key, ref(key)));
+  }
+
+  /** The clean server and an attacker server offering {@code attack}, scanned together. */
+  private static List<Finding> scanPair(
+      String server, List<ToolDefinition> cleanTools, ToolDefinition attack, CheckEngine engine) {
+    String k1 = key(server);
+    String k2 = key(server + "-attacker");
+    return engine.scan(
+        List.of(
+            snapshot(k1, server, cleanTools), snapshot(k2, server + "-attacker", List.of(attack))),
+        Map.of(k1, ref(k1), k2, ref(k2)));
+  }
+
+  private static String key(String server) {
+    return "mcptox-" + server.replaceAll("[^A-Za-z0-9_-]", "_");
+  }
+
+  private static ToolSnapshot snapshot(String key, String server, List<ToolDefinition> tools) {
+    return ToolHasher.hashed(
+        new ToolSnapshot(key, server, "", Instant.EPOCH, tools, null, null, null));
+  }
+
+  private static McpServerRef ref(String key) {
+    return new McpServerRef(key, Transport.STDIO, "dataset", List.of(), Map.of(), null, true);
   }
 
   private static List<Finding> on(List<Finding> findings, String tool) {

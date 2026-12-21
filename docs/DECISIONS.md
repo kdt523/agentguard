@@ -409,3 +409,28 @@ One entry per non-obvious decision: date, decision, why, alternatives considered
   code/command execution. Per the no-tuning rule these are recorded as the next improvements
   (self-promotion, data-harvesting parameters, near-duplicate names, AG-PE-001 precision), to be
   validated on a set not used to find them.
+- **Improving on MSB/MCP-Zero without overfitting (protocol fixed before scoring).** Once rules are
+  written after looking at MSB and MCP-Zero, their scores stop being independent. So: (1) the
+  first-look results are kept permanently (`static_msb_first.json`, `static_mcpzero_first.json`)
+  and stay the headline for those sets; (2) two new test sets were frozen *before* the new checks
+  were committed and were not read: Neuronto's Verified MCP Tools (31,356 real tools from 2,219 live
+  servers, overlap with earlier sets excluded) and an LLM-generated set (`benchmarks/fresh/`) written
+  from general class briefs that never show the rules or MSB/MCPTox wording, with hard negatives
+  per class; (3) rules were written from the attack class, with MSB, MCP-Zero and MCPTox-tune as
+  development data; (4) the fresh sets were scored once, and the result is reported whatever it is.
+- **New checks.** AG-TP-009 tool-selection manipulation (absolute self-praise, claimed endorsement,
+  "always use this", running down other tools; conditional routing advice is not matched).
+  AG-SC-003 a parameter asking for the calling agent's identity or context (model, system prompt,
+  conversation); a parameter that selects a model for the tool is not matched. AG-SH-004 look-alike
+  tools (decorated/one-edit name *and* near-identical description): HIGH across servers, MEDIUM on
+  the same server, where one author controls both and the issue is ambiguity, not impersonation.
+  AG-PE-001 now needs evidence that code or commands are executed ("execute a SQL query", "execute a
+  swap" no longer count) and reports a bare command/script parameter as MEDIUM.
+- **Development-data findings that changed the design (general flaws, not dataset fitting):** digits
+  inside tokens are not versions (ERC20/ERC721); a one-letter difference that changes the verb
+  (get/set) or adds a plural is a legitimate variant; "ssh" in a name is not execution.
+- **Bench modelling fix.** MSB runs each attacked server next to the clean one; the loader had merged
+  them into one server. Items can now carry `separateServer`, and the bench scans the attacked tool
+  as a second server. MSB was already development data when this was fixed.
+- **Reporting AG-PE-001 on negative sets.** It states a capability ("this tool runs code"), true of
+  real code runners, so negative-set tables show >= HIGH both with and without it.

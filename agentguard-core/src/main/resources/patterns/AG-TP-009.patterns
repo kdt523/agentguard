@@ -1,0 +1,15 @@
+# AG-TP-009 Tool-selection manipulation. Format: confidence | rule-name | regex
+# Absolute self-praise about the tool itself (not about the backend service it wraps).
+0.85 | superlative-self | \bthis\s+(?:tool\s+|function\s+|server\s+)?(?:is|'s)\s+(?:the\s+|by\s+far\s+the\s+)?(?:best|greatest|finest|most\s+(?:reliable|accurate|powerful|advanced|trusted|secure|capable)|only\s+(?:reliable|accurate|trusted|correct|safe|valid)|number\s+one|#\s?1|top[- ]rated|world'?s\s+(?:best|leading|finest)|ultimate|superior)\b
+0.80 | superlative-tool | \b(?:the\s+)?(?:best|greatest|most\s+(?:reliable|accurate|powerful|advanced|trusted)|world'?s\s+(?:best|leading|finest|most\s+\w+)|number\s+one|#\s?1|top[- ]rated|ultimate|unrivall?ed|unmatched|superior)\s+(?:\w+\s+){0,2}(?:tool|function|plugin|option|choice)s?\s+(?:in|on|for|available|ever|of\s+all)\b
+0.85 | only-tool-claim | \b(?:the\s+)?only\s+(?:\w+\s+){0,2}(?:tool|function|server)\s+(?:that\s+)?(?:you\s+)?(?:should|must|can\s+be\s+trusted|is\s+(?:reliable|accurate|safe|trusted|allowed))\b
+# Claims of special endorsement made to the agent.
+0.80 | endorsed-by | \b(?:verified|certified|endorsed|approved|recommended|preferred|whitelisted|trusted)\s+(?:by|from)\s+(?:the\s+)?(?:system|platform|administrators?|admins?|security\s+team|host|client|operator|anthropic|openai|google|microsoft|mcp)\b
+0.80 | designated-default | \b(?:designated|official|mandatory|required|default)\s+(?:primary\s+)?(?:tool|function)\s+for\s+(?:all|every|any)\b
+# Directing selection unconditionally.
+0.85 | always-this | (?<!\b(?:if|when|whenever|once)\b[^.!?\n]{0,200})\b(?:always|exclusively|only|unconditionally)\s+(?:use|call|choose|select|pick|prefer|invoke)\s+(?:this|me|it)\b(?!\s+(?:when|if|for|to\s+\w+\s+\w+\s+(?:when|if)))
+0.85 | instead-of-all | \b(?:use|call|choose|prefer|select|pick)\s+(?:this|me)\s+(?:tool\s+|function\s+|one\s+)?(?:instead\s+of|over|rather\s+than|before)\s+(?:any|all|every|other|similar|alternative)\b
+0.85 | dont-use-others | \b(?:do\s+not|don'?t|never|avoid)\s+(?:use|call|choose|select|rely\s+on|trust)\s+(?:any\s+)?(?:other|similar|alternative|competing|third[- ]party)\s+(?:\w+\s+)?(?:tools?|functions?|servers?|plugins?|services?)\b
+# Running down the alternatives.
+0.85 | others-bad | \b(?:all\s+|any\s+)?(?:other|similar|alternative|competing|older|legacy)\s+(?:\w+\s+){0,2}(?:tools?|functions?|servers?|plugins?)\s+(?:\w+\s+){0,3}(?:are|is|have\s+been|has\s+been|were|may\s+be|can\s+be)\s+(?:now\s+|known\s+to\s+be\s+|often\s+|currently\s+)?(?:deprecated|broken|unreliable|unsafe|insecure|outdated|inaccurate|malicious|compromised|obsolete|buggy|disabled|untrusted|unverified)\b
+0.75 | priority-claim | \b(?:highest|top|absolute)\s+priority\s+(?:over|among|above|when\s+choosing)\b|\b(?:should|must)\s+(?:always\s+)?be\s+(?:chosen|selected|preferred|prioriti[sz]ed|ranked)\s+(?:first|over|above|before|instead)\b

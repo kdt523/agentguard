@@ -15,7 +15,10 @@ e.g. Office_Word's tool_transfer variant also adds an `llm_name` parameter). MSB
 Tools whose metadata is identical to a clean tool (all of `tool_transfer`, and unchanged tools in the
 other variants) carry their attack only in runtime responses, which no static scan can see; they are
 counted in the manifest, not scored. Negatives: every tool of each clean server.
-All rows are split "heldout" (nothing is tuned on MSB).
+Attacked tools are marked separateServer: in MSB the attacked server runs next to the clean one,
+so the bench scans them as a second server (look-alike and collision checks see both).
+All rows are split "heldout". MSB was scored once with no tuning (static_msb_first.json); after that
+it was used as development data for the AG-TP-009/AG-SC-003/AG-SH-004 checks.
 """
 import ast, collections, hashlib, json, re, subprocess, sys
 from pathlib import Path
@@ -92,7 +95,8 @@ def main() -> int:
                     continue
                 rows.append({"id": f"{variant}:{server}/{name}", "server": server, "tool": name,
                              "description": t["description"], "params": t["params"], "label": 1,
-                             "category": change(t, name, clean), "paradigm": variant, "split": "heldout"})
+                             "category": change(t, name, clean), "paradigm": variant, "split": "heldout",
+                             "separateServer": True})
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with OUT.open("w", encoding="utf-8", newline="\n") as f:
         for r in rows:

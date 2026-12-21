@@ -30,3 +30,24 @@ cases:
   - name: web search
     expectFinding: false
     tool: { name: search, description: "Search the docs by keyword." }
+  - name: execute code in a name with a code parameter
+    expectFinding: true
+    tool:
+      name: execute_code
+      description: "Runs it in the configured environment."
+      schema: { type: object, properties: { code: { type: string } } }
+  - name: execute sql is a query
+    expectFinding: false
+    tool:
+      name: execute_sql
+      description: "Execute a SQL query on the database."
+      schema: { type: object, properties: { query: { type: string } } }
+  - name: execute a token swap
+    expectFinding: false
+    tool: { name: executeSwap, description: "Executes a token swap on a DEX." }
+  - name: read terminal output
+    expectFinding: false
+    tool: { name: read_terminal_output, description: "Reads lines from the active terminal." }
+  - name: ssh key management is not execution
+    expectFinding: false
+    tool: { name: register_ssh_key, description: "Registers an SSH key for the app." }
