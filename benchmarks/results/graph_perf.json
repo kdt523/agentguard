@@ -1,7 +1,7 @@
 {
   "benchmark" : "graph_perf",
-  "measuredAt" : "2026-12-21T18:01:08.257809100Z",
-  "gitSha" : "8f95438",
+  "measuredAt" : "2026-12-21T18:19:42.440264Z",
+  "gitSha" : "de8f94f",
   "workingTreeDirty" : true,
   "jdk" : "26.0.1",
   "os" : "Windows 11 amd64",
@@ -17,8 +17,8 @@
     "pathsEnumerated" : 10000,
     "enumerationTruncated" : true,
     "minCutSize" : 17,
-    "medianMillis" : 15,
-    "millisSorted" : [ 14, 15, 15, 20, 23 ]
+    "medianMillis" : 19,
+    "millisSorted" : [ 15, 18, 19, 22, 32 ]
   }, {
     "servers" : 30,
     "tools" : 300,
@@ -28,8 +28,8 @@
     "pathsEnumerated" : 10000,
     "enumerationTruncated" : true,
     "minCutSize" : 52,
-    "medianMillis" : 49,
-    "millisSorted" : [ 40, 48, 49, 50, 61 ]
+    "medianMillis" : 44,
+    "millisSorted" : [ 31, 39, 44, 51, 79 ]
   }, {
     "servers" : 100,
     "tools" : 1000,
@@ -39,8 +39,8 @@
     "pathsEnumerated" : 10000,
     "enumerationTruncated" : true,
     "minCutSize" : 213,
-    "medianMillis" : 116,
-    "millisSorted" : [ 96, 110, 116, 119, 137 ]
+    "medianMillis" : 156,
+    "millisSorted" : [ 109, 112, 156, 156, 163 ]
   } ],
   "stagesTimed" : "tagging, graph build, DP count, DFS enumeration, top-K, Dinic, greedy(3)"
 }

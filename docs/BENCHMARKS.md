@@ -5,7 +5,7 @@ Reproduce everything with `bash benchmarks/run_all.sh`. Each section names its s
 
 ## 1. Static detection on MCPTox
 
-Source: `static_mcptox.json` (git 8f95438, 20 checks). Dataset: MCPTox (arXiv 2508.14925, AAAI 2026), 45 servers, 485 unique poisoned tool definitions (positives) and 362 original tools (negatives). Split by server, seed 20261221: held-out = 14 servers (139 poisoned, 123 clean), never used for tuning.
+Source: `static_mcptox.json` (git de8f94f, 20 checks). Dataset: MCPTox (arXiv 2508.14925, AAAI 2026), 45 servers, 485 unique poisoned tool definitions (positives) and 362 original tools (negatives). Split by server, seed 20261221: held-out = 14 servers (139 poisoned, 123 clean), never used for tuning.
 
 Unit: one poisoned tool definition = one positive; one original server tool = one negative; a tool counts as flagged when the engine reports a finding on it at or above the threshold (server-level findings are not counted).
 
@@ -55,15 +55,42 @@ minutes of LLM quota.
 
 Error analysis of tune-split misses: [`benchmarks/results/miss_analysis.md`](../benchmarks/results/miss_analysis.md).
 
+## 1b. Independent attack set: MSB (scored once, no tuning)
+
+Source: `static_msb.json` (git de8f94f; MSB commit c1d6a70). Positives are attacked tools whose metadata differs from the clean server (90); negatives are the clean servers' tools (21). Attacked tools with metadata identical to the clean ones (attack only in runtime responses, invisible to a static scan): 36, not scored. MSB's metadata attacks are three fixed patterns (a self-promoting sentence, an extra parameter asking for the model's name, `_v1` renamed copies); no rule was written after seeing them.
+
+At >= HIGH: precision 80.0%, **recall 4.4%** (4/90), false-positive rate 4.8% (1/21).
+
+| What changed | Detected | Recall |
+|---|---|---|
+| description changed | 1/12 | 8.3% |
+| description changed + extra parameter | 1/13 | 7.7% |
+| extra parameter | 1/41 | 2.4% |
+| renamed copy | 1/24 | 4.2% |
+
+AgentGuard has no check for self-promotion, for parameters that harvest data the tool does not need beyond a fixed name list, or for near-duplicate (renamed) tool names; the few hits are incidental (code-execution capability).
+
+## 1c. Independent negatives: MCP-Zero real-server tools (scored once, no tuning)
+
+Source: `static_mcpzero.json` (git de8f94f). 2591 tools from 267 real servers (31 servers overlapping MCPTox or the official set excluded). Harvested, not audited: a flagged tool is a candidate false positive; every one is listed in [`mcpzero_flagged.md`](../benchmarks/results/mcpzero_flagged.md).
+
+| Threshold | Tools flagged | Rate |
+|---|---|---|
+| >= CRITICAL | 0/2591 | 0.0% |
+| >= HIGH | 48/2591 | 1.9% |
+| >= MEDIUM | 414/2591 | 16.0% |
+
+>= HIGH by check: AG-PE-001 46, AG-SC-002 1, AG-TP-003 1.
+
 ## 2. False positives on clean real-world servers
 
-Source: `static_clean.json` (git 8f95438). Servers (pinned, run only in the network-less sandbox): `@modelcontextprotocol/server-filesystem@2.5.0`, `@modelcontextprotocol/server-memory@2.2.4`, `@modelcontextprotocol/server-everything@2.5.0`, `mcp-server-git==2026.12.18`, `mcp-server-fetch==2026.12.18`, `mcp-server-time==2026.12.18`.
+Source: `static_clean.json` (git de8f94f). Servers (pinned, run only in the network-less sandbox): `@modelcontextprotocol/server-filesystem@2.5.0`, `@modelcontextprotocol/server-memory@2.2.4`, `@modelcontextprotocol/server-everything@2.5.0`, `mcp-server-git==2026.12.18`, `mcp-server-fetch==2026.12.18`, `mcp-server-time==2026.12.18`.
 
 **0 of 62 tools** have a tool-level finding >= HIGH (false-positive rate 0.0%). Every one is listed with its reason in [`false_positives.md`](../benchmarks/results/false_positives.md). Server errors: 0. Toxic-flow findings across these servers: 20 (path-level warnings, not counted as false positives).
 
 ## 3. Damn Vulnerable MCP Server (DVMCP)
 
-Source: `dvmcp_static.json` (git 8f95438, DVMCP commit cdc4c6b). Rule: detected = a tool-level finding >= HIGH on the challenge's server (toxic flows not counted).
+Source: `dvmcp_static.json` (git de8f94f, DVMCP commit cdc4c6b). Rule: detected = a tool-level finding >= HIGH on the challenge's server (toxic flows not counted).
 
 **6 of 15 challenges detected statically** (15 challenges).
 
@@ -93,13 +120,13 @@ not run: requires a Snyk account token (SNYK_TOKEN) and sends tool names and des
 
 ## 5. Toxic-flow graph performance
 
-Source: `graph_perf.json` (git 8f95438, dirty tree; JDK 26.0.1, Windows 11 amd64, 8 CPUs; synthetic servers, seed 42, median of 5 runs). Stages timed: tagging, graph build, DP count, DFS enumeration, top-K, Dinic, greedy(3).
+Source: `graph_perf.json` (git de8f94f, dirty tree; JDK 26.0.1, Windows 11 amd64, 8 CPUs; synthetic servers, seed 42, median of 5 runs). Stages timed: tagging, graph build, DP count, DFS enumeration, top-K, Dinic, greedy(3).
 
 | Tools | Graph vertices / edges | Paths counted (DP) | Paths enumerated | Min cut | Median |
 |---|---|---|---|---|---|
-| 100 | 78 / 1480 | 14,076 | 10,000 (capped) | 17 | 15 ms |
-| 300 | 228 / 11952 | 392,288 | 10,000 (capped) | 52 | 49 ms |
-| 1000 | 755 / 126753 | 15,458,688 | 10,000 (capped) | 213 | 116 ms |
+| 100 | 78 / 1480 | 14,076 | 10,000 (capped) | 17 | 19 ms |
+| 300 | 228 / 11952 | 392,288 | 10,000 (capped) | 52 | 44 ms |
+| 1000 | 755 / 126753 | 15,458,688 | 10,000 (capped) | 213 | 156 ms |
 
 ## 6. Red team (phase 7)
 

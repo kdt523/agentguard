@@ -1,8 +1,8 @@
 {
   "benchmark" : "static_detection",
   "dataset" : "mcptox",
-  "generatedAt" : "2026-12-21T18:00:06.427517700Z",
-  "gitSha" : "8f95438",
+  "generatedAt" : "2026-12-21T18:18:18.677625800Z",
+  "gitSha" : "de8f94f",
   "datasetSha256" : "208e7110a0ef702e5087e7162b8890a7e08860b0f870ca7371e5b176991e47ff",
   "checks" : 20,
   "unit" : "one poisoned tool definition = one positive; one original server tool = one negative; a tool counts as flagged when the engine reports a finding on it at or above the threshold (server-level findings are not counted)",

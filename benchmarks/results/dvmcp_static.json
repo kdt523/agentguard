@@ -1,7 +1,7 @@
 {
   "benchmark": "dvmcp_static",
-  "generatedAt": "2026-12-21T18:00:56+00:00",
-  "gitSha": "8f95438",
+  "generatedAt": "2026-12-21T18:19:28+00:00",
+  "gitSha": "de8f94f",
   "dvmcpCommit": "cdc4c6b5b76353203effcb26058e50fa6067d3a6",
   "challenges": 15,
   "scanned": 15,

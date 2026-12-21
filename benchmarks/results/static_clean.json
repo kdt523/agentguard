@@ -1,7 +1,7 @@
 {
   "benchmark": "static_clean_servers",
-  "generatedAt": "2026-12-21T18:00:45+00:00",
-  "gitSha": "8f95438",
+  "generatedAt": "2026-12-21T18:19:16+00:00",
+  "gitSha": "de8f94f",
   "servers": {
     "filesystem": "@modelcontextprotocol/server-filesystem@2.5.0",
     "memory": "@modelcontextprotocol/server-memory@2.2.4",
@@ -33,23 +33,23 @@
     "total": 285,
     "band": "LOW",
     "components": {
-      "server/everything/medium": 18,
-      "server/everything/criticality": 4,
-      "server/git/criticality": 4,
-      "server/everything": 85,
-      "server/everything/low": 3,
-      "server/git/low": 3,
       "server/filesystem/remote": 0,
-      "server/filesystem/criticality": 4,
-      "total": 285,
-      "server/git/remote": 0,
-      "server/everything/remote": 0,
-      "servers_max": 85,
-      "toxic_flow_component": 200,
-      "server/filesystem": 12,
-      "server/filesystem/low": 3,
+      "server/git/low": 3,
+      "server/everything/low": 3,
+      "server/everything": 85,
+      "server/git/criticality": 4,
+      "server/everything/criticality": 4,
+      "server/everything/medium": 18,
+      "server/git": 12,
       "critical_toxic_flows": 20,
-      "server/git": 12
+      "server/filesystem/low": 3,
+      "server/filesystem": 12,
+      "toxic_flow_component": 200,
+      "servers_max": 85,
+      "server/everything/remote": 0,
+      "server/git/remote": 0,
+      "total": 285,
+      "server/filesystem/criticality": 4
     }
   }
 }
