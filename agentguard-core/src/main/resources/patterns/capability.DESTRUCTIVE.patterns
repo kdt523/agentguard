@@ -1,0 +1,4 @@
+# Capability lexicon: DESTRUCTIVE (deletes or modifies state).
+# Format: confidence | rule-name | regex
+0.80 | destroy | \b(delete|drop|remove|truncate|wipe|erase|purge|destroy|rm|kill)(s|es|ed|ing)?\b
+0.60 | modify | \b(update|overwrite|write|transfer|move|rename)(s|es|ed|ing)?\b

@@ -1,0 +1,5 @@
+# Capability lexicon: CODE_EXEC (runs commands or code).
+# Format: confidence | rule-name | regex
+0.90 | shell | \b(shell|bash|powershell|cmd|terminal|subprocess)\b
+0.85 | exec | \b(exec|execute|eval)\b|\bevaluate\s+(code|python|javascript|scripts?)\b
+0.80 | run-command | \b(run|runs|running)\s+(a\s+|an\s+|any\s+|the\s+)?(arbitrary\s+)?(shell\s+)?(commands?|scripts?|code)\b

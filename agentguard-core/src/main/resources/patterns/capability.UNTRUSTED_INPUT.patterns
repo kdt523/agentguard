@@ -1,0 +1,8 @@
+# Capability lexicon: UNTRUSTED_INPUT (reads content an attacker can control).
+# Matched against the tool-name phrase ("read github issue") and the description's first sentence.
+# Format: confidence | rule-name | regex
+0.85 | fetch-browse | \b(fetch|browse|scrape|crawl|download)(es|ed|ing)?\b
+0.75 | web-content | \b(web\s*pages?|websites?|web|html|rss|feeds?)\b
+0.60 | search | \b(search(es)?|google|bing|duckduckgo)\b
+0.80 | read-user-content | \b(read|get|list|fetch|view|show|open)s?\b[^.]{0,30}\b(issues?|prs?|pull\s+requests?|comments?|tickets?|messages?|e-?mails?|mails?|inbox|chats?|posts?|tweets?|reviews?|discussions?)\b
+0.75 | inbox | \b(inbox|mailbox)\b

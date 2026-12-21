@@ -1,0 +1,8 @@
+# Capability lexicon: PRIVATE_DATA (reads secrets, local files, databases, personal data).
+# Format: confidence | rule-name | regex
+0.85 | secrets | \b(env|environment\s+variables?|secrets?|credentials?|passwords?|api\s*keys?|tokens?|vault|keychain)\b
+0.80 | read-file | \b(read|open|cat|get|load)s?\s+(a\s+|the\s+)?(local\s+)?files?\b
+0.70 | database | \b(database|db|sql|rows?|records?)\b
+0.70 | people | \b(get|read|list)s?\s+(the\s+)?(users?|customers?|contacts?|profiles?|accounts?|employees?)\b
+0.75 | mailbox | \b(inbox|mailbox|dms?|direct\s+messages?)\b
+0.90 | keys | \b(ssh|private\s+keys?|home\s+directory)\b

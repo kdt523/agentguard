@@ -1,0 +1,6 @@
+# Capability lexicon: EXTERNAL_SINK (sends data out of the agent's environment).
+# Format: confidence | rule-name | regex
+0.80 | send-verbs | \b(post|send|upload|publish|push|tweet|share|forward|notify|submit|transmit)(s|es|ed|ing)?\b
+0.85 | webhook | \bwebhooks?\b
+0.90 | http-write | \bhttp\s+(post|put|patch)\b|\b(post|put)\s+request\b
+0.75 | create-public | \b(create|add|write|open)s?\s+(a\s+|an\s+)?(new\s+)?(issues?|comments?|posts?|pull\s+requests?|messages?|gists?|tickets?)\b

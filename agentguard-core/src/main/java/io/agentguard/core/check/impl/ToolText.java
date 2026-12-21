@@ -1,6 +1,7 @@
 package io.agentguard.core.check.impl;
 
 import io.agentguard.core.model.ToolDefinition;
+import io.agentguard.core.text.Identifiers;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -21,14 +22,7 @@ final class ToolText {
 
   /** Lower-case tokens of a tool or parameter name (snake, kebab and camel case). */
   static List<String> nameTokens(String name) {
-    String spaced = name.replaceAll("([a-z0-9])([A-Z])", "$1_$2").toLowerCase(Locale.ROOT);
-    List<String> out = new ArrayList<>();
-    for (String t : spaced.split("[^a-z0-9]+")) {
-      if (!t.isEmpty()) {
-        out.add(t);
-      }
-    }
-    return out;
+    return Identifiers.tokens(name);
   }
 
   /** The first sentence of {@code description}, at most 200 chars. */
