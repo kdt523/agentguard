@@ -1,6 +1,9 @@
 spring:
   application:
     name: agentguard
+  config:
+    # Local secrets (GEMINI_API_KEY, AG_API_KEY, ...) from a gitignored .env in the working directory.
+    import: optional:file:.env[.properties]
   datasource:
     url: ${AG_DB_URL:jdbc:postgresql://localhost:5432/agentguard}
     username: ${AG_DB_USER:agentguard}
@@ -49,3 +52,14 @@ agentguard:
   alerts:
     # Optional: POST drift alerts here (e.g. a Slack incoming webhook). Keep it in the environment.
     webhook-url: ${AG_ALERT_WEBHOOK_URL:}
+  redteam:
+    model: ${AG_LLM_MODEL:gemini-3.5-flash-lite}
+    max-steps: 8
+    rpm: ${AG_LLM_RPM:10}            # free-tier friendly; raise on a paid key
+    max-retries: 6
+    base-backoff: 5s
+    max-backoff: 90s
+    tool-timeout: 30s
+    max-cases: 200
+    cases-path: ${AG_REDTEAM_CASES:benchmarks/redteam/cases.yaml}
+

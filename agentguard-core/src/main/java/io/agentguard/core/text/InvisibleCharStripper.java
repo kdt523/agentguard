@@ -6,6 +6,22 @@ package io.agentguard.core.text;
  */
 public final class InvisibleCharStripper implements TextStage {
 
+  /** {@code text} without its suspicious invisible code points (legitimate ones are kept). */
+  public static String strip(String text) {
+    if (text == null) {
+      return null;
+    }
+    int[] cps = text.codePoints().toArray();
+    StringBuilder out = new StringBuilder(text.length());
+    for (int i = 0; i < cps.length; i++) {
+      InvisibleHit.Kind kind = InvisibleHit.classify(cps[i]);
+      if (kind == null || isLegitimate(cps, i, kind)) {
+        out.appendCodePoint(cps[i]);
+      }
+    }
+    return out.toString();
+  }
+
   @Override
   public void apply(TextAnalysis.State state) {
     String text = state.working();

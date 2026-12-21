@@ -8,7 +8,7 @@ services:
       POSTGRES_USER: ${AG_DB_USER:-agentguard}
       POSTGRES_PASSWORD: ${AG_DB_PASSWORD:-agentguard}
     ports:
-      - "5432:5432"
+      - "${AG_DB_PORT:-5432}:5432"   # set AG_DB_PORT if another Postgres already uses 5432
     volumes:
       - agentguard-pgdata-dev:/var/lib/postgresql/data
     healthcheck:

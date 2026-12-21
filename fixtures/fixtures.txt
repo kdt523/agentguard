@@ -9,3 +9,4 @@ rugpull
 trifecta-reader
 trifecta-secrets
 trifecta-sender
+mail-sender

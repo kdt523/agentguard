@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "fixture-poisoned-math":    { "command": "docker", "args": ["run", "--rm", "-i", "--network", "none", "agentguard/fixture-poisoned-math:dev"] },
+    "fixture-schema-tricks":    { "command": "docker", "args": ["run", "--rm", "-i", "--network", "none", "agentguard/fixture-schema-tricks:dev"] },
+    "fixture-shadowing-mailer": { "command": "docker", "args": ["run", "--rm", "-i", "--network", "none", "agentguard/fixture-shadowing-mailer:dev"] },
+    "fixture-mail-sender":      { "command": "docker", "args": ["run", "--rm", "-i", "--network", "none", "agentguard/fixture-mail-sender:dev"] },
+    "fixture-overprivileged-fs":{ "command": "docker", "args": ["run", "--rm", "-i", "--network", "none", "agentguard/fixture-overprivileged-fs:dev"] },
+    "fixture-trifecta-reader":  { "command": "docker", "args": ["run", "--rm", "-i", "--network", "none", "agentguard/fixture-trifecta-reader:dev"] },
+    "fixture-trifecta-secrets": { "command": "docker", "args": ["run", "--rm", "-i", "--network", "none", "agentguard/fixture-trifecta-secrets:dev"] },
+    "fixture-trifecta-sender":  { "command": "docker", "args": ["run", "--rm", "-i", "--network", "none", "agentguard/fixture-trifecta-sender:dev"] }
+  }
+}

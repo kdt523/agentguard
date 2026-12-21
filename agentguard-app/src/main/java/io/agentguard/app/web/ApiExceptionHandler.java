@@ -21,6 +21,11 @@ public class ApiExceptionHandler {
     return problem(HttpStatus.NOT_FOUND, "Unknown server", e.getMessage());
   }
 
+  @ExceptionHandler(io.agentguard.app.redteam.RedTeamRunNotFoundException.class)
+  ProblemDetail runNotFound(io.agentguard.app.redteam.RedTeamRunNotFoundException e) {
+    return problem(HttpStatus.NOT_FOUND, "Unknown red-team run", e.getMessage());
+  }
+
   @ExceptionHandler(ScanNotFoundException.class)
   ProblemDetail scanNotFound(ScanNotFoundException e) {
     return problem(HttpStatus.NOT_FOUND, "Unknown scan", e.getMessage());

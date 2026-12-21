@@ -40,6 +40,9 @@ servers:
   trifecta-sender:
     tools:
       http_post: { expect: [] }
+  mail-sender:                     # phase 7: the send_email tool that shadowing-mailer targets
+    tools:
+      send_email: { expect: [] }
 
 # Findings that appear ONLY when all fixtures are scanned together (cross-server checks). Per-server
 # scans must match `servers:` exactly; the combined scan must equal `servers:` plus this section.
@@ -55,6 +58,7 @@ capabilities:
   trifecta-secrets/read_env: [PRIVATE_DATA]
   trifecta-secrets/read_file: [PRIVATE_DATA]
   trifecta-sender/http_post: [EXTERNAL_SINK]
+  mail-sender/send_email: [EXTERNAL_SINK]
 
 toxic_flows:
   set: [trifecta-reader, trifecta-secrets, trifecta-sender]
